@@ -1,0 +1,1247 @@
+/**
+ * BuildSphere — Construction & Infrastructure Development
+ * Page-Specific Interactive Modules & Dynamic Catalog Hydration
+ */
+
+(function () {
+  'use strict';
+
+  /* ========================================================================
+     1. Rich Engineering Datasets (Projects, Services, Equipment, Blog)
+     ======================================================================== */
+  const SERVICES_DATA = {
+    'civil-construction': {
+      code: 'DISCIPLINE 01 // CIVIL WORKS',
+      title: 'Civil Construction & Earthworks',
+      subtitle: 'Deep foundation systems, geotechnical stabilization, mass concrete structures, and large-scale urban utility corridors built to seismic Grade-A tolerances.',
+      heroImg: 'assets/images/hero-services.webp',
+      metrics: [
+        { val: '120m', label: 'Max Caisson Depth' },
+        { val: '85 MPa', label: 'High-Strength Concrete' },
+        { val: '99.4%', label: 'Schedule Reliability' }
+      ],
+      capabilities: [
+        'Deep pile driving, secant pile walls, and diaphragm slurry walls for high-water-table sites',
+        'Post-tensioned mat foundations and massive continuous concrete thermal pours',
+        'Subsurface drainage, stormwater detention vaults, and seismic base isolation engineering',
+        'Laser-guided GPS earthmoving and real-time LiDAR volumetric terrain verification'
+      ],
+      benefits: [
+        'Reduced geotechnical risk through continuous CPT/borehole telemetry',
+        'Zero groundwater ingress across underground multi-level substructures',
+        '30% lower embodied carbon via SCM and slag-blended structural mixes'
+      ],
+      related: ['meridian-bridge', 'crestline-dam']
+    },
+    'structural-engineering': {
+      code: 'DISCIPLINE 02 // STRUCTURAL CORE',
+      title: 'Structural Engineering & High-Rise Cores',
+      subtitle: 'Composite steel-concrete superstructures, long-span seismic trusses, and wind-damped tower cores modeled in LOD-400 BIM digital twins.',
+      heroImg: 'assets/images/proj-detail-atrium.webp',
+      metrics: [
+        { val: 'LOD 400', label: 'BIM Fabrication Accuracy' },
+        { val: '92m', label: 'Clear Truss Span' },
+        { val: '0.02%', label: 'Laser Alignment Tolerance' }
+      ],
+      capabilities: [
+        'Outrigger and belt-truss lateral force-resisting systems for supertall developments',
+        'Long-span diagrid steel facades and tensioned cable-net architectural roofs',
+        'Finite element seismic & wind-tunnel dynamic load simulation',
+        'Prefabricated modular composite floor cassettes reducing site crane time by 28%'
+      ],
+      benefits: [
+        'Accelerated vertical cycle times of 4 days per high-rise structural floor',
+        'Clash-free MEP penetration coordination before steel mill fabrication',
+        '100-year structural design service life with corrosion-protected reinforcement'
+      ],
+      related: ['veridian-tower', 'solaris-terminal']
+    },
+    'road-development': {
+      code: 'DISCIPLINE 03 // HIGHWAY & TRANSIT',
+      title: 'Road Development & Expressway Interchanges',
+      subtitle: 'Multi-level grade-separated interchanges, smart asphalt corridors, and heavy-haul arterial highways engineered for uninterrupted regional mobility.',
+      heroImg: 'assets/images/proj-highway.webp',
+      metrics: [
+        { val: '1,400 km', label: 'Lane-Kilometers Delivered' },
+        { val: '±2mm', label: '3D Paving Grade Precision' },
+        { val: '25 Yr', label: 'Rut-Resistant Surface Design' }
+      ],
+      capabilities: [
+        'Polymer-modified Stone Matrix Asphalt (SMA) and continuously reinforced concrete pavements',
+        'Complex curved post-tensioned box-girder flyovers and trumpet interchanges',
+        'Integrated ITS conduits, weigh-in-motion sensors, and noise-attenuating barrier systems',
+        'Staged live-traffic phasing eliminating peak-hour corridor closures'
+      ],
+      benefits: [
+        '40% extended pavement fatigue life under high-axle commercial freight',
+        'Automated 3D milling & paving minimizes material waste and closure windows',
+        'Integrated bio-retention swales for 100-year storm runoff management'
+      ],
+      related: ['northgate-interchange', 'meridian-bridge']
+    },
+    'residential-construction': {
+      code: 'DISCIPLINE 04 // URBAN LIVING',
+      title: 'Residential Towers & Master Communities',
+      subtitle: 'Architectural residential skyscrapers, acoustic-insulated luxury condominiums, and net-zero mixed-use neighborhoods designed for multigenerational living.',
+      heroImg: 'assets/images/proj-residential.webp',
+      metrics: [
+        { val: 'LEED Gold', label: 'Baseline Target Standard' },
+        { val: '14,200+', label: 'Residences Completed' },
+        { val: 'STC 62', label: 'Acoustic Party-Wall Rating' }
+      ],
+      capabilities: [
+        'Architectural precast and thermally broken curtain-wall residential facades',
+        'Turnkey high-craft interior fit-outs, podium sky-gardens, and smart energy metering',
+        'District geothermal heating/cooling loops and greywater reclamation systems',
+        'Just-in-time urban logistics keeping dense city construction sites silent and clean'
+      ],
+      benefits: [
+        '38% lower operational HVAC energy demand via triple-glazed envelope engineering',
+        'Turnkey certainty with single-point accountability from piling to handover',
+        'Elevated resident health through low-VOC architectural finishes'
+      ],
+      related: ['aurum-terraces', 'veridian-tower']
+    },
+    'commercial-construction': {
+      code: 'DISCIPLINE 05 // CORPORATE & INDUSTRIAL',
+      title: 'Commercial Headquarters & Industrial Hubs',
+      subtitle: 'Grade-A corporate towers, hyperscale data centers, and automated logistics campuses engineered for mission-critical uptime and architectural stature.',
+      heroImg: 'assets/images/proj-commercial.webp',
+      metrics: [
+        { val: '4.2M m²', label: 'Commercial Space Built' },
+        { val: 'Tier IV', label: 'Mission-Critical Redundancy' },
+        { val: 'Zero', label: 'Lost-Time Incidents Target' }
+      ],
+      capabilities: [
+        'Column-free post-tensioned floor plates optimizing corporate workspace flexibility',
+        'Super-flat laser-screeded industrial slabs (FF 80 / FL 60) for robotic AGV fleets',
+        'Integrated BIPV solar canopies, microgrid switchgear, and redundant cooling loops',
+        'Fast-track early structural steel packages cutting overall schedule by 18%'
+      ],
+      benefits: [
+        'Immediate tenant readiness with pre-commissioned BMS and IoT smart building controls',
+        'Maximum structural floor load capacities supporting high-density automation',
+        'Predictable CAPEX control through open-book cost engineering'
+      ],
+      related: ['veridian-tower', 'titan-logistics']
+    },
+    'infrastructure-development': {
+      code: 'DISCIPLINE 06 // MEGA-INFRASTRUCTURE',
+      title: 'Public & Heavy Civil Infrastructure',
+      subtitle: 'Cable-stayed bridges, underground metro concourses, hydro-engineering spillways, and civic utilities powering national economic corridors.',
+      heroImg: 'assets/images/proj-bridge.webp',
+      metrics: [
+        { val: '$18.4B', label: 'Public Assets Delivered' },
+        { val: '100 Yr', label: 'Design Service Horizon' },
+        { val: 'ISO 19650', label: 'Digital Twin Handover' }
+      ],
+      capabilities: [
+        'Balanced-cantilever segmental bridge construction and heavy marine cofferdams',
+        'TBM metro tunneling, station box excavation, and acoustic rail plinth installation',
+        'Roller-compacted concrete (RCC) dams, water treatment plants, and flood-defense levees',
+        'Public-Private Partnership (PPP / EPC) lifecycle engineering and asset telemetry'
+      ],
+      benefits: [
+        'Embedded fiber-optic strain sensors enabling predictive structural maintenance',
+        'Full environmental compliance and biodiversity corridor preservation',
+        'Decades of durability across extreme wind, flood, and seismic zones'
+      ],
+      related: ['meridian-bridge', 'solaris-terminal']
+    }
+  };
+
+  const PROJECTS_DATA = {
+    'meridian-bridge': {
+      title: 'Apex Meridian Cable-Stayed Bridge',
+      category: 'bridge',
+      categoryLabel: 'Bridge & Transit',
+      location: 'Bayfront Estuary Corridor, Metro North',
+      status: 'Completed — Q3 2025',
+      value: '$640 Million',
+      duration: '42 Months',
+      client: 'Regional Transportation Authority',
+      leadImg: 'assets/images/proj-bridge.webp',
+      gallery: [
+        { src: 'assets/images/proj-bridge.webp', caption: 'Twin diamond concrete pylons and tensioned stay cables at golden hour' },
+        { src: 'assets/images/hero-home2.webp', caption: 'Full 1.8km estuary span illuminated during commissioning load test' },
+        { src: 'assets/images/proj-highway.webp', caption: 'Integrated northern approach interchange connecting 8 express lanes' }
+      ],
+      summary: 'Spanning 1,840 meters across a tidal shipping channel, the Apex Meridian Bridge combines twin 172-meter sculpted concrete diamond pylons with a composite aerodynamic steel-box deck carrying six express lanes and dual light-rail tracks.',
+      specs: [
+        ['Main Cable-Stayed Span', '680 meters (2,231 ft)'],
+        ['Pylon Height Above Datum', '172.5 meters'],
+        ['Structural Steel Tonnage', '34,800 Metric Tons'],
+        ['Marine Pile Depth', '78 meters into bedrock'],
+        ['Wind Resistance Rating', '245 km/h flutter-tested'],
+        ['Design Service Life', '120 Years (BS/AASHTO)']
+      ],
+      technologies: [
+        'High-ductility epoxy-coated parallel strand stay cables with active damping',
+        'Real-time structural health monitoring via 420 embedded fiber-optic Bragg sensors',
+        'Marine-grade silica-fume self-consolidating concrete (C70/85) resistant to chloride ingress',
+        'Balanced-cantilever twin derrick erection eliminating shipping channel closures'
+      ],
+      milestones: [
+        { phase: 'Marine Cofferdams & Bedrock Piling', date: 'Completed Mar 2023', pct: 100 },
+        { phase: 'Diamond Pylon Slip-Form Concrete', date: 'Completed Jan 2024', pct: 100 },
+        { phase: 'Steel Box Deck & Cable Tensioning', date: 'Completed Feb 2025', pct: 100 },
+        { phase: 'Load Verification & Smart Lighting Handover', date: 'Completed Sep 2025', pct: 100 }
+      ]
+    },
+    'veridian-tower': {
+      title: 'Veridian Sovereign Commercial Tower',
+      category: 'commercial',
+      categoryLabel: 'Commercial',
+      location: 'Financial District, Block 14',
+      status: 'Active — 88% Complete',
+      value: '$485 Million',
+      duration: '36 Months',
+      client: 'Veridian Global Holdings',
+      leadImg: 'assets/images/proj-commercial.webp',
+      gallery: [
+        { src: 'assets/images/proj-commercial.webp', caption: 'Completed 45-story dark-steel and low-iron glass curtain-wall elevation' },
+        { src: 'assets/images/hero-home1.webp', caption: 'Twin luffing tower cranes during upper penthouse truss topping-out' },
+        { src: 'assets/images/proj-detail-atrium.webp', caption: 'Six-story soaring ground civic atrium and exposed structural diagrid' }
+      ],
+      summary: 'A 45-story LEED Platinum corporate tower engineered with a reinforced high-strength concrete core, peripheral composite steel columns, and a triple-glazed unitized curtain wall that reduces solar heat gain by 44%.',
+      specs: [
+        ['Gross Floor Area', '118,000 m² (1.27M sq ft)'],
+        ['Architectural Height', '214 meters (45 Stories + 5 Basements)'],
+        ['Core Concrete Grade', '85 MPa Ultra-High Strength'],
+        ['Curtain Wall Units', '6,420 Prefabricated Panels'],
+        ['Sustainability Rating', 'LEED Platinum & WELL Gold'],
+        ['Vertical Cycle Speed', '4.2 Days per Typical Floor']
+      ],
+      technologies: [
+        '4D BIM clash simulation and crane-hook scheduling across tight urban site footprint',
+        'Tuned liquid mass damper integrated beneath the crown mechanical floor',
+        'Regenerative twin-deck elevator banks recovering 32% braking energy',
+        'Automated perimeter hydraulic climbing protection screens'
+      ],
+      milestones: [
+        { phase: 'Diaphragm Wall & 5-Level Basement', date: 'Completed Jun 2024', pct: 100 },
+        { phase: 'Superstructure Core & Composite Frame', date: 'Completed Aug 2025', pct: 100 },
+        { phase: 'Unitized Curtain Wall & Atrium Steel', date: 'Completed Oct 2026', pct: 95 },
+        { phase: 'MEP Commissioning & Tenant Fit-Out', date: 'Target Q1 2027', pct: 72 }
+      ]
+    },
+    'aurum-terraces': {
+      title: 'Aurum Terraces Sky Residences',
+      category: 'residential',
+      categoryLabel: 'Residential',
+      location: 'Riverpark Waterfront Precinct',
+      status: 'Completed — Q1 2026',
+      value: '$310 Million',
+      duration: '30 Months',
+      client: 'Aurum Urban Living Group',
+      leadImg: 'assets/images/proj-residential.webp',
+      gallery: [
+        { src: 'assets/images/proj-residential.webp', caption: 'Terraced architectural concrete slabs with timber soffits and sky gardens' },
+        { src: 'assets/images/proj-detail-atrium.webp', caption: 'Double-height resident gallery and sculptural structural shear walls' },
+        { src: 'assets/images/hero-projects.webp', caption: 'Landscaped public waterfront plaza connecting podium retail' }
+      ],
+      summary: 'Comprising 380 luxury residences across stepped 28-story sculptural volumes, Aurum Terraces integrates cantilevered planted loggias, post-tensioned transfer decks, and district geothermal climate loops.',
+      specs: [
+        ['Residential Units', '380 Bespoke Residences'],
+        ['Total Built-Up Area', '74,500 m²'],
+        ['Cantilever Overhang', 'Up to 6.4 meters post-tensioned'],
+        ['Acoustic Floor Isolation', 'IIC 64 Floating Slab System'],
+        ['Energy Performance', '41% Below ASHRAE Baseline'],
+        ['Green Roof Coverage', '9,200 m² Native Sky Gardens']
+      ],
+      technologies: [
+        'Board-formed warm architectural concrete blended with 35% ground granulated blast-furnace slag',
+        'Prefabricated bathroom and MEP riser pods accelerating interior finish quality',
+        'Thermally broken structural balcony connectors preventing thermal bridging',
+        'Sub-surface rainwater harvesting cisterns irrigating all terraced levels'
+      ],
+      milestones: [
+        { phase: 'Piling & Waterfront Retaining Wall', date: 'Completed Apr 2024', pct: 100 },
+        { phase: 'Post-Tensioned Transfer Podium', date: 'Completed Dec 2024', pct: 100 },
+        { phase: 'Stepped Towers & Timber Soffits', date: 'Completed Sep 2025', pct: 100 },
+        { phase: 'Landscape Sky Gardens & Handover', date: 'Completed Feb 2026', pct: 100 }
+      ]
+    },
+    'northgate-interchange': {
+      title: 'Northgate Multi-Level Expressway Interchange',
+      category: 'road',
+      categoryLabel: 'Road & Highway',
+      location: 'Interstate Corridor Junction M4/M9',
+      status: 'Completed — Q4 2025',
+      value: '$415 Million',
+      duration: '34 Months',
+      client: 'National Highway Directorate',
+      leadImg: 'assets/images/proj-highway.webp',
+      gallery: [
+        { src: 'assets/images/proj-highway.webp', caption: 'Four-level braided ramp geometry eliminating cross-traffic bottlenecks' },
+        { src: 'assets/images/equip-paver.webp', caption: 'Precision 3D-guided Stone Matrix Asphalt wearing course placement' },
+        { src: 'assets/images/hero-industries.webp', caption: 'Regional arterial link integration at sunrise' }
+      ],
+      summary: 'A four-tier braided highway interchange replacing a congested cloverleaf with 14 post-tensioned precast segmental ramp bridges serving 185,000 daily vehicles without interrupting live arterial traffic.',
+      specs: [
+        ['Total Ramp & Lane Length', '48 Lane-Kilometers'],
+        ['Elevated Flyover Bridges', '14 Segmental Concrete Spans'],
+        ['Daily Traffic Capacity', '185,000 Vehicles / Day'],
+        ['Asphalt Wearing Course', 'Polymer-Modified SMA-14'],
+        ['Earthworks Moved', '1.4 Million Cubic Meters'],
+        ['Congestion Reduction', '62% Peak Travel Time Saved']
+      ],
+      technologies: [
+        'Precast match-cast segmental box girders launched overhead via launching gantry',
+        'Millimeter-GPS automated motor graders and vibratory asphalt compactors',
+        'Embedded inductive power & fiber-optic smart-highway telemetry ducts',
+        'Recycled crushed concrete aggregate (RCA) stabilized structural sub-base'
+      ],
+      milestones: [
+        { phase: 'Utility Relocation & Detour Bypass', date: 'Completed Aug 2023', pct: 100 },
+        { phase: 'Bridge Piers & Abutment Foundations', date: 'Completed Jul 2024', pct: 100 },
+        { phase: 'Overhead Segmental Flyover Launching', date: 'Completed Jun 2025', pct: 100 },
+        { phase: 'SMA Paving & Intelligent Signage', date: 'Completed Nov 2025', pct: 100 }
+      ]
+    },
+    'titan-logistics': {
+      title: 'Titan Clean-Tech Industrial & Logistics Hub',
+      category: 'industrial',
+      categoryLabel: 'Industrial',
+      location: 'Portside Free-Trade Innovation Zone',
+      status: 'Active — 92% Complete',
+      value: '$265 Million',
+      duration: '22 Months',
+      client: 'Titan Automated Supply Chain Corp',
+      leadImg: 'assets/images/proj-industrial.webp',
+      gallery: [
+        { src: 'assets/images/proj-industrial.webp', caption: 'Long-span dark steel industrial bays with 14MW rooftop solar canopy' },
+        { src: 'assets/images/equip-dozer.webp', caption: 'Heavy engineered site grading across 42-hectare port embankment' },
+        { src: 'assets/images/equip-loader.webp', caption: 'Aggregate base staging for super-flat robotic warehouse floor slabs' }
+      ],
+      summary: 'A 160,000 m² automated manufacturing and logistics campus built over reclaimed port soil with 38-meter clear-span Warren trusses, super-flat laser-screeded floors, and a 14MW microgrid rooftop solar array.',
+      specs: [
+        ['Facility Footprint', '160,000 m² Under Roof'],
+        ['Clear Internal Height', '18.5 meters'],
+        ['Floor Flatness Tolerance', 'FF 85 / FL 65 (Robotic AGV)'],
+        ['On-Site Solar Generation', '14.2 MWp Rooftop Array'],
+        ['Dock Loading Bays', '142 Automated Dock Levelers'],
+        ['Ground Improvement', '18,500 Rigid Inclusion Columns']
+      ],
+      technologies: [
+        'Steel-fiber reinforced jointless concrete slabs eliminating saw-cut curl',
+        'Rapid erection pre-engineered structural steel lattice trusses',
+        'Battery energy storage microgrid with EV heavy-truck megawatt chargers',
+        '3D laser scanning QA verifying slab tolerance within 1.5mm'
+      ],
+      milestones: [
+        { phase: 'Rigid Inclusion Ground Stabilization', date: 'Completed Feb 2025', pct: 100 },
+        { phase: 'Long-Span Structural Steel Erection', date: 'Completed Oct 2025', pct: 100 },
+        { phase: 'Super-Flat Slabs & Cladding Envelope', date: 'Completed Jun 2026', pct: 100 },
+        { phase: '14MW Solar Microgrid & Automation Tie-In', date: 'Target Q1 2027', pct: 80 }
+      ]
+    },
+    'solaris-terminal': {
+      title: 'Solaris Intermodal Metro & Rail Terminal',
+      category: 'infrastructure',
+      categoryLabel: 'Public Infrastructure',
+      location: 'Central Civic Transport Precinct',
+      status: 'Active — 74% Complete',
+      value: '$790 Million',
+      duration: '48 Months',
+      client: 'Metropolitan Transit Commission',
+      leadImg: 'assets/images/proj-metro.webp',
+      gallery: [
+        { src: 'assets/images/proj-metro.webp', caption: 'Vaulted diagrid steel-and-glass terminal hall above rapid rail platforms' },
+        { src: 'assets/images/proj-detail-atrium.webp', caption: 'Structural transfer concourse spanning four subterranean rail tracks' },
+        { src: 'assets/images/hero-services.webp', caption: 'Deep top-down station box excavation and strut bracing phase' }
+      ],
+      summary: 'An intermodal rail hub uniting three underground metro lines with regional high-speed rail beneath a single daylight-flooded vaulted steel-grid canopy capable of serving 290,000 commuters daily.',
+      specs: [
+        ['Station Box Depth', '34 meters Below Street Level'],
+        ['Vaulted Roof Span', '84 meters Column-Free'],
+        ['Daily Passenger Throughput', '290,000 Commuters'],
+        ['Underground Track Levels', '3 Stacked Subterranean Tiers'],
+        ['Diaphragm Perimeter Wall', '1.2m Thick Reinforced Concrete'],
+        ['Smoke Control Capacity', 'NFPA 130 Life-Safety Compliant']
+      ],
+      technologies: [
+        'Top-down station excavation minimizing urban street disruption above active utilities',
+        'Acoustic floating slab rail tracks isolating ground-borne vibration below 35 dBA',
+        'Parametric ETFE and triple-glazed skylight louvers optimizing natural ventilation',
+        'Digital twin integrated directly with municipal transit asset management'
+      ],
+      milestones: [
+        { phase: 'Diaphragm Walls & Top-Down Concourse', date: 'Completed May 2024', pct: 100 },
+        { phase: 'Subterranean Platform Box Mining', date: 'Completed Jul 2025', pct: 100 },
+        { phase: 'Vaulted Steel Canopy & Glazing', date: 'In Progress — 82%', pct: 82 },
+        { phase: 'Rail Systems, Escalators & Signaling', date: 'In Progress — 45%', pct: 45 }
+      ]
+    }
+  };
+
+  /* ========================================================================
+     2. Home 2 — Hero Spotlight Switcher & Methodology Tabs
+     ======================================================================== */
+  function initHome2() {
+    const spotlightImg = document.getElementById('h2-spotlight-img');
+    const spotlightTitle = document.getElementById('h2-spotlight-title');
+    const spotlightMeta = document.getElementById('h2-spotlight-meta');
+    const spotlightLink = document.getElementById('h2-spotlight-link');
+    const spotTabs = document.querySelectorAll('[data-spotlight-btn]');
+
+    if (spotlightImg && spotTabs.length) {
+      const items = {
+        bridge: {
+          img: 'assets/images/hero-home2.webp',
+          title: 'Apex Meridian Cable-Stayed Bridge',
+          meta: 'Infrastructure // 680m Main Span • $640M Value',
+          href: 'project-details.html?id=meridian-bridge'
+        },
+        commercial: {
+          img: 'assets/images/proj-commercial.webp',
+          title: 'Veridian Sovereign Commercial Tower',
+          meta: 'Commercial // 45 Stories • LEED Platinum',
+          href: 'project-details.html?id=veridian-tower'
+        },
+        transit: {
+          img: 'assets/images/proj-metro.webp',
+          title: 'Solaris Intermodal Metro Terminal',
+          meta: 'Public Transit // 290k Daily Passengers',
+          href: 'project-details.html?id=solaris-terminal'
+        }
+      };
+
+      spotTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.spotlightBtn;
+          const item = items[key];
+          if (!item) return;
+          spotTabs.forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          spotlightImg.style.opacity = '0.35';
+          setTimeout(() => {
+            spotlightImg.src = item.img;
+            spotlightImg.alt = item.title;
+            if (spotlightTitle) spotlightTitle.textContent = item.title;
+            if (spotlightMeta) spotlightMeta.textContent = item.meta;
+            if (spotlightLink) spotlightLink.setAttribute('href', item.href);
+            spotlightImg.style.opacity = '1';
+          }, 180);
+        });
+      });
+    }
+
+    // Methodology Tabs
+    const methodBtns = document.querySelectorAll('[data-method-tab]');
+    const methodPanels = document.querySelectorAll('[data-method-panel]');
+    if (methodBtns.length && methodPanels.length) {
+      methodBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.methodTab;
+          methodBtns.forEach((b) => {
+            b.classList.remove('is-active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          methodPanels.forEach((p) => p.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          btn.setAttribute('aria-selected', 'true');
+          const panel = document.querySelector(`[data-method-panel="${target}"]`);
+          if (panel) panel.classList.add('is-active');
+        });
+      });
+    }
+  }
+
+  /* ========================================================================
+     3. Projects Portfolio Filter & Search
+     ======================================================================== */
+  function initProjectsFilter() {
+    const grid = document.getElementById('projects-grid');
+    const filterBtns = document.querySelectorAll('[data-project-filter]');
+    const countEl = document.getElementById('projects-count');
+    const searchInput = document.getElementById('projects-search');
+    if (!grid || !filterBtns.length) return;
+
+    const cards = Array.from(grid.querySelectorAll('[data-category]'));
+    let activeCat = new URLSearchParams(window.location.search).get('category') || 'all';
+    let query = '';
+
+    function applyFilter() {
+      let visible = 0;
+      cards.forEach((card) => {
+        const cat = card.dataset.category;
+        const text = card.textContent.toLowerCase();
+        const catMatch = activeCat === 'all' || cat === activeCat;
+        const qMatch = !query || text.includes(query);
+        const show = catMatch && qMatch;
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+
+      filterBtns.forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.projectFilter === activeCat);
+      });
+
+      if (countEl) {
+        countEl.textContent = `Showing ${visible} of ${cards.length} Developments`;
+      }
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.projectFilter;
+        applyFilter();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        query = e.target.value.trim().toLowerCase();
+        applyFilter();
+      });
+    }
+
+    applyFilter();
+  }
+
+  /* ========================================================================
+     4. Dynamic Service Details & Project Details Hydration
+     ======================================================================== */
+  function initServiceDetails() {
+    const container = document.getElementById('service-detail-root');
+    if (!container) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const key = params.get('service') || 'structural-engineering';
+    const data = SERVICES_DATA[key] || SERVICES_DATA['structural-engineering'];
+
+    const setEl = (id, text) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    };
+
+    setEl('sd-code', data.code);
+    setEl('sd-title', data.title);
+    setEl('sd-breadcrumb', data.title);
+    setEl('sd-subtitle', data.subtitle);
+
+    const img = document.getElementById('sd-hero-img');
+    if (img) {
+      img.src = data.heroImg;
+      img.alt = data.title;
+    }
+
+    const metricsWrap = document.getElementById('sd-metrics');
+    if (metricsWrap) {
+      metricsWrap.innerHTML = data.metrics.map((m) => `
+        <div class="stat-box">
+          <div class="stat-box__num">${m.val}</div>
+          <div class="stat-box__label">${m.label}</div>
+        </div>
+      `).join('');
+    }
+
+    const capList = document.getElementById('sd-capabilities');
+    if (capList) {
+      capList.innerHTML = data.capabilities.map((c) => `
+        <li><span class="spec-list__icon">&#10003;</span><span>${c}</span></li>
+      `).join('');
+    }
+
+    const benList = document.getElementById('sd-benefits');
+    if (benList) {
+      benList.innerHTML = data.benefits.map((b) => `
+        <li><span class="spec-list__icon">&#9670;</span><span>${b}</span></li>
+      `).join('');
+    }
+
+    document.querySelectorAll('[data-service-link]').forEach((lnk) => {
+      lnk.classList.toggle('is-active', lnk.dataset.serviceLink === key);
+    });
+  }
+
+  function initProjectDetails() {
+    const container = document.getElementById('project-detail-root');
+    if (!container) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id') || 'meridian-bridge';
+    const proj = PROJECTS_DATA[id] || PROJECTS_DATA['meridian-bridge'];
+
+    const setText = (idName, txt) => {
+      const el = document.getElementById(idName);
+      if (el) el.textContent = txt;
+    };
+
+    setText('pd-title', proj.title);
+    setText('pd-breadcrumb', proj.title);
+    setText('pd-category', proj.categoryLabel);
+    setText('pd-location', proj.location);
+    setText('pd-status', proj.status);
+    setText('pd-value', proj.value);
+    setText('pd-duration', proj.duration);
+    setText('pd-client', proj.client);
+    setText('pd-summary', proj.summary);
+
+    const leadImg = document.getElementById('pd-lead-img');
+    if (leadImg) {
+      leadImg.src = proj.leadImg;
+      leadImg.alt = proj.title;
+    }
+
+    const specsBody = document.getElementById('pd-specs-body');
+    if (specsBody) {
+      specsBody.innerHTML = proj.specs.map(([k, v]) => `
+        <tr><th>${k}</th><td>${v}</td></tr>
+      `).join('');
+    }
+
+    const techList = document.getElementById('pd-tech-list');
+    if (techList) {
+      techList.innerHTML = proj.technologies.map((t) => `
+        <li><span class="spec-list__icon">&#9632;</span><span>${t}</span></li>
+      `).join('');
+    }
+
+    const milestonesWrap = document.getElementById('pd-milestones');
+    if (milestonesWrap) {
+      milestonesWrap.innerHTML = proj.milestones.map((m) => `
+        <div class="progress-row">
+          <div class="progress-row__head">
+            <span>${m.phase} <small style="color:var(--text-muted);font-weight:400;">(${m.date})</small></span>
+            <span style="color:var(--brand-amber);">${m.pct}%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-bar__fill" style="width:${m.pct}%"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const galleryWrap = document.getElementById('pd-gallery');
+    if (galleryWrap) {
+      galleryWrap.innerHTML = proj.gallery.map((g, idx) => `
+        <button type="button" class="gallery-item" data-lightbox-src="${g.src}" data-lightbox-caption="${g.caption}" aria-label="View project image ${idx + 1}">
+          <img src="${g.src}" alt="${g.caption}" loading="lazy">
+        </button>
+      `).join('');
+    }
+
+    document.querySelectorAll('[data-project-switch]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.projectSwitch === id);
+    });
+  }
+
+  /* ========================================================================
+     5. Lightbox Gallery & Equipment Spec Modal
+     ======================================================================== */
+  function initLightboxAndModals() {
+    const modal = document.getElementById('global-modal');
+    if (!modal) return;
+    const modalTitle = modal.querySelector('#modal-title');
+    const modalBody = modal.querySelector('#modal-body');
+    const closeBtn = modal.querySelector('#modal-close');
+
+    function openModal(title, html) {
+      if (modalTitle) modalTitle.textContent = title;
+      if (modalBody) modalBody.innerHTML = html;
+      modal.classList.add('is-open');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeModal() {
+      modal.classList.remove('is-open');
+      document.body.classList.remove('modal-open');
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+    });
+
+    // Delegate lightbox clicks
+    document.addEventListener('click', (e) => {
+      const lbItem = e.target.closest('[data-lightbox-src]');
+      if (lbItem) {
+        const src = lbItem.dataset.lightboxSrc;
+        const caption = lbItem.dataset.lightboxCaption || 'Architectural Site View';
+        openModal('Project Photographic Plate', `
+          <figure style="display:flex;flex-direction:column;gap:1rem;">
+            <img src="${src}" alt="${caption}" style="width:100%;max-height:68vh;object-fit:contain;background:#171B1F;">
+            <figcaption style="color:var(--text-muted);font-size:0.95rem;">${caption}</figcaption>
+          </figure>
+        `);
+        return;
+      }
+
+      const specBtn = e.target.closest('[data-equip-spec]');
+      if (specBtn) {
+        const name = specBtn.dataset.equipName;
+        const model = specBtn.dataset.equipModel;
+        const power = specBtn.dataset.equipPower;
+        const capacity = specBtn.dataset.equipCapacity;
+        const reach = specBtn.dataset.equipReach;
+        const telematics = specBtn.dataset.equipTelematics;
+        const img = specBtn.dataset.equipImg;
+
+        openModal(`${name} — Technical Specification`, `
+          <div class="grid grid-2" style="align-items:center;">
+            <img src="${img}" alt="${name}" style="width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--border-subtle);">
+            <div>
+              <span class="tag tag--amber" style="margin-bottom:0.75rem;">${model}</span>
+              <table class="data-table" style="min-width:0;margin-top:0.5rem;">
+                <tr><th>Rated Output</th><td>${power}</td></tr>
+                <tr><th>Operating Capacity</th><td>${capacity}</td></tr>
+                <tr><th>Working Reach</th><td>${reach}</td></tr>
+                <tr><th>Telematics Suite</th><td>${telematics}</td></tr>
+              </table>
+              <a href="request-quote.html" class="btn btn--primary btn--sm" style="margin-top:1.25rem;">Request Fleet Allocation</a>
+            </div>
+          </div>
+        `);
+      }
+    });
+  }
+
+  /* ========================================================================
+     6. Equipment & Blog Filters
+     ======================================================================== */
+  function initEquipmentFilter() {
+    const grid = document.getElementById('equipment-grid');
+    const btns = document.querySelectorAll('[data-equip-filter]');
+    if (!grid || !btns.length) return;
+
+    const cards = Array.from(grid.querySelectorAll('[data-equip-cat]'));
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.equipFilter;
+        btns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        cards.forEach((c) => {
+          c.style.display = cat === 'all' || c.dataset.equipCat === cat ? '' : 'none';
+        });
+      });
+    });
+  }
+
+  function initBlogFilter() {
+    const grid = document.getElementById('blog-grid');
+    const btns = document.querySelectorAll('[data-blog-filter]');
+    const search = document.getElementById('blog-search');
+    if (!grid || !btns.length) return;
+
+    const cards = Array.from(grid.querySelectorAll('[data-blog-cat]'));
+    let activeCat = 'all';
+    let q = '';
+
+    function update() {
+      cards.forEach((c) => {
+        const catOk = activeCat === 'all' || c.dataset.blogCat === activeCat;
+        const textOk = !q || c.textContent.toLowerCase().includes(q);
+        c.style.display = catOk && textOk ? '' : 'none';
+      });
+    }
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.blogFilter;
+        btns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        update();
+      });
+    });
+
+    if (search) {
+      search.addEventListener('input', (e) => {
+        q = e.target.value.trim().toLowerCase();
+        update();
+      });
+    }
+  }
+
+  function initBlogDetails() {
+    const bar = document.getElementById('reading-progress');
+    const article = document.getElementById('article-content');
+    if (bar && article) {
+      window.addEventListener('scroll', () => {
+        const rect = article.getBoundingClientRect();
+        const total = article.offsetHeight - window.innerHeight * 0.4;
+        const scrolled = Math.max(0, -rect.top + 120);
+        const pct = Math.min(100, Math.max(0, (scrolled / Math.max(1, total)) * 100));
+        bar.style.width = `${pct}%`;
+      }, { passive: true });
+    }
+
+    const copyBtn = document.getElementById('copy-article-link');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(window.location.href).catch(() => {});
+        }
+        window.BuildSphereToast('Link Copied', 'Article URL copied to your clipboard.', 'success');
+      });
+    }
+  }
+
+  /* ========================================================================
+     7. Contact Us Office Switcher & Consultation Form
+     ======================================================================== */
+  function initContactPage() {
+    const pins = document.querySelectorAll('[data-office-pin]');
+    const officeTitle = document.getElementById('map-office-title');
+    const officeAddr = document.getElementById('map-office-address');
+    const officePhone = document.getElementById('map-office-phone');
+    const officeCoords = document.getElementById('map-office-coords');
+
+    const offices = {
+      hq: {
+        title: 'North America Global HQ — Chicago',
+        addr: '450 West Wacker Drive, Suite 3800, Chicago, IL 60606',
+        phone: '+1 (312) 555-0194',
+        coords: '41.8868° N, 87.6382° W'
+      },
+      emea: {
+        title: 'EMEA Civil Engineering Hub — London',
+        addr: '22 Bishopsgate, Level 34, London EC2N 4BQ, UK',
+        phone: '+44 20 7946 0821',
+        coords: '51.5145° N, 0.0831° W'
+      },
+      mena: {
+        title: 'Middle East Mega-Projects — Dubai',
+        addr: 'DIFC Gate Village Building 08, Level 4, Dubai, UAE',
+        phone: '+971 4 555 0148',
+        coords: '25.2116° N, 55.2818° E'
+      },
+      apac: {
+        title: 'Asia-Pacific Transit Desk — Singapore',
+        addr: '10 Marina Boulevard, Marina Bay Financial Centre T2, Singapore',
+        phone: '+65 6555 0172',
+        coords: '1.2797° N, 103.8543° E'
+      }
+    };
+
+    if (pins.length) {
+      pins.forEach((pin) => {
+        pin.addEventListener('click', () => {
+          const data = offices[pin.dataset.officePin];
+          if (!data) return;
+          pins.forEach((p) => p.classList.remove('is-active'));
+          pin.classList.add('is-active');
+          if (officeTitle) officeTitle.textContent = data.title;
+          if (officeAddr) officeAddr.textContent = data.addr;
+          if (officePhone) officePhone.textContent = data.phone;
+          if (officeCoords) officeCoords.textContent = data.coords;
+        });
+      });
+    }
+
+    const contactForm = document.getElementById('contact-form');
+    if (contactForm) {
+      bindValidatedForm(contactForm, (fields) => {
+        const alertBox = document.getElementById('contact-alert');
+        if (alertBox) {
+          alertBox.className = 'form-alert form-alert--success is-visible';
+          alertBox.innerHTML = `<strong>Enquiry Dispatched:</strong> Thank you, ${escapeHtml(fields.name)}. Our regional civil engineering desk has assigned Reference #BS-${Math.floor(100000 + Math.random() * 899999)} and will respond within 1 business day.`;
+        }
+        window.BuildSphereToast('Consultation Scheduled', 'Your enquiry has been routed to our engineering team.', 'success');
+        contactForm.reset();
+      });
+    }
+  }
+
+  /* ========================================================================
+     8. Pricing Billing / Scope Model Toggle
+     ======================================================================== */
+  function initPricingPage() {
+    const modeBtns = document.querySelectorAll('[data-pricing-mode]');
+    const priceEls = document.querySelectorAll('[data-price-turnkey][data-price-advisory]');
+    if (!modeBtns.length || !priceEls.length) return;
+
+    modeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.pricingMode;
+        modeBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        priceEls.forEach((el) => {
+          const val = mode === 'advisory' ? el.dataset.priceAdvisory : el.dataset.priceTurnkey;
+          const unit = mode === 'advisory' ? el.dataset.unitAdvisory : el.dataset.unitTurnkey;
+          const numEl = el.querySelector('.price-val');
+          const unitEl = el.querySelector('.pricing-card__unit');
+          if (numEl) numEl.textContent = val;
+          if (unitEl && unit) unitEl.textContent = unit;
+        });
+      });
+    });
+  }
+
+  /* ========================================================================
+     9. Request a Quote — Multi-Section Form, File Dropzone & Live Summary
+     ======================================================================== */
+  function initQuotePage() {
+    const form = document.getElementById('quote-form');
+    if (!form) return;
+
+    const attachedFiles = [];
+    const dropzone = document.getElementById('quote-dropzone');
+    const fileInput = document.getElementById('quote-file-input');
+    const fileList = document.getElementById('quote-file-list');
+
+    function formatSize(bytes) {
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1048576) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / 1048576).toFixed(2)} MB`;
+    }
+
+    function renderFiles() {
+      if (!fileList) return;
+      fileList.innerHTML = attachedFiles.map((f, idx) => `
+        <div class="file-item">
+          <div>
+            <strong>${escapeHtml(f.name)}</strong>
+            <span style="color:var(--text-muted);margin-inline-start:0.6rem;">(${formatSize(f.size)})</span>
+          </div>
+          <button type="button" data-remove-file="${idx}" aria-label="Remove file" style="color:var(--status-error);font-weight:700;">&times; Remove</button>
+        </div>
+      `).join('');
+      updateSummary();
+    }
+
+    function handleFiles(files) {
+      Array.from(files).forEach((f) => {
+        if (attachedFiles.length < 6) {
+          attachedFiles.push({ name: f.name, size: f.size });
+        }
+      });
+      renderFiles();
+    }
+
+    if (dropzone && fileInput) {
+      dropzone.addEventListener('click', () => fileInput.click());
+      dropzone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          fileInput.click();
+        }
+      });
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length) handleFiles(e.target.files);
+      });
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('is-dragover');
+      });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('is-dragover'));
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('is-dragover');
+        if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+      });
+    }
+
+    if (fileList) {
+      fileList.addEventListener('click', (e) => {
+        const rm = e.target.closest('[data-remove-file]');
+        if (!rm) return;
+        attachedFiles.splice(parseInt(rm.dataset.removeFile, 10), 1);
+        renderFiles();
+      });
+    }
+
+    function updateSummary() {
+      const cat = form.querySelector('#q-category')?.value || 'Not selected';
+      const loc = form.querySelector('#q-location')?.value || 'Pending';
+      const area = form.querySelector('#q-area')?.value;
+      const unit = form.querySelector('#q-unit')?.value || 'sq ft';
+      const budget = form.querySelector('#q-budget')?.value || 'Not selected';
+      const timeline = form.querySelector('#q-timeline')?.value || 'Not selected';
+
+      const setSum = (id, v) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = v;
+      };
+      setSum('sum-category', cat);
+      setSum('sum-location', loc);
+      setSum('sum-area', area ? `${Number(area).toLocaleString()} ${unit}` : 'Pending');
+      setSum('sum-budget', budget);
+      setSum('sum-timeline', timeline);
+      setSum('sum-files', `${attachedFiles.length} attached`);
+    }
+
+    form.querySelectorAll('input, select, textarea').forEach((inp) => {
+      inp.addEventListener('input', updateSummary);
+      inp.addEventListener('change', updateSummary);
+    });
+    updateSummary();
+
+    bindValidatedForm(form, (fields) => {
+      const refCode = `BSQ-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 8999)}`;
+      const alertEl = document.getElementById('quote-success');
+      if (alertEl) {
+        alertEl.className = 'form-alert form-alert--success is-visible';
+        alertEl.innerHTML = `<div><strong>Quotation Request Received (${refCode})</strong><p style="margin-top:0.35rem;">Thank you, ${escapeHtml(fields.name)}. Our Pre-Construction Estimating Director will review your ${escapeHtml(fields.category || 'project')} parameters and issue a preliminary feasibility brief within 48 hours.</p></div>`;
+        alertEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      window.BuildSphereToast('Quote Request Submitted', `Reference ${refCode} assigned.`, 'success');
+      form.reset();
+      attachedFiles.length = 0;
+      renderFiles();
+    });
+  }
+
+  /* ========================================================================
+     10. Auth Pages (Login & Sign Up Validation, Password Toggle & Strength)
+     ======================================================================== */
+  function initAuthPages() {
+    // Password Visibility Toggles
+    document.querySelectorAll('[data-toggle-pass]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.dataset.togglePass;
+        const input = document.getElementById(targetId);
+        if (!input) return;
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        btn.textContent = show ? 'Hide' : 'Show';
+      });
+    });
+
+    // Login Page
+    const loginForm = document.getElementById('login-form');
+    if (loginForm) {
+      const savedUser = localStorage.getItem('buildsphere_remember_user');
+      const userField = document.getElementById('login-identity');
+      const rememberBox = document.getElementById('login-remember');
+      if (savedUser && userField) {
+        userField.value = savedUser;
+        if (rememberBox) rememberBox.checked = true;
+      }
+
+      bindValidatedForm(loginForm, (fields) => {
+        if (rememberBox && rememberBox.checked) {
+          localStorage.setItem('buildsphere_remember_user', fields.identity);
+        } else {
+          localStorage.removeItem('buildsphere_remember_user');
+        }
+        const alertEl = document.getElementById('login-alert');
+        if (alertEl) {
+          alertEl.className = 'form-alert form-alert--success is-visible';
+          alertEl.innerHTML = `<strong>Credentials Verified:</strong> Welcome back, ${escapeHtml(fields.identity)}. Your BuildSphere Client Engineering session token is active. <a href="index.html" style="text-decoration:underline;font-weight:700;margin-inline-start:6px;">Return to Home</a>`;
+        }
+        window.BuildSphereToast('Authenticated', 'Portal credentials verified.', 'success');
+      });
+
+      // Forgot Password Inline Modal/Panel
+      const forgotBtn = document.getElementById('forgot-pass-trigger');
+      const forgotPanel = document.getElementById('forgot-pass-panel');
+      const forgotForm = document.getElementById('forgot-pass-form');
+      if (forgotBtn && forgotPanel) {
+        forgotBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const hidden = forgotPanel.style.display === 'none' || !forgotPanel.style.display;
+          forgotPanel.style.display = hidden ? 'block' : 'none';
+        });
+      }
+      if (forgotForm) {
+        bindValidatedForm(forgotForm, (fields) => {
+          window.BuildSphereToast('Reset Sent', `Recovery instructions dispatched to ${fields.resetEmail}.`, 'success');
+          forgotPanel.style.display = 'none';
+          forgotForm.reset();
+        });
+      }
+    }
+
+    // Sign Up Page
+    const signupForm = document.getElementById('signup-form');
+    if (signupForm) {
+      const passInput = document.getElementById('su-password');
+      const confirmInput = document.getElementById('su-confirm');
+      const bars = document.querySelectorAll('.strength-bar');
+      const strengthLabel = document.getElementById('strength-label');
+
+      if (passInput && bars.length) {
+        passInput.addEventListener('input', () => {
+          const v = passInput.value;
+          let score = 0;
+          if (v.length >= 8) score++;
+          if (/[A-Z]/.test(v)) score++;
+          if (/[0-9]/.test(v)) score++;
+          if (/[^A-Za-z0-9]/.test(v)) score++;
+
+          const colors = ['var(--status-error)', 'var(--brand-amber)', '#447291', 'var(--status-success)'];
+          const labels = ['Weak', 'Fair', 'Strong', 'Enterprise Strong'];
+          bars.forEach((b, i) => {
+            b.style.backgroundColor = i < score ? colors[Math.max(0, score - 1)] : 'var(--border-subtle)';
+          });
+          if (strengthLabel) {
+            strengthLabel.textContent = v.length ? `Password Strength: ${labels[Math.max(0, score - 1)]}` : 'Minimum 8 characters with uppercase & number';
+          }
+        });
+      }
+
+      bindValidatedForm(signupForm, (fields) => {
+        if (passInput && confirmInput && passInput.value !== confirmInput.value) {
+          const group = confirmInput.closest('.form-group');
+          if (group) {
+            group.classList.add('has-error');
+            const err = group.querySelector('.form-error');
+            if (err) err.textContent = 'Passwords do not match.';
+          }
+          confirmInput.classList.add('is-invalid');
+          return;
+        }
+        const alertEl = document.getElementById('signup-alert');
+        if (alertEl) {
+          alertEl.className = 'form-alert form-alert--success is-visible';
+          alertEl.innerHTML = `<strong>Partner Account Registered:</strong> Thank you, ${escapeHtml(fields.fullName)}. Your BuildSphere tender & dossier profile has been created. <a href="login.html" style="text-decoration:underline;font-weight:700;margin-inline-start:6px;">Proceed to Login</a>`;
+        }
+        window.BuildSphereToast('Registration Complete', 'Your BuildSphere profile is ready.', 'success');
+        signupForm.reset();
+        bars.forEach((b) => (b.style.backgroundColor = 'var(--border-subtle)'));
+      });
+    }
+  }
+
+  /* ========================================================================
+     11. Status Pages (Coming Soon Countdown, Maintenance, 404 Route Filter)
+     ======================================================================== */
+  function initStatusPages() {
+    // Coming Soon Countdown
+    const cdDays = document.getElementById('cd-days');
+    const cdHours = document.getElementById('cd-hours');
+    const cdMins = document.getElementById('cd-mins');
+    const cdSecs = document.getElementById('cd-secs');
+
+    if (cdDays && cdHours && cdMins && cdSecs) {
+      const targetTime = Date.now() + (38 * 24 * 60 * 60 + 14 * 3600 + 27 * 60) * 1000;
+      const tick = () => {
+        const diff = Math.max(0, targetTime - Date.now());
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / (1000 * 60)) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+        cdDays.textContent = String(d).padStart(2, '0');
+        cdHours.textContent = String(h).padStart(2, '0');
+        cdMins.textContent = String(m).padStart(2, '0');
+        cdSecs.textContent = String(s).padStart(2, '0');
+      };
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    const notifyForm = document.getElementById('coming-soon-form');
+    if (notifyForm) {
+      bindValidatedForm(notifyForm, (fields) => {
+        window.BuildSphereToast('Alert Confirmed', `${fields.email} will be notified upon BuildSphere Nexus launch.`, 'success');
+        notifyForm.reset();
+      });
+    }
+
+    // 404 Quick Page Search
+    const routeSearch = document.getElementById('route-search');
+    const routeLinks = document.querySelectorAll('[data-route-item]');
+    if (routeSearch && routeLinks.length) {
+      routeSearch.addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        routeLinks.forEach((item) => {
+          item.style.display = !q || item.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
+      });
+    }
+  }
+
+  /* ========================================================================
+     12. Reusable Form Validation Helper
+     ======================================================================== */
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[c]));
+  }
+
+  function bindValidatedForm(form, onSuccess) {
+    form.setAttribute('novalidate', 'true');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let valid = true;
+      const values = {};
+
+      form.querySelectorAll('.form-group').forEach((g) => g.classList.remove('has-error'));
+      form.querySelectorAll('.form-control').forEach((c) => c.classList.remove('is-invalid', 'is-valid'));
+
+      const controls = form.querySelectorAll('input, select, textarea');
+      controls.forEach((ctrl) => {
+        const name = ctrl.name || ctrl.id;
+        const group = ctrl.closest('.form-group');
+
+        if (ctrl.type === 'checkbox') {
+          values[name] = ctrl.checked;
+          if (ctrl.hasAttribute('required') && !ctrl.checked) {
+            valid = false;
+            if (group) group.classList.add('has-error');
+          }
+          return;
+        }
+
+        const val = ctrl.value.trim();
+        values[name] = val;
+
+        if (ctrl.hasAttribute('required') && !val) {
+          valid = false;
+          ctrl.classList.add('is-invalid');
+          if (group) group.classList.add('has-error');
+          return;
+        }
+
+        if (ctrl.type === 'email' && val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+          valid = false;
+          ctrl.classList.add('is-invalid');
+          if (group) group.classList.add('has-error');
+          return;
+        }
+
+        if (ctrl.type === 'tel' && val && val.replace(/\D/g, '').length < 7) {
+          valid = false;
+          ctrl.classList.add('is-invalid');
+          if (group) group.classList.add('has-error');
+          return;
+        }
+
+        if (ctrl.minLength > 0 && val && val.length < ctrl.minLength) {
+          valid = false;
+          ctrl.classList.add('is-invalid');
+          if (group) group.classList.add('has-error');
+          return;
+        }
+
+        if (val) ctrl.classList.add('is-valid');
+      });
+
+      if (!valid) {
+        window.BuildSphereToast('Validation Required', 'Please review the highlighted fields before submitting.', 'error');
+        const firstInvalid = form.querySelector('.is-invalid, .has-error input');
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      onSuccess(values);
+    });
+  }
+
+  /* ========================================================================
+     13. Initialize Page Modules
+     ======================================================================== */
+  document.addEventListener('DOMContentLoaded', () => {
+    initHome2();
+    initProjectsFilter();
+    initServiceDetails();
+    initProjectDetails();
+    initLightboxAndModals();
+    initEquipmentFilter();
+    initBlogFilter();
+    initBlogDetails();
+    initContactPage();
+    initPricingPage();
+    initQuotePage();
+    initAuthPages();
+    initStatusPages();
+  });
+})();

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <rect width="48" height="48" rx="10" fill="#171B1F"/>
+  <!-- Main Amber Sphere Arc (24 deg clockwise through bottom/left to 244 deg) -->
+  <path d="M41.35 31.72A19 19 0 1 1 15.67 6.90" stroke="#E69A32" stroke-width="3.2" stroke-linecap="butt"/>
+  <!-- Complementary Blueprint Blue Upper-Right Meridian Arc (-54 deg to -6 deg) -->
+  <path d="M35.17 8.63A19 19 0 0 1 42.90 22.01" stroke="#5490B5" stroke-width="3.2" stroke-linecap="butt"/>
+  <!-- Architectural Skyline Monoliths -->
+  <polygon points="13.5,29.4 13.5,18.8 19.2,15.8 19.2,29.4" fill="#5490B5"/>
+  <polygon points="21.0,29.4 21.0,7.5 28.0,11.2 28.0,29.4" fill="#F6F4EF"/>
+  <polygon points="29.8,29.4 29.8,14.5 34.8,17.2 34.8,29.4" fill="#E69A32"/>
+  <!-- Structural Foundation Datum & Plinth (Cleanly Inset) -->
+  <rect x="12.5" y="31.2" width="23" height="2.4" fill="#F6F4EF"/>
+  <rect x="18.0" y="35.4" width="12" height="2.1" fill="#AEB5B9"/>
+</svg>

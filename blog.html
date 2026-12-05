@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engineering Journal &amp; Blog — BuildSphere Construction &amp; Infrastructure</title>
+  <meta name="description"
+    content="Construction insights, structural engineering innovations, industry briefings, and field progress updates from BuildSphere directors.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <script>
+    (function () {
+      var t = localStorage.getItem('buildsphere_theme') || 'light';
+      var d = localStorage.getItem('buildsphere_dir') || 'ltr';
+      document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+      document.documentElement.setAttribute('dir', d === 'rtl' ? 'rtl' : 'ltr');
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="BuildSphere Home"><svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M41.35 31.72A19 19 0 1 1 15.67 6.90" stroke="#E69A32" stroke-width="3.2" stroke-linecap="butt"/><path d="M35.17 8.63A19 19 0 0 1 42.90 22.01" stroke="var(--logo-blue, #31566F)" stroke-width="3.2" stroke-linecap="butt"/><polygon points="13.5,29.4 13.5,18.8 19.2,15.8 19.2,29.4" fill="var(--logo-blue, #31566F)"/><polygon points="21.0,29.4 21.0,7.5 28.0,11.2 28.0,29.4" fill="currentColor"/><polygon points="29.8,29.4 29.8,14.5 34.8,17.2 34.8,29.4" fill="#E69A32"/><rect x="12.5" y="31.2" width="23" height="2.4" fill="currentColor"/><rect x="18.0" y="35.4" width="12" height="2.1" fill="var(--logo-sub, #525B63)"/></svg><span class="brand-wordmark"><span class="brand-wordmark__name">Build<span>Sphere</span></span><span
+            class="brand-wordmark__sub">Civil &amp; Infrastructure</span></span></a>
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <div class="nav-item"><a href="index.html" class="nav-link">Home <svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <path d="m6 9 6 6 6-6" />
+            </svg></a>
+          <div class="nav-dropdown"><a href="index.html"><span>Home Flagship</span><span
+                class="nav-dropdown__tag">01</span></a><a href="home-2.html"><span>Home Editorial</span><span
+                class="nav-dropdown__tag">02</span></a></div>
+        </div>
+        <div class="nav-item"><a href="about.html" class="nav-link">Company <svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <path d="m6 9 6 6 6-6" />
+            </svg></a>
+          <div class="nav-dropdown"><a href="about.html"><span>About Us</span><span
+                class="nav-dropdown__tag">Heritage</span></a><a href="industries.html"><span>Industries</span><span
+                class="nav-dropdown__tag">6 Sectors</span></a><a href="equipment.html"><span>Equipment Fleet</span><span
+                class="nav-dropdown__tag">Machinery</span></a><a href="pricing.html"><span>Pricing &amp;
+                Models</span><span class="nav-dropdown__tag">Packages</span></a></div>
+        </div>
+        <div class="nav-item"><a href="services.html" class="nav-link">Services <svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <path d="m6 9 6 6 6-6" />
+            </svg></a>
+          <div class="nav-dropdown"><a href="services.html"><span>All Services</span><span
+                class="nav-dropdown__tag">Overview</span></a><a href="service-details.html"><span>Service
+                Details</span><span class="nav-dropdown__tag">Specs</span></a></div>
+        </div>
+        <div class="nav-item"><a href="projects.html" class="nav-link">Projects <svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <path d="m6 9 6 6 6-6" />
+            </svg></a>
+          <div class="nav-dropdown"><a href="projects.html"><span>Project Portfolio</span><span
+                class="nav-dropdown__tag">Gallery</span></a><a href="project-details.html"><span>Project
+                Details</span><span class="nav-dropdown__tag">Case Study</span></a></div>
+        </div>
+        <div class="nav-item"><a href="blog.html" class="nav-link">Insights <svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <path d="m6 9 6 6 6-6" />
+            </svg></a>
+          <div class="nav-dropdown"><a href="blog.html"><span>Engineering Journal</span><span
+                class="nav-dropdown__tag">Articles</span></a><a href="blog-details.html"><span>Featured
+                Article</span><span class="nav-dropdown__tag">Deep Dive</span></a></div>
+        </div>
+        <div class="nav-item"><a href="contact.html" class="nav-link">Contact</a></div>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-dir-toggle aria-pressed="false"><span
+            data-dir-label>RTL</span></button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false"><svg class="icon-moon"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg><svg class="icon-sun" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg></button>
+        <a href="login.html" class="icon-btn header-login-btn"><svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg><span>Login</span></a>
+        <a href="request-quote.html" class="btn btn--primary btn--sm header-cta">Request a Quote</a>
+        <button type="button" id="mobile-menu-open" class="hamburger-btn" aria-label="Open menu"
+          aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <path d="M3 6h18M3 12h18M3 18h18" />
+          </svg></button>
+      </div>
+    </div>
+  </header>
+
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside id="mobile-drawer" class="mobile-drawer" aria-hidden="true" aria-label="Mobile Navigation">
+    <div class="mobile-drawer__head"><a href="index.html" class="brand-logo"><span class="brand-wordmark__name">Build<span>Sphere</span></span></a><button type="button" id="mobile-menu-close"
+        class="icon-btn" aria-label="Close menu">&times;</button></div>
+    <div class="mobile-drawer__body">
+      <div class="mobile-nav-group"><button type="button" class="mobile-nav-trigger" aria-expanded="false">Home
+          <span>+</span></button>
+        <div class="mobile-nav-sub"><a href="index.html">Home Flagship</a><a href="home-2.html">Home Editorial</a></div>
+      </div>
+      <div class="mobile-nav-group"><button type="button" class="mobile-nav-trigger" aria-expanded="false">Company &amp;
+          Fleet <span>+</span></button>
+        <div class="mobile-nav-sub"><a href="about.html">About Us</a><a href="industries.html">Industries</a><a
+            href="equipment.html">Equipment Fleet</a><a href="pricing.html">Pricing &amp; Packages</a></div>
+      </div>
+      <div class="mobile-nav-group"><button type="button" class="mobile-nav-trigger" aria-expanded="false">Services
+          &amp; Portfolio <span>+</span></button>
+        <div class="mobile-nav-sub"><a href="services.html">Services Overview</a><a href="service-details.html">Service
+            Details</a><a href="projects.html">Projects Portfolio</a><a href="project-details.html">Project Details</a>
+        </div>
+      </div>
+      <div class="mobile-nav-group is-open"><button type="button" class="mobile-nav-trigger"
+          aria-expanded="true">Insights &amp; Portal <span>+</span></button>
+        <div class="mobile-nav-sub"><a href="blog.html">Engineering Blog</a><a href="blog-details.html">Featured
+            Article</a><a href="contact.html">Contact Us</a><a href="login.html">Client Login</a><a
+            href="signup.html">Partner Sign Up</a></div>
+      </div>
+    </div>
+    <div class="mobile-drawer__foot">
+      <div class="mobile-drawer__toggles"><button type="button" class="icon-btn" data-theme-toggle><span
+            data-theme-label>Dark</span> Mode</button><button type="button" class="icon-btn" data-dir-toggle><span
+            data-dir-label>RTL</span> Layout</button></div><a href="request-quote.html" class="btn btn--primary"
+        style="width:100%;">Request a Quote</a>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="page-banner__bg">
+        <img src="assets/images/blog-bim.webp" alt="Architectural BIM 3D modeling engineering visual">
+      </div>
+      <div class="container">
+        <div class="page-banner__content">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span
+              class="breadcrumb__sep">/</span><span>Engineering Insights</span></nav>
+          <span class="eyebrow eyebrow--light">TECHNICAL JOURNAL &amp; FIELD REPORTS</span>
+          <h1 class="display-xl">Construction Research &amp; Structural Innovations.</h1>
+          <p class="page-banner__desc">Whitepapers, site engineering breakthroughs, low-carbon material benchmarks, and
+            executive project briefings.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Featured Article Lead -->
+          <article class="card grid grid-asymmetric reveal" style="padding:0;overflow:hidden;">
+            <div style="aspect-ratio:16/10;overflow:hidden;height:100%;">
+              <img src="assets/images/blog-bim.webp" alt="LOD-400 BIM Structural Twin"
+                style="width:100%;height:100%;object-fit:cover;">
+            </div>
+            <div style="padding:clamp(1.75rem,3vw,2.75rem);display:flex;flex-direction:column;gap:1rem;">
+              <span class="tag tag--amber">FEATURED RESEARCH // NOV 2026</span>
+              <h2 class="heading-lg">How LOD-400 BIM &amp; Embedded Strain Sensors Cut Tower Overruns by 31%</h2>
+              <p class="card__text">A technical field breakdown of BuildSphere's digital twin execution across the
+                45-story Veridian Sovereign Tower and Bayfront bridge trusses.</p>
+              <div class="card__meta"><span>By Elena Novak, RIBA</span><span>7 Min Read</span></div>
+              <div style="margin-top:0.5rem;">
+                <a href="blog-details.html" class="btn btn--primary">Read Full Technical Paper</a>
+              </div>
+            </div>
+          </article>
+      </div>
+    </section>
+
+    <!-- 3. Filterable Engineering Articles Grid -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="filter-bar">
+          <div class="filter-pills">
+            <button type="button" class="filter-btn is-active" data-blog-filter="all">All Articles</button>
+            <button type="button" class="filter-btn" data-blog-filter="engineering">Engineering Innovations</button>
+            <button type="button" class="filter-btn" data-blog-filter="materials">Low-Carbon Materials</button>
+            <button type="button" class="filter-btn" data-blog-filter="updates">Project Updates</button>
+            <button type="button" class="filter-btn" data-blog-filter="safety">Safety &amp; Policy</button>
+          </div>
+          <input type="search" id="blog-search" class="form-control" placeholder="Search insights..."
+            aria-label="Search blog articles" style="width:230px;padding:0.5rem 0.85rem;">
+        </div>
+
+        <div class="grid grid-3" id="blog-grid">
+          <article class="card reveal" data-blog-cat="materials">
+            <div class="card__media">
+              <img src="assets/images/blog-rebar.webp" alt="Structural rebar mat placement in fresh low-carbon concrete"
+                loading="lazy">
+              <span class="card__badge">Materials</span>
+            </div>
+            <div class="card__body">
+              <div class="card__meta"><span>Oct 18, 2026</span><span>6 Min Read</span></div>
+              <h2 class="card__title">Slag-Blended 85 MPa Concrete in Marine Caisson Foundations</h2>
+              <p class="card__text">Field test data proving 34% embodied carbon reductions alongside superior
+                chloride-ion resistance in estuary bridge piers.</p>
+              <div class="card__footer"><a href="blog-details.html" class="text-link">Read Article &rarr;</a></div>
+            </div>
+          </article>
+
+          <article class="card reveal reveal--delay-1" data-blog-cat="engineering">
+            <div class="card__media">
+              <img src="assets/images/blog-modular.webp" alt="Prefabricated bridge steel box girder erection over river"
+                loading="lazy">
+              <span class="card__badge">Engineering</span>
+            </div>
+            <div class="card__body">
+              <div class="card__meta"><span>Sep 29, 2026</span><span>8 Min Read</span></div>
+              <h2 class="card__title">Balanced-Cantilever Launching Without Disrupting Shipping Lanes</h2>
+              <p class="card__text">Engineering tolerances behind launching 420-ton match-cast composite segments 55
+                meters above active river traffic.</p>
+              <div class="card__footer"><a href="blog-details.html" class="text-link">Read Article &rarr;</a></div>
+            </div>
+          </article>
+
+          <article class="card reveal reveal--delay-2" data-blog-cat="updates">
+            <div class="card__media">
+              <img src="assets/images/proj-metro.webp" alt="Solaris Intermodal Metro Terminal vaulted steel roof"
+                loading="lazy">
+              <span class="card__badge">Project Update</span>
+            </div>
+            <div class="card__body">
+              <div class="card__meta"><span>Sep 12, 2026</span><span>5 Min Read</span></div>
+              <h2 class="card__title">Solaris Metro Terminal Vaulted Canopy Achieves Structural Topping-Out</h2>
+              <p class="card__text">Our transit division completes the 84-meter clear-span steel diagrid shell on
+                schedule above three active metro bores.</p>
+              <div class="card__footer"><a href="blog-details.html" class="text-link">Read Article &rarr;</a></div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-blog-cat="safety">
+            <div class="card__media">
+              <img src="assets/images/equip-crane.webp" alt="Tower crane anti-collision telemetry monitoring"
+                loading="lazy">
+              <span class="card__badge">Safety</span>
+            </div>
+            <div class="card__body">
+              <div class="card__meta"><span>Aug 24, 2026</span><span>4 Min Read</span></div>
+              <h2 class="card__title">Reaching 14 Million Safe Work-Hours With Radar Crane Telemetry</h2>
+              <p class="card__text">How automated wind-envelope alerts and anti-collision crane interlocks transformed
+                safety on dense downtown high-rises.</p>
+              <div class="card__footer"><a href="blog-details.html" class="text-link">Read Article &rarr;</a></div>
+            </div>
+          </article>
+
+          <article class="card reveal reveal--delay-1" data-blog-cat="engineering">
+            <div class="card__media">
+              <img src="assets/images/proj-highway.webp" alt="3D GPS highway grading and expressway interchange"
+                loading="lazy">
+              <span class="card__badge">Mobility</span>
+            </div>
+            <div class="card__body">
+              <div class="card__meta"><span>Aug 05, 2026</span><span>6 Min Read</span></div>
+              <h2 class="card__title">Polymer-Modified SMA Paving for High-Axle Freight Corridors</h2>
+              <p class="card__text">Extending expressway wearing-course fatigue intervals to 25 years using thermal
+                infrared screed verification.</p>
+              <div class="card__footer"><a href="blog-details.html" class="text-link">Read Article &rarr;</a></div>
+            </div>
+          </article>
+
+          <article class="card reveal reveal--delay-2" data-blog-cat="updates">
+            <div class="card__media">
+              <img src="assets/images/proj-industrial.webp" alt="Titan Clean-Tech Industrial Hub solar microgrid"
+                loading="lazy">
+              <span class="card__badge">Clean-Tech</span>
+            </div>
+            <div class="card__body">
+              <div class="card__meta"><span>Jul 19, 2026</span><span>5 Min Read</span></div>
+              <h2 class="card__title">Commissioning 14MW Rooftop Microgrids Across Logistics Campuses</h2>
+              <p class="card__text">Integrating battery storage and megawatt heavy-fleet charging directly into
+                industrial long-span roof trusses.</p>
+              <div class="card__footer"><a href="blog-details.html" class="text-link">Read Article &rarr;</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Technical Whitepaper Series -->
+    <section class="section section--dark">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__intro">
+            <span class="eyebrow eyebrow--light">RESEARCH PUBLICATIONS</span>
+            <h2 class="display-lg">BuildSphere Engineering Whitepaper Series</h2>
+          </div>
+        </div>
+        <div class="grid grid-3">
+          <div class="card"
+            style="background:rgba(255,255,255,0.03);border-color:var(--border-on-dark);padding:1.65rem;">
+            <span class="tag tag--amber">MONOGRAPH 01</span>
+            <h3 class="heading-sm" style="margin-block:0.75rem;color:#F6F4EF;">Seismic Outrigger Damping</h3>
+            <p style="color:#AEB5B9;font-size:0.9rem;">Comparative dynamic modeling of belt trusses vs. tuned liquid
+              sloshing dampers.</p>
+          </div>
+          <div class="card"
+            style="background:rgba(255,255,255,0.03);border-color:var(--border-on-dark);padding:1.65rem;">
+            <span class="tag tag--amber">MONOGRAPH 02</span>
+            <h3 class="heading-sm" style="margin-block:0.75rem;color:#F6F4EF;">Marine Caisson Durability</h3>
+            <p style="color:#AEB5B9;font-size:0.9rem;">120-year corrosion barrier modeling in brackish estuary
+              environments.</p>
+          </div>
+          <div class="card"
+            style="background:rgba(255,255,255,0.03);border-color:var(--border-on-dark);padding:1.65rem;">
+            <span class="tag tag--amber">MONOGRAPH 03</span>
+            <h3 class="heading-sm" style="margin-block:0.75rem;color:#F6F4EF;">3D GNSS Paving Uniformity</h3>
+            <p style="color:#AEB5B9;font-size:0.9rem;">International Roughness Index telemetry across 48 lane-kilometers
+              of SMA highways.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Editorial Contributors -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__intro">
+            <span class="eyebrow">EDITORIAL BOARD</span>
+            <h2 class="display-lg">Chartered Directors Authoring Our Research</h2>
+          </div>
+          <a href="about.html" class="text-link">Meet Full Leadership &rarr;</a>
+        </div>
+        <div class="grid grid-3">
+          <div class="card" style="padding:1.5rem;">
+            <h3 class="heading-sm">Marcus Vance, PE, SE</h3>
+            <div class="tech-code" style="color:var(--text-accent);margin-block:0.35rem;">LONG-SPAN BRIDGES</div>
+            <p class="card__text">Published author of 14 peer-reviewed bridge erection papers and Chief Executive of
+              BuildSphere.</p>
+          </div>
+          <div class="card" style="padding:1.5rem;">
+            <h3 class="heading-sm">Dr. Nadia Alverez, PhD</h3>
+            <div class="tech-code" style="color:var(--text-accent);margin-block:0.35rem;">GEOTECHNICS &amp; MATERIALS
+            </div>
+            <p class="card__text">Specializes in deep foundation seismic stability and slag-blended high-strength
+              concretes.</p>
+          </div>
+          <div class="card" style="padding:1.5rem;">
+            <h3 class="heading-sm">Elena Novak, RIBA</h3>
+            <div class="tech-code" style="color:var(--text-accent);margin-block:0.35rem;">DIGITAL TWINS &amp; BIM</div>
+            <p class="card__text">Leads ISO 19650 common data research and automated CNC structural steel fabrication.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Journal Briefing CTA -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="cta-band">
+          <div class="cta-band__grid">
+            <div class="cta-band__text">
+              <span class="eyebrow eyebrow--light">REQUEST TECHNICAL BRIEFING</span>
+              <h2 class="display-lg">Discuss Engineering Innovation on Your Next Build</h2>
+              <p>Invite BuildSphere's technical specialists to review structural systems, green concrete options, or
+                crane logistics.</p>
+            </div>
+            <div class="btn-group">
+              <a href="request-quote.html" class="btn btn--primary btn--lg">Request Project Quote</a>
+              <a href="contact.html" class="btn btn--outline-light btn--lg">Speak With Directors</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><a href="index.html" class="brand-logo" style="color:#F6F4EF;"><svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M41.35 31.72A19 19 0 1 1 15.67 6.90" stroke="#E69A32" stroke-width="3.2" stroke-linecap="butt"/><path d="M35.17 8.63A19 19 0 0 1 42.90 22.01" stroke="var(--logo-blue, #31566F)" stroke-width="3.2" stroke-linecap="butt"/><polygon points="13.5,29.4 13.5,18.8 19.2,15.8 19.2,29.4" fill="var(--logo-blue, #31566F)"/><polygon points="21.0,29.4 21.0,7.5 28.0,11.2 28.0,29.4" fill="currentColor"/><polygon points="29.8,29.4 29.8,14.5 34.8,17.2 34.8,29.4" fill="#E69A32"/><rect x="12.5" y="31.2" width="23" height="2.4" fill="currentColor"/><rect x="18.0" y="35.4" width="12" height="2.1" fill="var(--logo-sub, #525B63)"/></svg><span class="brand-wordmark"><span class="brand-wordmark__name">Build<span>Sphere</span></span><span
+                class="brand-wordmark__sub">Civil &amp; Infrastructure</span></span></a>
+          <p class="footer-brand-desc">Premier civil construction, structural engineering, and turnkey infrastructure
+            development across North America, EMEA, and Asia-Pacific.</p>
+          <div class="footer-certs"><span class="cert-pill">ISO 9001:2015</span><span class="cert-pill">ISO 19650
+              BIM</span><span class="cert-pill">ISO 45001 SAFETY</span><span class="cert-pill">LEED PLATINUM</span>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col__title">Architecture &amp; Works</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Home Flagship</a></li>
+            <li><a href="home-2.html">Home Editorial</a></li>
+            <li><a href="about.html">About BuildSphere</a></li>
+            <li><a href="services.html">Services Overview</a></li>
+            <li><a href="service-details.html">Service Specifications</a></li>
+            <li><a href="projects.html">Project Portfolio</a></li>
+            <li><a href="project-details.html">Project Case Studies</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col__title">Resources &amp; Sectors</div>
+          <ul class="footer-links">
+            <li><a href="equipment.html">Heavy Equipment Fleet</a></li>
+            <li><a href="industries.html">Industries Served</a></li>
+            <li><a href="pricing.html">Pricing &amp; Packages</a></li>
+            <li><a href="request-quote.html">Request a Quote</a></li>
+            <li><a href="blog.html">Engineering Insights</a></li>
+            <li><a href="blog-details.html">Featured Research</a></li>
+            <li><a href="contact.html">Contact &amp; Offices</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col__title">Engineering Briefings</div>
+          <p style="font-size:0.9rem;color:#AEB5B9;">Quarterly structural engineering whitepapers, project milestones,
+            and safety dispatches.</p>
+          <form class="footer-newsletter" data-newsletter-form novalidate><input type="email"
+              placeholder="Work email address" aria-label="Email address" required><button type="submit"
+              class="btn btn--primary btn--sm">Join</button></form>
+          <div style="margin-top:1.5rem;">
+            <div class="footer-col__title" style="margin-bottom:0.65rem;">Portals &amp; Status</div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.6rem 1rem;font-size:0.84rem;color:#AEB5B9;"><a
+                href="login.html">Client Login</a><a href="signup.html">Sign Up</a><a href="coming-soon.html">Coming
+                Soon</a><a href="maintenance.html">Maintenance</a><a href="404.html">404 Page</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>&copy; 2026 BuildSphere Construction &amp; Infrastructure Development. All rights
+          reserved.</span>
+        <div class="footer-bottom__links"><span>HQ: 450 W Wacker Dr, Chicago</span><a href="tel:+13125550194">+1 (312)
+            555-0194</a><a href="mailto:tenders@buildsphere-infra.com">tenders@buildsphere-infra.com</a></div>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+
+</html>
