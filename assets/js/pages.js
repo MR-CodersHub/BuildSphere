@@ -1410,7 +1410,177 @@
   }
 
   /* ========================================================================
-     14. Initialize Page Modules
+     14. Privacy, Terms & Architectural Sitemap Modules
+     ======================================================================== */
+  function initLegalPages() {
+    // 1. Live LocalStorage Preference Inspector on Privacy Policy
+    const inspector = document.getElementById('privacy-inspector');
+    if (inspector) {
+      const themeEl = document.getElementById('pref-theme-status');
+      const dirEl = document.getElementById('pref-dir-status');
+      const resetBtn = document.getElementById('reset-prefs-btn');
+
+      function refreshInspector() {
+        const storedTheme = localStorage.getItem('buildsphere_theme');
+        const storedDir = localStorage.getItem('buildsphere_dir');
+        const activeTheme = document.documentElement.getAttribute('data-theme') || 'light';
+        const activeDir = document.documentElement.getAttribute('dir') || 'ltr';
+
+        if (themeEl) {
+          themeEl.textContent = storedTheme
+            ? `${storedTheme.toUpperCase()} (Stored)`
+            : `${activeTheme.toUpperCase()} (Default)`;
+        }
+        if (dirEl) {
+          dirEl.textContent = storedDir
+            ? `${storedDir.toUpperCase()} (Stored)`
+            : `${activeDir.toUpperCase()} (Default)`;
+        }
+      }
+
+      if ('MutationObserver' in window) {
+        const attrObs = new MutationObserver(refreshInspector);
+        attrObs.observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ['data-theme', 'dir']
+        });
+      } else {
+        document.addEventListener('click', (e) => {
+          if (e.target.closest('[data-theme-toggle]') || e.target.closest('[data-dir-toggle]')) {
+            setTimeout(refreshInspector, 25);
+          }
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          if (document.documentElement.getAttribute('data-theme') === 'dark') {
+            document.querySelector('[data-theme-toggle]')?.click();
+          }
+          if (document.documentElement.getAttribute('dir') === 'rtl') {
+            document.querySelector('[data-dir-toggle]')?.click();
+          }
+          localStorage.removeItem('buildsphere_theme');
+          localStorage.removeItem('buildsphere_dir');
+          refreshInspector();
+          window.BuildSphereToast('Storage Cleared', 'Browser theme and layout preferences were reset to defaults.', 'success');
+        });
+      }
+
+      refreshInspector();
+    }
+
+    // 2. Data Rights Request Form on Privacy Policy
+    const privacyForm = document.getElementById('privacy-request-form');
+    if (privacyForm) {
+      bindValidatedForm(privacyForm, (fields) => {
+        const alertEl = document.getElementById('privacy-form-alert');
+        const refId = `BS-DPO-${Math.floor(10000 + Math.random() * 89999)}`;
+        if (alertEl) {
+          alertEl.className = 'form-alert form-alert--success is-visible';
+          alertEl.innerHTML = `<strong>Request Logged (${refId}):</strong> Thank you, ${escapeHtml(fields.requesterName)}. Your ${escapeHtml(fields.requestType)} enquiry has been assigned to the BuildSphere Data Compliance Desk.`;
+        }
+        window.BuildSphereToast('Governance Request Logged', `Compliance ticket ${refId} queued for review.`, 'success');
+        privacyForm.reset();
+      });
+    }
+
+    // 3. Sticky Legal Table of Contents Active Highlighting
+    const tocLinks = Array.from(document.querySelectorAll('.legal-toc__list a[href^="#"]'));
+    if (tocLinks.length) {
+      const clauses = tocLinks
+        .map((lnk) => document.querySelector(lnk.getAttribute('href')))
+        .filter(Boolean);
+
+      tocLinks.forEach((lnk) => {
+        lnk.addEventListener('click', () => {
+          tocLinks.forEach((a) => a.classList.remove('is-active'));
+          lnk.classList.add('is-active');
+        });
+      });
+
+      if ('IntersectionObserver' in window && clauses.length) {
+        const obs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const id = `#${entry.target.id}`;
+                tocLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === id));
+              }
+            });
+          },
+          { rootMargin: '-22% 0px -65% 0px' }
+        );
+        clauses.forEach((c) => obs.observe(c));
+      }
+    }
+  }
+
+  function initSitemapPage() {
+    const grid = document.getElementById('sitemap-grid');
+    if (!grid) return;
+
+    const cards = Array.from(grid.querySelectorAll('.sitemap-card'));
+    const filterBtns = document.querySelectorAll('[data-sitemap-filter]');
+    const searchInput = document.getElementById('sitemap-search');
+    const countLabel = document.getElementById('sitemap-count');
+    const emptyState = document.getElementById('sitemap-empty');
+
+    let activeCat = 'all';
+    let query = '';
+
+    function applySitemapFilter() {
+      let visibleCards = 0;
+      let visibleLinks = 0;
+
+      cards.forEach((card) => {
+        const cat = card.dataset.sitemapCat || '';
+        const matchesCat = activeCat === 'all' || cat === activeCat;
+        const links = Array.from(card.querySelectorAll('.sitemap-links a'));
+        let matchedCardLinks = 0;
+
+        links.forEach((lnk) => {
+          const hit = !query || lnk.textContent.toLowerCase().includes(query) || (card.dataset.tags || '').toLowerCase().includes(query);
+          lnk.style.display = hit ? '' : 'none';
+          if (hit) matchedCardLinks++;
+        });
+
+        const showCard = matchesCat && matchedCardLinks > 0;
+        card.style.display = showCard ? '' : 'none';
+        if (showCard) {
+          visibleCards++;
+          visibleLinks += matchedCardLinks;
+        }
+      });
+
+      if (countLabel) {
+        countLabel.textContent = `Showing ${visibleCards} Groups • ${visibleLinks} Destinations`;
+      }
+      if (emptyState) {
+        emptyState.style.display = visibleCards === 0 ? 'block' : 'none';
+      }
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.sitemapFilter || 'all';
+        filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        applySitemapFilter();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        query = e.target.value.trim().toLowerCase();
+        applySitemapFilter();
+      });
+    }
+
+    applySitemapFilter();
+  }
+
+  /* ========================================================================
+     15. Initialize Page Modules
      ======================================================================== */
   document.addEventListener('DOMContentLoaded', () => {
     initHome2();
@@ -1429,5 +1599,7 @@
     initBlueprintXray();
     initCompareSlider();
     initMaterialCalculator();
+    initLegalPages();
+    initSitemapPage();
   });
 })();
