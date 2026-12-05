@@ -201,13 +201,17 @@
       });
     });
 
+    function closeDropdowns() {
+      document.querySelectorAll('.nav-item.is-open').forEach((i) => {
+        i.classList.remove('is-open');
+        const tr = i.querySelector('[aria-expanded]');
+        if (tr) tr.setAttribute('aria-expanded', 'false');
+      });
+    }
+
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('.nav-item')) {
-        document.querySelectorAll('.nav-item.is-open').forEach((i) => {
-          i.classList.remove('is-open');
-          const tr = i.querySelector('[aria-expanded]');
-          if (tr) tr.setAttribute('aria-expanded', 'false');
-        });
+      if (!e.target.closest('.nav-item') || e.target.closest('.nav-dropdown a')) {
+        closeDropdowns();
       }
     });
 
@@ -231,7 +235,9 @@
     if (backdrop) backdrop.addEventListener('click', () => setDrawer(false));
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && drawer && drawer.classList.contains('is-open')) {
+      if (e.key !== 'Escape') return;
+      closeDropdowns();
+      if (drawer && drawer.classList.contains('is-open')) {
         setDrawer(false);
       }
     });
@@ -426,6 +432,7 @@
      7. Back-to-Top Button & Footer Newsletter
      ======================================================================== */
   function initBackToTop() {
+    if (document.body.classList.contains('auth-page')) return;
     let btn = document.getElementById('back-to-top');
     if (!btn) {
       btn = document.createElement('button');
@@ -524,7 +531,7 @@
 
     // Floating Architectural Elevation HUD Gauge on Main Content Pages
     const mainEl = document.querySelector('main');
-    const isAuthOrError = document.querySelector('.auth-shell, .status-page');
+    const isAuthOrError = document.querySelector('.auth-shell, .status-page') || document.body.classList.contains('auth-page');
     if (mainEl && !isAuthOrError && !document.getElementById('elevation-hud')) {
       const hud = document.createElement('aside');
       hud.id = 'elevation-hud';

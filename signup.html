@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Partner Sign Up — BuildSphere Construction &amp; Infrastructure</title>
-  <meta name="description" content="Register a BuildSphere Client or Trade Partner account to submit RFPs, track pre-qualification dossiers, and receive engineering specifications.">
+  <title>Create Account — BuildSphere Construction &amp; Infrastructure</title>
+  <meta name="description" content="Create a BuildSphere account to access project briefs, tender dossiers and engineering specifications.">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
@@ -21,301 +21,115 @@
   </script>
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/auth.css">
 </head>
-<body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-
-  
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="brand-logo" aria-label="BuildSphere Home">
+<body class="auth-page">
+  <main id="main-content" class="auth-page__main">
+    <section class="auth-card auth-card--register" aria-labelledby="auth-title">
+      <a href="index.html" class="brand-logo auth-card__brand" aria-label="BuildSphere Home">
         <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M41.35 31.72A19 19 0 1 1 15.67 6.90" stroke="#E69A32" stroke-width="3.2" stroke-linecap="butt"/><path d="M35.17 8.63A19 19 0 0 1 42.90 22.01" stroke="var(--logo-blue, #31566F)" stroke-width="3.2" stroke-linecap="butt"/><polygon points="13.5,29.4 13.5,18.8 19.2,15.8 19.2,29.4" fill="var(--logo-blue, #31566F)"/><polygon points="21.0,29.4 21.0,7.5 28.0,11.2 28.0,29.4" fill="currentColor"/><polygon points="29.8,29.4 29.8,14.5 34.8,17.2 34.8,29.4" fill="#E69A32"/><rect x="12.5" y="31.2" width="23" height="2.4" fill="currentColor"/><rect x="18.0" y="35.4" width="12" height="2.1" fill="var(--logo-sub, #525B63)"/></svg>
         <span class="brand-wordmark">
           <span class="brand-wordmark__name">Build<span>Sphere</span></span>
           <span class="brand-wordmark__sub">Civil &amp; Infrastructure</span>
         </span>
       </a>
-      <nav class="primary-nav" aria-label="Primary Navigation">
-        <div class="nav-item"><a href="index.html" class="nav-link">Home</a></div>
-        <div class="nav-item"><a href="home-2.html" class="nav-link">Home 2</a></div>
-        <div class="nav-item"><a href="about.html" class="nav-link">About</a></div>
-        <div class="nav-item"><a href="services.html" class="nav-link">Services</a></div>
-        <div class="nav-item"><a href="projects.html" class="nav-link">Projects</a></div>
-        <div class="nav-item">
-          <a href="equipment.html" class="nav-link">Equipment <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
-          <div class="nav-dropdown">
-            <a href="equipment.html"><span>Equipment Fleet</span><span class="nav-dropdown__tag">Machinery</span></a>
-            <a href="industries.html"><span>Industries</span><span class="nav-dropdown__tag">Sectors</span></a>
-          </div>
-        </div>
-        <div class="nav-item"><a href="pricing.html" class="nav-link">Pricing</a></div>
-        <div class="nav-item"><a href="blog.html" class="nav-link">Blog</a></div>
-        <div class="nav-item"><a href="contact.html" class="nav-link">Contact</a></div>
-      </nav>
-      <div class="header-actions">
-        <button type="button" class="icon-btn" data-dir-toggle aria-pressed="false" aria-label="Toggle text direction" title="Toggle RTL / LTR"><span data-dir-label>RTL</span></button>
-        <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Toggle color theme" title="Toggle Light / Dark">
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-          <svg class="icon-sun" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41-1.41M19.07 4.93l-1.41 1.41"/></svg>
-        </button>
-        <div class="nav-item profile-menu">
-          <button type="button" class="icon-btn profile-trigger" aria-haspopup="true" aria-expanded="false" aria-label="Profile Menu" title="Account Menu">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          </button>
-          <div class="nav-dropdown nav-dropdown--end">
-            <a href="login.html"><span>Login</span><span class="nav-dropdown__tag">Portal</span></a>
-            <a href="signup.html"><span>Sign Up</span><span class="nav-dropdown__tag">Join</span></a>
-          </div>
-        </div>
-        <a href="request-quote.html" class="btn btn--primary btn--sm header-cta">Request a Quote</a>
-        <button type="button" id="mobile-menu-open" class="hamburger-btn" aria-label="Open menu" aria-expanded="false">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
 
-  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
-  <aside id="mobile-drawer" class="mobile-drawer" aria-hidden="true" aria-label="Mobile Navigation">
-    <div class="mobile-drawer__head">
-      <a href="index.html" class="brand-logo" aria-label="BuildSphere Home"><span class="brand-wordmark__name">Build<span>Sphere</span></span></a>
-      <button type="button" id="mobile-menu-close" class="icon-btn" aria-label="Close menu">&times;</button>
-    </div>
-    <div class="mobile-drawer__body">
-      <div class="mobile-nav-group is-open">
-        <button type="button" class="mobile-nav-trigger" aria-expanded="true">Navigation <span>+</span></button>
-        <div class="mobile-nav-sub">
-          <a href="index.html">Home</a>
-          <a href="home-2.html">Home 2</a>
-          <a href="about.html">About</a>
-          <a href="services.html">Services</a>
-          <a href="projects.html">Projects</a>
-          <a href="equipment.html">Equipment</a>
-          <a href="industries.html">Industries</a>
-          <a href="pricing.html">Pricing</a>
-          <a href="blog.html">Blog</a>
-          <a href="contact.html">Contact</a>
-        </div>
-      </div>
-      <div class="mobile-nav-group">
-        <button type="button" class="mobile-nav-trigger" aria-expanded="false">Profile <span>+</span></button>
-        <div class="mobile-nav-sub">
-          <a href="login.html">Login</a>
-          <a href="signup.html">Sign Up</a>
-        </div>
-      </div>
-    </div>
-    <div class="mobile-drawer__foot">
-      <div class="mobile-drawer__toggles">
-        <button type="button" class="icon-btn" data-theme-toggle><span data-theme-label>Dark</span> Mode</button>
-        <button type="button" class="icon-btn" data-dir-toggle><span data-dir-label>RTL</span> Layout</button>
-      </div>
-      <a href="request-quote.html" class="btn btn--primary" style="width:100%;">Request a Quote</a>
-    </div>
-  </aside>
+      <h1 id="auth-title" class="auth-card__title">Create Account</h1>
+      <p class="auth-card__subtitle">Create an account to get started.</p>
 
-  <main id="main-content" class="auth-shell">
-    <!-- Left Architectural Visual Panel -->
-    <aside class="auth-visual">
-      <div class="auth-visual__bg">
-        <img src="assets/images/proj-commercial.webp" alt="Modern commercial tower facade constructed by BuildSphere">
-      </div>
-      <div class="auth-visual__content">
-        <a href="index.html" class="brand-logo" style="color:#F6F4EF;">
-          <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M41.35 31.72A19 19 0 1 1 15.67 6.90" stroke="#E69A32" stroke-width="3.2" stroke-linecap="butt"/><path d="M35.17 8.63A19 19 0 0 1 42.90 22.01" stroke="var(--logo-blue, #31566F)" stroke-width="3.2" stroke-linecap="butt"/><polygon points="13.5,29.4 13.5,18.8 19.2,15.8 19.2,29.4" fill="var(--logo-blue, #31566F)"/><polygon points="21.0,29.4 21.0,7.5 28.0,11.2 28.0,29.4" fill="currentColor"/><polygon points="29.8,29.4 29.8,14.5 34.8,17.2 34.8,29.4" fill="#E69A32"/><rect x="12.5" y="31.2" width="23" height="2.4" fill="currentColor"/><rect x="18.0" y="35.4" width="12" height="2.1" fill="var(--logo-sub, #525B63)"/></svg>
-          <span class="brand-wordmark">
-            <span class="brand-wordmark__name">Build<span>Sphere</span></span>
-            <span class="brand-wordmark__sub">Civil &amp; Infrastructure</span>
-          </span>
+      <div id="signup-alert" class="form-alert" role="status"></div>
+
+      <form id="signup-form" class="auth-form">
+        <div class="form-group">
+          <label class="form-label" for="su-name">Full Name</label>
+          <input type="text" id="su-name" name="fullName" class="form-control" placeholder="Morgan Vance" required minlength="2" autocomplete="name">
+          <span class="form-error">Please enter your full name.</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="su-email">Email Address</label>
+          <input type="email" id="su-email" name="email" class="form-control" placeholder="you@example.com" required autocomplete="email">
+          <span class="form-error">Please enter a valid email address.</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="su-phone">Phone Number</label>
+          <input type="tel" id="su-phone" name="phone" class="form-control" placeholder="+1 (312) 555-0182" required autocomplete="tel">
+          <span class="form-error">Please enter a valid phone number.</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="su-password">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="su-password" name="password" class="form-control" placeholder="Create a strong password" required minlength="8" autocomplete="new-password">
+            <button type="button" class="auth-pass-toggle" data-auth-pass-toggle="su-password" aria-controls="su-password" aria-label="Show password" aria-pressed="false">
+              <svg class="auth-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="auth-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 20 20"/><path d="M6.7 6.7A10.9 10.9 0 0 0 2 12s3.5 7 10 7a10.8 10.8 0 0 0 5.3-1.3"/><path d="M9.9 4.2A10.6 10.6 0 0 1 12 4c6.5 0 10 8 10 8a17.4 17.4 0 0 1-2.2 3.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+            </button>
+          </div>
+          <div class="strength-meter" aria-hidden="true">
+            <div class="strength-bar"></div>
+            <div class="strength-bar"></div>
+            <div class="strength-bar"></div>
+            <div class="strength-bar"></div>
+          </div>
+          <small id="strength-label" class="auth-strength__hint">Minimum 8 characters with uppercase &amp; number</small>
+          <span class="form-error">Password must be at least 8 characters.</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="su-confirm">Confirm Password</label>
+          <div class="password-wrap">
+            <input type="password" id="su-confirm" name="confirmPassword" class="form-control" placeholder="Repeat your password" required minlength="8" autocomplete="new-password">
+            <button type="button" class="auth-pass-toggle" data-auth-pass-toggle="su-confirm" aria-controls="su-confirm" aria-label="Show password" aria-pressed="false">
+              <svg class="auth-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="auth-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 20 20"/><path d="M6.7 6.7A10.9 10.9 0 0 0 2 12s3.5 7 10 7a10.8 10.8 0 0 0 5.3-1.3"/><path d="M9.9 4.2A10.6 10.6 0 0 1 12 4c6.5 0 10 8 10 8a17.4 17.4 0 0 1-2.2 3.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+            </button>
+          </div>
+          <span class="form-error">Passwords must match.</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-check auth-legal">
+            <input type="checkbox" id="su-terms" name="terms" required>
+            <span>I agree to the <a href="terms.html" class="auth-link">Terms &amp; Conditions</a> and <a href="privacy.html" class="auth-link">Privacy Policy</a>.</span>
+          </label>
+          <span class="form-error">You must accept the terms and privacy policy.</span>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--lg auth-submit">Create Account</button>
+      </form>
+
+      <div class="auth-divider">or sign up with</div>
+      <div class="auth-social">
+        <a href="https://www.google.com/" target="_blank" rel="noopener noreferrer" aria-label="Google">
+          <svg viewBox="-2 -2 52 52" aria-hidden="true">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+            <path fill="#FBBC05" d="M10.53 28.59A14.5 14.5 0 0 1 9.75 24c0-1.6.27-3.15.78-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.84.92 7.47 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+          Google
+        </a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <svg viewBox="-1 -1 26 26" aria-hidden="true">
+            <circle cx="12" cy="12" r="12" fill="#1877F2"/>
+            <path fill="#FFFFFF" d="M13.5 21v-8h2.7l.4-3.1h-3.1V8.1c0-.9.25-1.5 1.55-1.5h1.65V3.9a22 22 0 0 0-2.55-.1c-2.45 0-4.15 1.5-4.15 4.2v2.9H7.5V13h2.7v8z"/>
+          </svg>
+          Facebook
+        </a>
+        <a href="https://www.apple.com/" target="_blank" rel="noopener noreferrer" aria-label="Apple">
+          <svg viewBox="-1 -1 26 27" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.043-2.043.029-3.936 1.187-4.986 3.008-2.126 3.69-.543 9.15 1.523 12.14 1.024 1.48 2.24 3.14 3.837 3.08 1.551-.06 2.135-1.002 4.011-1.002 1.874 0 2.397 1.002 4.023.971 1.668-.029 2.722-1.513 3.738-2.997 1.17-1.707 1.653-3.365 1.682-3.451-.038-.014-3.23-1.24-3.265-4.913-.029-3.064 2.507-4.541 2.62-4.611-1.429-2.09-3.65-2.32-4.436-2.35-1.924-.133-3.35 1.019-4.585 1.019zm3.16-2.943c.836-1.004.7-1.945.674-2.017-.648.038-1.39.44-1.844.995-.81.937-.756 1.862-.729 1.932.645.05 1.304-.33 1.899-.91z"/></svg>
+          Apple
         </a>
       </div>
 
-      <div class="auth-visual__content">
-        <span class="eyebrow eyebrow--light">PARTNER ONBOARDING</span>
-        <h2 class="display-lg" style="margin-bottom:1rem;">Collaborate on Sovereign Infrastructure.</h2>
-        <p style="color:#AEB5B9;max-width:440px;">
-          Register as a developer, institutional owner, or pre-qualified engineering partner to streamline tenders and blueprint exchanges.
-        </p>
-        <ul class="spec-list" style="margin-top:1.75rem;color:#F6F4EF;">
-          <li><span class="spec-list__icon">&#10003;</span><span>Fast-track RFP &amp; quotation dossier submission</span></li>
-          <li><span class="spec-list__icon">&#10003;</span><span>Direct estimating &amp; geotechnical desk channel</span></li>
-        </ul>
-      </div>
-    </aside>
-
-    <!-- Right Sign Up Form Panel -->
-    <section class="auth-panel">
-      <div class="auth-topbar">
-        <a href="index.html" class="text-link">&larr; Back to Home</a>
-        <div style="display:flex;gap:0.5rem;">
-          <button type="button" class="icon-btn" data-dir-toggle aria-pressed="false"><span data-dir-label>RTL</span></button>
-          <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false">
-            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-            <svg class="icon-sun" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <div class="auth-box">
-        <span class="eyebrow">NEW ACCOUNT REGISTRATION</span>
-        <h1 class="heading-lg" style="margin-bottom:0.5rem;">Create Your Partner Account</h1>
-        <p class="card__text" style="margin-bottom:1.5rem;">Complete all required fields to establish verified credentials.</p>
-
-        <div id="signup-alert" class="form-alert" role="status" style="margin-bottom:1.25rem;"></div>
-
-        <form id="signup-form" style="display:flex;flex-direction:column;gap:1.1rem;">
-          <div class="form-group">
-            <label class="form-label" for="su-name">Full Name <span class="req">*</span></label>
-            <input type="text" id="su-name" name="fullName" class="form-control" placeholder="e.g., Morgan Vance" required minlength="2" autocomplete="name">
-            <span class="form-error">Please enter your full legal name.</span>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="su-email">Work Email Address <span class="req">*</span></label>
-            <input type="email" id="su-email" name="email" class="form-control" placeholder="name@organization.com" required autocomplete="email">
-            <span class="form-error">Please provide a valid email address.</span>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="su-phone">Phone Number <span class="req">*</span></label>
-            <input type="tel" id="su-phone" name="phone" class="form-control" placeholder="+1 (312) 555-0182" required autocomplete="tel">
-            <span class="form-error">Please enter a valid contact phone number (min 7 digits).</span>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="su-password">Password <span class="req">*</span></label>
-            <div class="password-wrap">
-              <input type="password" id="su-password" name="password" class="form-control" placeholder="Create strong password" required minlength="8" autocomplete="new-password" style="padding-inline-end:4.2rem;">
-              <button type="button" class="password-toggle" data-toggle-pass="su-password">Show</button>
-            </div>
-            <div class="strength-meter" aria-hidden="true">
-              <div class="strength-bar"></div>
-              <div class="strength-bar"></div>
-              <div class="strength-bar"></div>
-              <div class="strength-bar"></div>
-            </div>
-            <small id="strength-label" style="font-size:0.78rem;color:var(--text-muted);">Minimum 8 characters with uppercase &amp; number</small>
-            <span class="form-error">Password must be at least 8 characters.</span>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="su-confirm">Confirm Password <span class="req">*</span></label>
-            <div class="password-wrap">
-              <input type="password" id="su-confirm" name="confirmPassword" class="form-control" placeholder="Repeat password" required minlength="8" autocomplete="new-password" style="padding-inline-end:4.2rem;">
-              <button type="button" class="password-toggle" data-toggle-pass="su-confirm">Show</button>
-            </div>
-            <span class="form-error">Passwords must match.</span>
-          </div>
-
-          <div class="form-group">
-            <label class="form-check">
-              <input type="checkbox" id="su-terms" name="terms" required>
-              <span>I accept the BuildSphere <a href="pricing.html" style="text-decoration:underline;color:var(--text-accent);">Terms of Service</a> and NDA Confidentiality Policy.</span>
-            </label>
-            <span class="form-error">You must accept the terms and policy to register.</span>
-          </div>
-
-          <button type="submit" class="btn btn--primary btn--lg" style="width:100%;">Create BuildSphere Account</button>
-        </form>
-
-        <p style="margin-top:1.5rem;text-align:center;font-size:0.92rem;color:var(--text-muted);">
-          Already registered? <a href="login.html" class="text-link">Sign In Here</a>
-        </p>
-      </div>
-
+      <p class="auth-redirect">Already have an account? <a href="login.html" class="auth-link">Sign In</a></p>
     </section>
   </main>
 
-  <!-- Global Architectural Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col footer-col--company">
-          <a href="index.html" class="brand-logo" aria-label="BuildSphere Home">
-            <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M41.35 31.72A19 19 0 1 1 15.67 6.90" stroke="#E69A32" stroke-width="3.2" stroke-linecap="butt"/><path d="M35.17 8.63A19 19 0 0 1 42.90 22.01" stroke="var(--logo-blue, #31566F)" stroke-width="3.2" stroke-linecap="butt"/><polygon points="13.5,29.4 13.5,18.8 19.2,15.8 19.2,29.4" fill="var(--logo-blue, #31566F)"/><polygon points="21.0,29.4 21.0,7.5 28.0,11.2 28.0,29.4" fill="currentColor"/><polygon points="29.8,29.4 29.8,14.5 34.8,17.2 34.8,29.4" fill="#E69A32"/><rect x="12.5" y="31.2" width="23" height="2.4" fill="currentColor"/><rect x="18.0" y="35.4" width="12" height="2.1" fill="var(--logo-sub, #525B63)"/></svg>
-            <span class="brand-wordmark">
-              <span class="brand-wordmark__name">Build<span>Sphere</span></span>
-              <span class="brand-wordmark__sub">Civil &amp; Infrastructure</span>
-            </span>
-          </a>
-          <p class="footer-brand-desc">BuildSphere delivers civil construction, structural engineering and turnkey infrastructure development across North America, EMEA and Asia-Pacific.</p>
-          <div class="footer-social" role="group" aria-label="Social media">
-            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.846-10.405a1.441 1.441 0 0 1-2.881 0 1.441 1.441 0 0 1 2.881 0z"/></svg>
-            </a>
-            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            </a>
-            <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X (formerly Twitter)">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
-            </a>
-            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-            </a>
-          </div>
-        </div>
-
-        <nav class="footer-col" aria-label="Footer Quick Links">
-          <h2 class="footer-col__title">Quick Links</h2>
-          <ul class="footer-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="home-2.html">Home 2</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="equipment.html">Equipment</a></li>
-            <li><a href="blog.html">Blog</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </nav>
-
-        <div class="footer-col">
-          <h2 class="footer-col__title">Contact Us</h2>
-          <ul class="footer-contact">
-            <li class="footer-contact__item">
-              <svg class="footer-contact__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-              <a href="contact.html">450 West Wacker Drive, Suite 3800, Chicago, IL 60606</a>
-            </li>
-            <li class="footer-contact__item">
-              <svg class="footer-contact__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
-              <a href="tel:+13125550194">+1 (312) 555-0194</a>
-            </li>
-            <li class="footer-contact__item">
-              <svg class="footer-contact__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-              <a href="mailto:tenders@buildsphere-infra.com">tenders@buildsphere-infra.com</a>
-            </li>
-            <li class="footer-contact__item">
-              <svg class="footer-contact__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-              <span>Monday &ndash; Friday: 07:30 &ndash; 18:30 Local Regional Time</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h2 class="footer-col__title">Newsletter</h2>
-          <p class="footer-newsletter__desc">Subscribe for engineering briefings, project milestones and safety insights from BuildSphere.</p>
-          <form class="footer-newsletter" data-newsletter-form novalidate>
-            <input type="email" name="email" placeholder="Work email address" aria-label="Email address for newsletter" autocomplete="email" required>
-            <button type="submit" class="btn btn--primary btn--sm" aria-label="Subscribe to newsletter">
-              <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </button>
-          </form>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span class="footer-copyright">&copy; 2026 BuildSphere Construction &amp; Infrastructure Development. All rights reserved.</span>
-        <nav class="footer-legal" aria-label="Legal links">
-          <a href="privacy.html">Privacy Policy</a>
-          <span class="footer-legal__sep" aria-hidden="true">|</span>
-          <a href="terms.html">Terms &amp; Conditions</a>
-          <span class="footer-legal__sep" aria-hidden="true">|</span>
-          <a href="sitemap.html">Sitemap</a>
-        </nav>
-      </div>
-    </div>
-  </footer>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/pages.js"></script>
+  <script src="assets/js/auth.js"></script>
 </body>
 </html>
