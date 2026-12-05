@@ -1579,6 +1579,124 @@
     applySitemapFilter();
   }
 
+  function initHeroCommandModule() {
+    const mod = document.getElementById('hero-command-module');
+    if (!mod) return;
+
+    const tabs = Array.from(mod.querySelectorAll('[data-hc-tab]'));
+    const stageTitle = mod.querySelector('#hc-stage-title');
+    const stageTag = mod.querySelector('#hc-stage-tag');
+    const footStatus = mod.querySelector('#hc-foot-status');
+    const metrics = [
+      {
+        val: mod.querySelector('#hc-m1-val'),
+        lbl: mod.querySelector('#hc-m1-lbl'),
+        fill: mod.querySelector('#hc-m1-fill')
+      },
+      {
+        val: mod.querySelector('#hc-m2-val'),
+        lbl: mod.querySelector('#hc-m2-lbl'),
+        fill: mod.querySelector('#hc-m2-fill')
+      },
+      {
+        val: mod.querySelector('#hc-m3-val'),
+        lbl: mod.querySelector('#hc-m3-lbl'),
+        fill: mod.querySelector('#hc-m3-fill')
+      }
+    ];
+
+    const profiles = {
+      structural: {
+        title: 'SUPERTALL CORE // SEISMIC DIAGRID RIG',
+        tag: 'LOD-400 BIM ACTIVE',
+        foot: 'CORE SLIP-FORMING • WIND-TUNNEL DAMPED',
+        items: [
+          { v: '$18.4B+', l: 'Delivered EPC Value', pct: '92%' },
+          { v: '99.4%', l: 'On-Schedule Delivery', pct: '99%' },
+          { v: '0.08', l: 'Zero-Harm TRIR Score', pct: '96%' }
+        ]
+      },
+      civil: {
+        title: 'CABLE-STAYED SPANS // SUBSURFACE PILING',
+        tag: '85 MPa MIX TELEMETRY',
+        foot: 'GEOTECH CPT SENSOR ARRAY ONLINE',
+        items: [
+          { v: '1,400 km', l: 'Highway & Transit', pct: '88%' },
+          { v: '120m', l: 'Max Caisson Depth', pct: '84%' },
+          { v: '-34%', l: 'Slag Carbon Cut', pct: '78%' }
+        ]
+      },
+      fleet: {
+        title: '420+ HEAVY CRANES // LASER EXCAVATION',
+        tag: 'TIER-4 TELEMATICS',
+        foot: 'OWNED PLANT & BATCHING FLEET READY',
+        items: [
+          { v: '420+', l: 'Owned Heavy Units', pct: '94%' },
+          { v: '±2 mm', l: '3D Paving Tolerance', pct: '98%' },
+          { v: '24/7', l: 'Site Lab NDT QA', pct: '90%' }
+        ]
+      }
+    };
+
+    const keys = Object.keys(profiles);
+    let currentIdx = 0;
+    let cycleTimer = null;
+
+    function applyProfile(key) {
+      const data = profiles[key];
+      if (!data) return;
+      currentIdx = Math.max(0, keys.indexOf(key));
+
+      tabs.forEach((btn) => {
+        const active = btn.dataset.hcTab === key;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+
+      if (stageTitle) stageTitle.textContent = data.title;
+      if (stageTag) stageTag.textContent = data.tag;
+      if (footStatus) footStatus.textContent = data.foot;
+
+      data.items.forEach((item, idx) => {
+        const slot = metrics[idx];
+        if (!slot) return;
+        if (slot.val) slot.val.textContent = item.v;
+        if (slot.lbl) slot.lbl.textContent = item.l;
+        if (slot.fill) slot.fill.style.width = item.pct;
+      });
+    }
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyProfile(btn.dataset.hcTab);
+      });
+    });
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function startCycle() {
+      if (prefersReduced || cycleTimer) return;
+      cycleTimer = setInterval(() => {
+        const nextKey = keys[(currentIdx + 1) % keys.length];
+        applyProfile(nextKey);
+      }, 5200);
+    }
+
+    function stopCycle() {
+      if (cycleTimer) {
+        clearInterval(cycleTimer);
+        cycleTimer = null;
+      }
+    }
+
+    mod.addEventListener('mouseenter', stopCycle);
+    mod.addEventListener('focusin', stopCycle);
+    mod.addEventListener('mouseleave', startCycle);
+    mod.addEventListener('focusout', startCycle);
+
+    applyProfile('structural');
+    startCycle();
+  }
+
   /* ========================================================================
      15. Initialize Page Modules
      ======================================================================== */
@@ -1601,5 +1719,6 @@
     initMaterialCalculator();
     initLegalPages();
     initSitemapPage();
+    initHeroCommandModule();
   });
 })();

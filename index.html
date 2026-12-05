@@ -126,31 +126,17 @@
         <img src="assets/images/hero-home1.webp"
           alt="Modern glass and steel tower under dual crane assembly at twilight">
       </div>
-      <!-- Animated Blueprint Tower Crane Overlay -->
-      <svg class="hero-blueprint-rig" viewBox="0 0 240 160" fill="none" aria-hidden="true">
-        <path d="M40 155V25M52 155V25M40 40L52 55M52 40L40 55M40 70L52 85M52 70L40 85M40 100L52 115M52 100L40 115" stroke="currentColor" stroke-width="1.3"/>
-        <path d="M10 35H230L46 12L10 35Z" stroke="currentColor" stroke-width="1.5"/>
-        <path d="M46 12L175 35M80 35L95 22L110 35L125 24L140 35" stroke="currentColor" stroke-width="1.2"/>
-        <rect x="14" y="38" width="16" height="12" fill="currentColor" opacity="0.7"/>
-        <g class="anim-crane-trolley">
-          <rect x="115" y="35" width="18" height="6" fill="currentColor"/>
-          <g class="anim-crane-cable">
-            <line x1="124" y1="41" x2="124" y2="88" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2"/>
-            <path d="M112 94H136M116 94V104M132 94V104M104 104H144" stroke="currentColor" stroke-width="2.2"/>
-          </g>
-        </g>
-      </svg>
       <div class="container hero-v1__grid">
         <div>
-          <span class="eyebrow eyebrow--light">GLOBAL EPC &amp; CIVIL INFRASTRUCTURE PARTNER</span>
+          <span class="eyebrow eyebrow--light hero-v1__eyebrow">GLOBAL EPC &amp; CIVIL INFRASTRUCTURE PARTNER</span>
           <h1 class="display-xl hero-v1__title">
             Engineering <span class="accent">Monuments</span> That Anchor Tomorrow’s Cities.
           </h1>
           <p class="hero-v1__desc">
             BuildSphere unifies structural engineering, heavy civil execution, and digital twin fabrication across
-            landmark skyscrapers, cable-stayed bridges, and high-capacity regional infrastructure.
+            landmark towers, cable-stayed bridges, and high-capacity infrastructure.
           </p>
-          <div class="btn-group">
+          <div class="hero-v1__actions">
             <a href="request-quote.html" class="btn btn--primary btn--lg">
               Request Project Proposal
               <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -160,32 +146,95 @@
             </a>
             <a href="projects.html" class="btn btn--outline-light btn--lg">Explore Flagship Portfolio</a>
           </div>
+          <div class="hero-v1__trust">
+            <span><i></i> ISO 19650 BIM</span>
+            <span><i></i> 420+ Owned Heavy Fleet</span>
+            <span><i></i> Zero-Harm Safety Record</span>
+          </div>
         </div>
 
-        <aside class="hero-v1__panel steel-gusset" aria-label="Live Operational Benchmarks">
-          <div class="tech-code" style="color:var(--brand-amber);">OPERATIONAL TELEMETRY // 2026</div>
-          <div class="hero-v1__panel-row">
-            <div>
-              <div class="hero-v1__panel-num">$18.4B+</div>
-              <div class="hero-v1__panel-lbl">Active &amp; Delivered EPC Asset Value</div>
+        <aside id="hero-command-module" class="hero-command steel-gusset" aria-label="Interactive Structural Command Center">
+          <div class="hero-command__head">
+            <div class="hero-command__live">
+              <span class="hero-command__dot" aria-hidden="true"></span>
+              <span>LIVE TELEMETRY // 2026</span>
             </div>
-            <span class="tag tag--amber">GLOBAL</span>
+            <div class="hero-command__tabs" role="group" aria-label="Operational focus switcher">
+              <button type="button" class="hero-cmd-tab is-active" data-hc-tab="structural" aria-pressed="true">Structural</button>
+              <button type="button" class="hero-cmd-tab" data-hc-tab="civil" aria-pressed="false">Civil EPC</button>
+              <button type="button" class="hero-cmd-tab" data-hc-tab="fleet" aria-pressed="false">Fleet &amp; BIM</button>
+            </div>
           </div>
-          <div class="hero-v1__panel-row">
-            <div>
-              <div class="hero-v1__panel-num">99.4%</div>
-              <div class="hero-v1__panel-lbl">On-Schedule Structural Milestone Delivery</div>
+
+          <div class="hero-command__stage">
+            <div class="hero-command__stage-top">
+              <span class="hero-command__stage-title" id="hc-stage-title">SUPERTALL CORE // SEISMIC DIAGRID RIG</span>
+              <span class="hero-command__stage-tag" id="hc-stage-tag">LOD-400 BIM ACTIVE</span>
             </div>
-            <span class="tag tag--blue" style="color:#E6EEF4;">ISO 19650</span>
+            <svg class="hero-command__svg" viewBox="0 0 420 138" fill="none" aria-hidden="true">
+              <!-- Ground Datum & Rebar Base -->
+              <line x1="12" y1="124" x2="408" y2="124" stroke="rgba(174,181,185,0.4)" stroke-width="1.5"/>
+              <line x1="12" y1="129" x2="408" y2="129" stroke="#E69A32" stroke-width="1.2" stroke-dasharray="4 4"/>
+              <!-- Skyscraper Structural Core & Bracing Truss -->
+              <rect x="46" y="42" width="78" height="82" stroke="rgba(246,244,239,0.5)" stroke-width="1.4" fill="rgba(23,27,31,0.45)"/>
+              <line x1="65" y1="42" x2="65" y2="124" stroke="rgba(174,181,185,0.32)" stroke-width="1"/>
+              <line x1="105" y1="42" x2="105" y2="124" stroke="rgba(174,181,185,0.32)" stroke-width="1"/>
+              <path d="M46 124L124 84L46 42M124 124L46 84L124 42" stroke="#E69A32" stroke-width="1.6" class="cmd-flow"/>
+              <!-- Secondary Adjacent Structure & Bridge Truss Span -->
+              <path d="M124 102H292L242 74H158L124 102Z" stroke="rgba(143,192,222,0.75)" stroke-width="1.4" fill="rgba(49,86,111,0.28)"/>
+              <path d="M124 102L158 74L192 102L224 74L258 102L292 102" stroke="#E69A32" stroke-width="1.3" class="cmd-flow"/>
+              <!-- Animated Tower Crane Mast, Jib & Travelling Trolley -->
+              <line x1="212" y1="124" x2="212" y2="16" stroke="#F6F4EF" stroke-width="2"/>
+              <line x1="222" y1="124" x2="222" y2="16" stroke="rgba(246,244,239,0.55)" stroke-width="1.2"/>
+              <path d="M180 24H338L217 8L180 24Z" stroke="#E69A32" stroke-width="1.5" fill="rgba(230,154,50,0.1)"/>
+              <rect x="184" y="25" width="16" height="9" fill="#AEB5B9"/>
+              <g class="anim-crane-trolley">
+                <rect x="242" y="24" width="16" height="5" fill="#E69A32"/>
+                <g class="anim-crane-cable">
+                  <line x1="250" y1="29" x2="250" y2="62" stroke="#F6F4EF" stroke-width="1.3" stroke-dasharray="3 2"/>
+                  <rect x="234" y="62" width="32" height="7" fill="#E69A32" stroke="#171B1F" stroke-width="1"/>
+                </g>
+              </g>
+              <!-- Pulsing Structural Weld Nodes -->
+              <circle cx="46" cy="42" r="3.5" fill="#E69A32" class="cmd-node"/>
+              <circle cx="124" cy="84" r="3.5" fill="#4BB588" class="cmd-node cmd-node--delay"/>
+              <circle cx="292" cy="102" r="3.5" fill="#E69A32" class="cmd-node"/>
+              <!-- Right Azimuth & Target Radar Ring -->
+              <g transform="translate(364, 68)">
+                <circle r="36" stroke="rgba(174,181,185,0.22)" stroke-width="1.2"/>
+                <circle r="27" stroke="#E69A32" stroke-width="1.5" stroke-dasharray="10 6" class="cmd-radar-sweep"/>
+                <line x1="-18" y1="0" x2="18" y2="0" stroke="rgba(246,244,239,0.25)" stroke-width="1"/>
+                <line x1="0" y1="-18" x2="0" y2="18" stroke="rgba(246,244,239,0.25)" stroke-width="1"/>
+                <text x="0" y="-2" text-anchor="middle" fill="#E69A32" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700">+214M</text>
+                <text x="0" y="9" text-anchor="middle" fill="#F6F4EF" font-family="DM Sans, sans-serif" font-size="7.5">APEX</text>
+              </g>
+            </svg>
           </div>
-          <div class="hero-v1__panel-row">
-            <div>
-              <div class="hero-v1__panel-num">0.08</div>
-              <div class="hero-v1__panel-lbl">Industry-Leading Safety Incident Rate (TRIR)</div>
+
+          <div class="hero-command__metrics">
+            <div class="hero-metric">
+              <div class="hero-metric__val" id="hc-m1-val">$18.4B+</div>
+              <div class="hero-metric__lbl" id="hc-m1-lbl">Delivered EPC Value</div>
+              <div class="hero-metric__bar"><div class="hero-metric__fill" id="hc-m1-fill" style="width:92%"></div></div>
             </div>
-            <span class="tag"
-              style="background:rgba(255,255,255,0.08);color:#F6F4EF;border-color:rgba(255,255,255,0.2);">ZERO
-              HARM</span>
+            <div class="hero-metric">
+              <div class="hero-metric__val" id="hc-m2-val">99.4%</div>
+              <div class="hero-metric__lbl" id="hc-m2-lbl">On-Schedule Delivery</div>
+              <div class="hero-metric__bar"><div class="hero-metric__fill" id="hc-m2-fill" style="width:99%"></div></div>
+            </div>
+            <div class="hero-metric">
+              <div class="hero-metric__val" id="hc-m3-val">0.08</div>
+              <div class="hero-metric__lbl" id="hc-m3-lbl">Zero-Harm TRIR Score</div>
+              <div class="hero-metric__bar"><div class="hero-metric__fill" id="hc-m3-fill" style="width:96%"></div></div>
+            </div>
+          </div>
+
+          <div class="hero-command__foot">
+            <div style="display:flex;align-items:center;gap:0.55rem;">
+              <div class="hero-eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <span id="hc-foot-status">CORE SLIP-FORMING • WIND-TUNNEL DAMPED</span>
+            </div>
+            <a href="#blueprint-xray" style="color:var(--brand-amber);font-weight:700;">Inspect X-Ray &darr;</a>
           </div>
         </aside>
       </div>
