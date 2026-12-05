@@ -379,11 +379,19 @@
      2. Home 2 — Hero Spotlight Switcher & Methodology Tabs
      ======================================================================== */
   function initHome2() {
+    const visualWrap = document.querySelector('.hero-v2__visual');
     const spotlightImg = document.getElementById('h2-spotlight-img');
     const spotlightTitle = document.getElementById('h2-spotlight-title');
     const spotlightMeta = document.getElementById('h2-spotlight-meta');
     const spotlightLink = document.getElementById('h2-spotlight-link');
-    const spotTabs = document.querySelectorAll('[data-spotlight-btn]');
+    const hudCode = document.getElementById('h2-hud-code');
+    const hudVal = document.getElementById('h2-hud-val');
+    const specSlots = [
+      { v: document.getElementById('h2-s1-val'), l: document.getElementById('h2-s1-lbl') },
+      { v: document.getElementById('h2-s2-val'), l: document.getElementById('h2-s2-lbl') },
+      { v: document.getElementById('h2-s3-val'), l: document.getElementById('h2-s3-lbl') }
+    ];
+    const spotTabs = Array.from(document.querySelectorAll('[data-spotlight-btn]'));
 
     if (spotlightImg && spotTabs.length) {
       const items = {
@@ -391,40 +399,118 @@
           img: 'assets/images/hero-home2.webp',
           title: 'Apex Meridian Cable-Stayed Bridge',
           meta: 'Infrastructure // 680m Main Span • $640M Value',
-          href: 'project-details.html?id=meridian-bridge'
+          href: 'project-details.html?id=meridian-bridge',
+          hudCode: 'SECTOR 01 // ESTUARY BRIDGE',
+          hudVal: 'EL +172.5M PYLON • C85 MIX',
+          specs: [
+            { v: '680m', l: 'Main Clear Span' },
+            { v: '34,800 MT', l: 'Structural Steel' },
+            { v: '100%', l: 'Completed Q3 2025' }
+          ]
         },
         commercial: {
           img: 'assets/images/proj-commercial.webp',
           title: 'Veridian Sovereign Commercial Tower',
           meta: 'Commercial // 45 Stories • LEED Platinum',
-          href: 'project-details.html?id=veridian-tower'
+          href: 'project-details.html?id=veridian-tower',
+          hudCode: 'SECTOR 02 // SUPERTALL TOWER',
+          hudVal: 'EL +214.0M CORE • LOD 400',
+          specs: [
+            { v: '214m', l: 'Tower Height' },
+            { v: '6,420', l: 'Curtain Modules' },
+            { v: '88%', l: 'Active Milestone' }
+          ]
         },
         transit: {
           img: 'assets/images/proj-metro.webp',
           title: 'Solaris Intermodal Metro Terminal',
           meta: 'Public Transit // 290k Daily Passengers',
-          href: 'project-details.html?id=solaris-terminal'
+          href: 'project-details.html?id=solaris-terminal',
+          hudCode: 'SECTOR 03 // RAIL INTERCHANGE',
+          hudVal: '92M VAULT TRUSS • TIER IV',
+          specs: [
+            { v: '290k/d', l: 'Passenger Flow' },
+            { v: '4 Lines', l: 'Subsurface Rail' },
+            { v: '100%', l: 'Completed Q4 2025' }
+          ]
         }
       };
 
+      const keys = Object.keys(items);
+      let activeIdx = 0;
+      let cycleTimer = null;
+
+      function switchSpotlight(key, animateFade = true) {
+        const item = items[key];
+        if (!item) return;
+        activeIdx = Math.max(0, keys.indexOf(key));
+
+        spotTabs.forEach((b) => {
+          const isMatch = b.dataset.spotlightBtn === key;
+          b.classList.remove('is-active');
+          b.setAttribute('aria-selected', String(isMatch));
+          if (isMatch) {
+            void b.offsetWidth;
+            b.classList.add('is-active');
+          }
+        });
+
+        const applyData = () => {
+          spotlightImg.src = item.img;
+          spotlightImg.alt = item.title;
+          if (spotlightTitle) spotlightTitle.textContent = item.title;
+          if (spotlightMeta) spotlightMeta.textContent = item.meta;
+          if (spotlightLink) spotlightLink.setAttribute('href', item.href);
+          if (hudCode) hudCode.textContent = item.hudCode;
+          if (hudVal) hudVal.textContent = item.hudVal;
+          item.specs.forEach((sp, i) => {
+            if (specSlots[i]?.v) specSlots[i].v.textContent = sp.v;
+            if (specSlots[i]?.l) specSlots[i].l.textContent = sp.l;
+          });
+          spotlightImg.style.opacity = '1';
+        };
+
+        if (animateFade) {
+          spotlightImg.style.opacity = '0.35';
+          setTimeout(applyData, 160);
+        } else {
+          applyData();
+        }
+      }
+
       spotTabs.forEach((btn) => {
         btn.addEventListener('click', () => {
-          const key = btn.dataset.spotlightBtn;
-          const item = items[key];
-          if (!item) return;
-          spotTabs.forEach((b) => b.classList.remove('is-active'));
-          btn.classList.add('is-active');
-          spotlightImg.style.opacity = '0.35';
-          setTimeout(() => {
-            spotlightImg.src = item.img;
-            spotlightImg.alt = item.title;
-            if (spotlightTitle) spotlightTitle.textContent = item.title;
-            if (spotlightMeta) spotlightMeta.textContent = item.meta;
-            if (spotlightLink) spotlightLink.setAttribute('href', item.href);
-            spotlightImg.style.opacity = '1';
-          }, 180);
+          switchSpotlight(btn.dataset.spotlightBtn, true);
+          stopCycle();
+          startCycle();
         });
       });
+
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function startCycle() {
+        if (prefersReduced || cycleTimer) return;
+        cycleTimer = setInterval(() => {
+          const nextKey = keys[(activeIdx + 1) % keys.length];
+          switchSpotlight(nextKey, true);
+        }, 6500);
+      }
+
+      function stopCycle() {
+        if (cycleTimer) {
+          clearInterval(cycleTimer);
+          cycleTimer = null;
+        }
+      }
+
+      if (visualWrap) {
+        visualWrap.addEventListener('mouseenter', stopCycle);
+        visualWrap.addEventListener('mouseleave', startCycle);
+        visualWrap.addEventListener('focusin', stopCycle);
+        visualWrap.addEventListener('focusout', startCycle);
+      }
+
+      switchSpotlight('bridge', false);
+      startCycle();
     }
 
     // Methodology Tabs

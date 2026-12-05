@@ -125,9 +125,9 @@
         <div class="hero-v2__copy texture-brick">
           <div>
             <span class="eyebrow">ARCHITECTURAL EDITION // HOME 02</span>
-            <h1 class="display-xl">Precision Spans.<br>Sovereign Scale.</h1>
+            <h1 class="display-xl hero-v2__title">Precision Spans.<br>Sovereign Scale.</h1>
           </div>
-          <p class="lead-text">
+          <p class="hero-v2__desc">
             Where structural telemetry meets architectural ambition. We partner with public authorities and
             institutional developers to engineer bridges, expressways, and net-zero skylines built for a century.
           </p>
@@ -141,19 +141,18 @@
             </a>
             <a href="services.html" class="btn btn--outline btn--lg">Engineering Services</a>
           </div>
-          <div
-            style="display:flex;flex-wrap:wrap;gap:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border-subtle);margin-top:0.5rem;">
+          <div class="hero-v2__metrics">
             <div>
               <div class="heading-md" style="color:var(--brand-amber);">120-Year</div>
-              <div style="font-size:0.84rem;color:var(--text-muted);">Design Service Horizon</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);">Design Horizon</div>
             </div>
             <div>
               <div class="heading-md" style="color:var(--brand-amber);">420+ Units</div>
-              <div style="font-size:0.84rem;color:var(--text-muted);">Owned Tier-4 Fleet</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);">Owned Tier-4 Fleet</div>
             </div>
             <div>
               <div class="heading-md" style="color:var(--brand-amber);">100% BIM</div>
-              <div style="font-size:0.84rem;color:var(--text-muted);">Digital Twin Delivery</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);">Digital Twin Delivery</div>
             </div>
           </div>
         </div>
@@ -161,21 +160,61 @@
         <div class="hero-v2__visual">
           <img id="h2-spotlight-img" src="assets/images/hero-home2.webp"
             alt="Apex Meridian Cable-Stayed Bridge spanning estuary at blue hour">
-          <div class="hero-v2__spotlight-bar">
+
+          <div class="h2-hud-chip" aria-hidden="true">
+            <svg class="h2-hud-chip__reticle" viewBox="0 0 36 36" fill="none">
+              <circle cx="18" cy="18" r="15" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.35"/>
+              <circle cx="18" cy="18" r="11" stroke="currentColor" stroke-width="1.5" stroke-dasharray="7 4" class="cmd-radar-sweep"/>
+              <circle cx="18" cy="18" r="2.5" fill="#4BB588"/>
+            </svg>
             <div>
-              <div class="tech-code" style="color:var(--brand-amber);" id="h2-spotlight-meta">Infrastructure // 680m
-                Main Span • $640M Value</div>
-              <div class="heading-sm" id="h2-spotlight-title" style="margin-top:0.2rem;">Apex Meridian Cable-Stayed
-                Bridge</div>
+              <div class="h2-hud-chip__code" id="h2-hud-code">SECTOR 01 // ESTUARY BRIDGE</div>
+              <div class="h2-hud-chip__val" id="h2-hud-val">EL +172.5M PYLON • C85 MIX</div>
             </div>
-            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+          </div>
+
+          <div class="hero-v2__spotlight-bar steel-gusset">
+            <div class="h2-console__top">
+              <div class="h2-console__status">
+                <span class="hero-command__dot" aria-hidden="true"></span>
+                <div class="tech-code" style="color:var(--brand-amber);" id="h2-spotlight-meta">Infrastructure // 680m
+                  Main Span • $640M Value</div>
+              </div>
               <div class="spotlight-tabs" role="tablist" aria-label="Featured Project Preview">
-                <button type="button" class="spotlight-tab is-active" data-spotlight-btn="bridge">01 Bridge</button>
-                <button type="button" class="spotlight-tab" data-spotlight-btn="commercial">02 Tower</button>
-                <button type="button" class="spotlight-tab" data-spotlight-btn="transit">03 Transit</button>
+                <button type="button" class="spotlight-tab is-active" data-spotlight-btn="bridge" role="tab" aria-selected="true">01 Bridge<span class="spotlight-tab__progress"></span></button>
+                <button type="button" class="spotlight-tab" data-spotlight-btn="commercial" role="tab" aria-selected="false">02 Tower<span class="spotlight-tab__progress"></span></button>
+                <button type="button" class="spotlight-tab" data-spotlight-btn="transit" role="tab" aria-selected="false">03 Transit<span class="spotlight-tab__progress"></span></button>
+              </div>
+            </div>
+
+            <div class="h2-console__main">
+              <div>
+                <h2 class="heading-md" id="h2-spotlight-title" style="color:var(--brand-ivory);">Apex Meridian Cable-Stayed
+                  Bridge</h2>
               </div>
               <a id="h2-spotlight-link" href="project-details.html?id=meridian-bridge"
-                class="btn btn--primary btn--sm">Case Study</a>
+                class="btn btn--primary btn--sm">
+                Inspect Case Study
+                <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+
+            <div class="h2-console__specs">
+              <div class="h2-spec-pill">
+                <div class="h2-spec-pill__val" id="h2-s1-val">680m</div>
+                <div class="h2-spec-pill__lbl" id="h2-s1-lbl">Main Clear Span</div>
+              </div>
+              <div class="h2-spec-pill">
+                <div class="h2-spec-pill__val" id="h2-s2-val">34,800 MT</div>
+                <div class="h2-spec-pill__lbl" id="h2-s2-lbl">Structural Steel</div>
+              </div>
+              <div class="h2-spec-pill">
+                <div class="h2-spec-pill__val" id="h2-s3-val">100%</div>
+                <div class="h2-spec-pill__lbl" id="h2-s3-lbl">Completed Q3 2025</div>
+              </div>
             </div>
           </div>
         </div>
