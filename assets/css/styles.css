@@ -305,6 +305,11 @@ h1, h2, h3, h4, h5, h6,
 
 .section--alt {
   background-color: var(--bg-secondary);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cpath d='M0 16h64M0 32h64M32 0v16M0 16v16M64 16v16' stroke='%23252B30' stroke-opacity='0.06' stroke-width='1' fill='none'/%3E%3Crect x='1' y='1' width='30' height='14' fill='%23252B30' fill-opacity='0.015'/%3E%3Crect x='33' y='17' width='30' height='14' fill='%23E69A32' fill-opacity='0.02'/%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] .section--alt {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cpath d='M0 16h64M0 32h64M32 0v16M0 16v16M64 16v16' stroke='%23AEB5B9' stroke-opacity='0.065' stroke-width='1' fill='none'/%3E%3Crect x='1' y='1' width='30' height='14' fill='%23F6F4EF' fill-opacity='0.015'/%3E%3Crect x='33' y='17' width='30' height='14' fill='%23E69A32' fill-opacity='0.025'/%3E%3C/svg%3E");
 }
 
 .section--surface {
@@ -314,6 +319,11 @@ h1, h2, h3, h4, h5, h6,
 .section--dark {
   background-color: var(--bg-dark-band);
   color: var(--text-on-dark);
+  background-image:
+    radial-gradient(circle at 24px 24px, rgba(174, 181, 185, 0.10) 1.5px, transparent 2px),
+    linear-gradient(to bottom, rgba(174, 181, 185, 0.045) 1px, transparent 1px),
+    linear-gradient(to right, rgba(174, 181, 185, 0.03) 1px, transparent 1px);
+  background-size: 160px 80px, 100% 80px, 160px 100%;
 }
 
 .section--obsidian {
@@ -471,6 +481,23 @@ h1, h2, h3, h4, h5, h6,
   background-color: var(--brand-amber);
   color: var(--brand-charcoal);
   border-color: var(--brand-amber);
+  overflow: hidden;
+}
+
+.btn--primary::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: -75%;
+  width: 50%;
+  background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.42) 50%, transparent 100%);
+  transform: skewX(-22deg);
+  transition: inset-inline-start 560ms var(--ease-architectural);
+  pointer-events: none;
+}
+
+.btn--primary:hover::before {
+  inset-inline-start: 130%;
 }
 
 .btn--primary:hover {
@@ -694,7 +721,9 @@ h1, h2, h3, h4, h5, h6,
 .primary-nav {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.15rem;
+  padding-inline: clamp(0.75rem, 1.45vw, 1.6rem);
+  margin-inline: auto;
 }
 
 .nav-item {
@@ -705,12 +734,13 @@ h1, h2, h3, h4, h5, h6,
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.55rem 0.85rem;
+  padding: 0.5rem 0.58rem;
   font-family: var(--font-heading);
-  font-size: 0.9rem;
+  font-size: 0.87rem;
   font-weight: 500;
   color: var(--text-primary);
   border-radius: var(--radius-xs);
+  white-space: nowrap;
   transition: color var(--transition-fast), background-color var(--transition-fast);
 }
 
@@ -720,9 +750,12 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .nav-link svg {
-  width: 14px;
-  height: 14px;
-  opacity: 0.7;
+  width: 15px;
+  height: 15px;
+  min-width: 15px;
+  flex-shrink: 0;
+  opacity: 0.95;
+  stroke-width: 2.4;
   transition: transform var(--transition-fast);
 }
 
@@ -756,6 +789,17 @@ h1, h2, h3, h4, h5, h6,
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
+}
+
+.nav-dropdown--end {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  min-width: 195px;
+}
+
+.profile-trigger.is-active {
+  border-color: var(--brand-amber);
+  color: var(--brand-amber);
 }
 
 .nav-dropdown a {
@@ -836,7 +880,7 @@ h1, h2, h3, h4, h5, h6,
   color: inherit;
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1200px) {
   .primary-nav {
     display: none;
   }
@@ -846,8 +890,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 @media (max-width: 640px) {
-  .header-cta,
-  .header-login-btn {
+  .header-cta {
     display: none;
   }
 }
@@ -1648,9 +1691,15 @@ textarea.form-control {
    ========================================================================== */
 .site-footer {
   background-color: var(--brand-charcoal);
+  background-image:
+    radial-gradient(circle at 24px 24px, rgba(174, 181, 185, 0.08) 1.4px, transparent 2px),
+    linear-gradient(to bottom, rgba(174, 181, 185, 0.04) 1px, transparent 1px),
+    linear-gradient(to right, rgba(174, 181, 185, 0.025) 1px, transparent 1px);
+  background-size: 160px 80px, 100% 80px, 160px 100%;
   color: var(--brand-ivory);
-  border-top: 3px solid var(--brand-amber);
+  border-top: 4px solid var(--brand-amber);
   padding-block-start: clamp(3.5rem, 6vw, 5.5rem);
+  position: relative;
 }
 
 .footer-grid {
@@ -1914,3 +1963,419 @@ textarea.form-control {
 .reveal--delay-2 { transition-delay: 160ms; }
 .reveal--delay-3 { transition-delay: 240ms; }
 .reveal--delay-4 { transition-delay: 320ms; }
+
+/* ==========================================================================
+   Construction Textures, Steel Rebar Dividers, Equipment Motifs & Animations
+   ========================================================================== */
+
+/* Tactile Architectural Textures */
+.texture-brick {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cpath d='M0 16h64M0 32h64M32 0v16M0 16v16M64 16v16' stroke='%23252B30' stroke-opacity='0.075' stroke-width='1' fill='none'/%3E%3Crect x='1' y='1' width='30' height='14' fill='%23E69A32' fill-opacity='0.022'/%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] .texture-brick {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cpath d='M0 16h64M0 32h64M32 0v16M0 16v16M64 16v16' stroke='%23AEB5B9' stroke-opacity='0.08' stroke-width='1' fill='none'/%3E%3Crect x='1' y='1' width='30' height='14' fill='%23E69A32' fill-opacity='0.03'/%3E%3C/svg%3E");
+}
+
+.texture-concrete {
+  background-image:
+    radial-gradient(circle at 20px 20px, rgba(37, 43, 48, 0.085) 1.5px, transparent 2px),
+    radial-gradient(circle at 84px 56px, rgba(49, 86, 111, 0.06) 1px, transparent 1.5px),
+    linear-gradient(to bottom, rgba(37, 43, 48, 0.045) 1px, transparent 1px);
+  background-size: 140px 72px, 140px 72px, 100% 72px;
+}
+
+[data-theme="dark"] .texture-concrete {
+  background-image:
+    radial-gradient(circle at 20px 20px, rgba(174, 181, 185, 0.11) 1.5px, transparent 2px),
+    radial-gradient(circle at 84px 56px, rgba(230, 154, 50, 0.06) 1px, transparent 1.5px),
+    linear-gradient(to bottom, rgba(174, 181, 185, 0.05) 1px, transparent 1px);
+  background-size: 140px 72px, 140px 72px, 100% 72px;
+}
+
+.hazard-trim {
+  height: 5px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    -45deg,
+    #E69A32 0 12px,
+    #171B1F 12px 24px
+  );
+}
+
+/* Deformed Ribbed Steel Rebar Rod Divider */
+.rebar-divider {
+  position: relative;
+  height: 16px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-primary);
+  overflow: hidden;
+}
+
+.rebar-divider::before,
+.rebar-divider::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  height: 5px;
+  background: repeating-linear-gradient(
+    65deg,
+    #363F46 0 4px,
+    #78828A 4px 6px,
+    #252B30 6px 9px
+  );
+  border-block: 1px solid rgba(23, 27, 31, 0.45);
+}
+
+.rebar-divider::before {
+  top: 2px;
+}
+
+.rebar-divider::after {
+  bottom: 2px;
+  background: repeating-linear-gradient(
+    -65deg,
+    #363F46 0 4px,
+    #78828A 4px 6px,
+    #252B30 6px 9px
+  );
+}
+
+.rebar-divider__clamp {
+  position: relative;
+  z-index: 2;
+  padding: 0.12rem 0.75rem;
+  background-color: var(--brand-amber);
+  color: var(--brand-charcoal);
+  font-family: var(--font-heading);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  box-shadow: 0 0 0 3px var(--bg-primary);
+}
+
+/* Steel Gusset Corner Bolts on Structural Cards */
+.steel-gusset {
+  position: relative;
+}
+
+.steel-gusset::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, var(--brand-amber) 1.6px, transparent 2px),
+    radial-gradient(circle, var(--brand-amber) 1.6px, transparent 2px),
+    radial-gradient(circle, var(--brand-amber) 1.6px, transparent 2px),
+    radial-gradient(circle, var(--brand-amber) 1.6px, transparent 2px);
+  background-size: 6px 6px;
+  background-position: top left, top right, bottom left, bottom right;
+  background-repeat: no-repeat;
+  opacity: 0.65;
+  transition: opacity var(--transition-fast);
+  z-index: 2;
+}
+
+.steel-gusset:hover::before {
+  opacity: 1;
+}
+
+/* Construction Spec Marquee Ticker */
+.spec-marquee {
+  background-color: var(--brand-charcoal);
+  color: var(--brand-ivory);
+  border-block: 1px solid rgba(230, 154, 50, 0.35);
+  overflow: hidden;
+  padding-block: 0.72rem;
+  position: relative;
+  z-index: 4;
+}
+
+.spec-marquee__track {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+[dir="rtl"] .spec-marquee__track {
+  animation-name: marqueeScrollRtl;
+}
+
+.spec-marquee:hover .spec-marquee__track {
+  animation-play-state: paused;
+}
+
+.spec-marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-concrete);
+  white-space: nowrap;
+}
+
+.spec-marquee__item strong {
+  color: var(--brand-amber);
+}
+
+.spec-marquee__dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--brand-amber);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes marqueeScrollRtl {
+  from { transform: translateX(0); }
+  to { transform: translateX(50%); }
+}
+
+/* Structural Materials & Equipment Animation Cards */
+.material-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--brand-amber);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.material-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--brand-amber);
+  box-shadow: var(--shadow-md);
+}
+
+.material-card__visual {
+  height: 112px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 0.75rem;
+}
+
+.material-card__svg {
+  width: 100%;
+  height: 100%;
+  max-width: 190px;
+}
+
+/* Animation 1: Running-Bond Masonry Brick Stacking */
+.anim-brick {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: brickSettle 4.8s var(--ease-architectural) infinite;
+}
+.anim-brick-2 { animation-delay: 0.25s; }
+.anim-brick-3 { animation-delay: 0.5s; }
+.anim-brick-4 { animation-delay: 0.75s; }
+.anim-brick-5 { animation-delay: 1.0s; }
+
+@keyframes brickSettle {
+  0%, 10% { opacity: 0.35; transform: translateY(-10px); }
+  25%, 85% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0.35; transform: translateY(-10px); }
+}
+
+/* Animation 2: Steel Rebar Weld Mesh Draw & Node Pulse */
+.anim-rebar-line {
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  animation: rebarDraw 4.2s ease-in-out infinite;
+}
+.anim-rebar-line--delay { animation-delay: 0.6s; }
+
+.anim-weld-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: weldPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes rebarDraw {
+  0% { stroke-dashoffset: 120; opacity: 0.4; }
+  35%, 80% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: -120; opacity: 0.4; }
+}
+
+@keyframes weldPulse {
+  0%, 100% { transform: scale(1); opacity: 0.75; }
+  50% { transform: scale(1.45); opacity: 1; }
+}
+
+/* Animation 3: Concrete Mixer Drum Helical Spin & Aggregate Churn */
+.anim-mixer-drum {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mixerChurn 3.6s ease-in-out infinite;
+}
+
+.anim-mixer-spiral {
+  stroke-dasharray: 14 8;
+  animation: spiralFlow 1.8s linear infinite;
+}
+
+.anim-pour-stream {
+  animation: pourDrip 2.2s ease-in-out infinite;
+}
+
+@keyframes mixerChurn {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2.5deg); }
+}
+
+@keyframes spiralFlow {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -44; }
+}
+
+@keyframes pourDrip {
+  0%, 100% { opacity: 0.45; transform: scaleY(0.82); transform-origin: top; }
+  50% { opacity: 1; transform: scaleY(1.08); transform-origin: top; }
+}
+
+/* Animation 4: Tower Crane Trolley & I-Beam Hoist */
+.anim-crane-trolley {
+  animation: trolleyMove 6s ease-in-out infinite;
+}
+
+.anim-crane-cable {
+  animation: hoistLift 6s ease-in-out infinite;
+}
+
+@keyframes trolleyMove {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(46px); }
+}
+
+@keyframes hoistLift {
+  0%, 100% { transform: translateY(0); }
+  25%, 75% { transform: translateY(8px); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Subtle Hero Parallax & Blueprint Girder Overlay */
+.hero-blueprint-rig {
+  position: absolute;
+  inset-block-start: calc(var(--header-height) + 1rem);
+  inset-inline-end: clamp(1rem, 4vw, 3.5rem);
+  width: clamp(180px, 22vw, 320px);
+  opacity: 0.22;
+  pointer-events: none;
+  z-index: 1;
+  color: var(--brand-amber);
+}
+
+@media (max-width: 768px) {
+  .hero-blueprint-rig {
+    display: none;
+  }
+}
+
+/* Rotating Gear / Drum Utility for Maintenance */
+.anim-gear-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gearRotate 10s linear infinite;
+}
+
+@keyframes gearRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spec-marquee__track,
+  .anim-brick,
+  .anim-rebar-line,
+  .anim-weld-node,
+  .anim-mixer-drum,
+  .anim-mixer-spiral,
+  .anim-pour-stream,
+  .anim-crane-trolley,
+  .anim-crane-cable,
+  .anim-gear-spin {
+    animation: none !important;
+  }
+}
+
+/* Uniform Header Responsive Fit (1201px–1380px & <=480px) */
+@media (max-width: 1380px) and (min-width: 1201px) {
+  .header-inner {
+    gap: 0.75rem;
+  }
+  .primary-nav {
+    padding-inline: clamp(0.65rem, 1.25vw, 1.35rem);
+    gap: 0.1rem;
+  }
+  .nav-link {
+    padding: 0.48rem 0.5rem;
+    font-size: 0.83rem;
+  }
+  .nav-link svg {
+    width: 14px;
+    height: 14px;
+    min-width: 14px;
+  }
+  .brand-wordmark__name {
+    font-size: 1.15rem;
+  }
+  .header-actions {
+    gap: 0.45rem;
+  }
+  .header-cta {
+    padding-inline: 0.85rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-header .header-inner {
+    padding-inline: 1rem;
+    gap: 0.5rem;
+  }
+  .site-header .brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+  .site-header .brand-wordmark__name {
+    font-size: 1.08rem;
+  }
+  .site-header .brand-wordmark__sub {
+    display: none;
+  }
+  .site-header .header-actions {
+    gap: 0.35rem;
+  }
+  .site-header .header-actions .icon-btn,
+  .site-header .header-actions .hamburger-btn {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    padding: 0;
+    font-size: 0.72rem;
+  }
+}

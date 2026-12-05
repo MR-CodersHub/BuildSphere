@@ -153,37 +153,61 @@
       window.addEventListener('scroll', onScroll, { passive: true });
     }
 
-    // Highlight active route across header links & dropdowns
+    // Highlight active route across header links, profile dropdown & mobile drawer
     const currentFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
-    document.querySelectorAll('.primary-nav a, .mobile-drawer a').forEach((link) => {
+    const aliasParent = {
+      'service-details.html': 'services.html',
+      'project-details.html': 'projects.html',
+      'blog-details.html': 'blog.html'
+    }[currentFile];
+
+    document.querySelectorAll('.primary-nav a, .header-actions .nav-dropdown a, .mobile-drawer a').forEach((link) => {
       const href = (link.getAttribute('href') || '').split('?')[0].toLowerCase();
-      if (href === currentFile) {
+      if (href === currentFile || (aliasParent && href === aliasParent)) {
         link.classList.add('is-active');
         const parentItem = link.closest('.nav-item');
         if (parentItem) {
-          const trigger = parentItem.querySelector(':scope > .nav-link');
+          const trigger = parentItem.querySelector(':scope > .nav-link, :scope > .profile-trigger');
           if (trigger) trigger.classList.add('is-active');
         }
       }
     });
 
-    // Accessible click dropdown support for touch/keyboard
+    // Accessible click & keyboard dropdown support (Equipment & Profile)
     document.querySelectorAll('.nav-item').forEach((item) => {
-      const trigger = item.querySelector(':scope > .nav-link');
+      const trigger = item.querySelector(':scope > .nav-link, :scope > .profile-trigger');
       const dropdown = item.querySelector(':scope > .nav-dropdown');
       if (!trigger || !dropdown) return;
 
+      if (trigger.classList.contains('profile-trigger')) {
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const willOpen = !item.classList.contains('is-open');
+          document.querySelectorAll('.nav-item.is-open').forEach((i) => i.classList.remove('is-open'));
+          item.classList.toggle('is-open', willOpen);
+          trigger.setAttribute('aria-expanded', String(willOpen));
+        });
+      }
+
       trigger.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
-          if (trigger.getAttribute('href') === '#') e.preventDefault();
-          item.classList.toggle('is-open');
+          if (trigger.tagName === 'BUTTON' || trigger.getAttribute('href') === '#') {
+            e.preventDefault();
+          }
+          const willOpen = !item.classList.contains('is-open');
+          item.classList.toggle('is-open', willOpen);
+          trigger.setAttribute('aria-expanded', String(willOpen));
         }
       });
     });
 
     document.addEventListener('click', (e) => {
       if (!e.target.closest('.nav-item')) {
-        document.querySelectorAll('.nav-item.is-open').forEach((i) => i.classList.remove('is-open'));
+        document.querySelectorAll('.nav-item.is-open').forEach((i) => {
+          i.classList.remove('is-open');
+          const tr = i.querySelector('[aria-expanded]');
+          if (tr) tr.setAttribute('aria-expanded', 'false');
+        });
       }
     });
 
@@ -444,7 +468,100 @@
   }
 
   /* ========================================================================
-     8. Initialize All Core Modules
+     8. Construction Progress Bars & Subtle Hero Parallax
+     ======================================================================== */
+  function initConstructionMotion() {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Animate structural milestone & capacity progress bars on scroll
+    const bars = document.querySelectorAll('.progress-bar__fill');
+    if (bars.length && 'IntersectionObserver' in window && !prefersReduced) {
+      bars.forEach((bar) => {
+        const targetWidth = bar.style.width || bar.dataset.width || '0%';
+        bar.dataset.targetWidth = targetWidth;
+        bar.style.width = '0%';
+      });
+
+      const barObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const target = entry.target.dataset.targetWidth || '100%';
+              requestAnimationFrame(() => {
+                entry.target.style.width = target;
+              });
+              barObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      bars.forEach((b) => barObserver.observe(b));
+    }
+
+    // Subtle GPU parallax on hero photography
+    if (!prefersReduced) {
+      const heroImgs = document.querySelectorAll('.hero-v1__media img, .page-banner__bg img');
+      if (heroImgs.length) {
+        let ticking = false;
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+              const y = Math.min(window.scrollY, 700);
+              heroImgs.forEach((img) => {
+                img.style.transform = `scale(1.04) translate3d(0, ${(y * 0.14).toFixed(1)}px, 0)`;
+              });
+              ticking = false;
+            });
+          },
+          { passive: true }
+        );
+      }
+    }
+
+    // Floating Architectural Elevation HUD Gauge on Main Content Pages
+    const mainEl = document.querySelector('main');
+    const isAuthOrError = document.querySelector('.auth-shell, .status-page');
+    if (mainEl && !isAuthOrError && !document.getElementById('elevation-hud')) {
+      const hud = document.createElement('aside');
+      hud.id = 'elevation-hud';
+      hud.className = 'elevation-hud';
+      hud.setAttribute('aria-hidden', 'true');
+      hud.innerHTML = `
+        <span style="color:#AEB5B9;">SITE DATUM</span>
+        <span class="elevation-hud__num" id="hud-elev-val">EL +0.0m</span>
+        <span id="hud-elev-zone" style="color:#F6F4EF;font-size:0.65rem;">SUBSTRUCTURE</span>
+        <div class="elevation-hud__bar"><div class="elevation-hud__fill" id="hud-elev-fill"></div></div>
+      `;
+      document.body.appendChild(hud);
+
+      const elevVal = hud.querySelector('#hud-elev-val');
+      const elevZone = hud.querySelector('#hud-elev-zone');
+      const elevFill = hud.querySelector('#hud-elev-fill');
+
+      const updateHud = () => {
+        const scrollMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, (window.scrollY / scrollMax) * 100));
+        hud.classList.toggle('is-visible', window.scrollY > 180);
+        const meters = Math.round((pct / 100) * 214);
+        if (elevVal) elevVal.textContent = `EL +${meters}.0m`;
+        if (elevFill) elevFill.style.width = `${pct.toFixed(1)}%`;
+        if (elevZone) {
+          elevZone.textContent =
+            pct < 25 ? 'FOUNDATION' : pct < 55 ? 'STRUCTURAL CORE' : pct < 85 ? 'SUPERSTRUCTURE' : 'ROOF CROWN';
+        }
+      };
+
+      window.addEventListener('scroll', updateHud, { passive: true });
+      updateHud();
+    }
+  }
+
+  /* ========================================================================
+     9. Initialize All Core Modules
      ======================================================================== */
   document.addEventListener('DOMContentLoaded', () => {
     initPreferences();
@@ -455,5 +572,6 @@
     initAccordions();
     initBackToTop();
     initFooterNewsletter();
+    initConstructionMotion();
   });
 })();

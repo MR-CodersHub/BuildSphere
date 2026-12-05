@@ -673,6 +673,7 @@
    ========================================================================== */
 .auth-shell {
   min-height: 100vh;
+  padding-block-start: var(--header-height);
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
   background-color: var(--bg-primary);
@@ -776,6 +777,7 @@
    ========================================================================== */
 .status-page {
   min-height: 100vh;
+  padding-block-start: var(--header-height);
   display: flex;
   flex-direction: column;
   background-color: var(--bg-primary);
@@ -870,4 +872,353 @@
   color: var(--brand-charcoal);
   transform: scale(1.06);
   z-index: 3;
+}
+
+/* ==========================================================================
+   UNIQUE CONSTRUCTION INTERACTIVES:
+   Survey Scale Ruler, Elevation HUD, Blueprint X-Ray, Split Compare, Mix Calc
+   ========================================================================== */
+
+/* Survey Metric Scale Ruler */
+.survey-ruler {
+  height: 22px;
+  width: 100%;
+  background-color: var(--brand-charcoal);
+  border-block: 1px solid rgba(230, 154, 50, 0.25);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-inline: clamp(1.25rem, 3vw, 2.5rem);
+  font-family: var(--font-heading);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: var(--brand-concrete);
+  background-image:
+    repeating-linear-gradient(to right, rgba(174, 181, 185, 0.35) 0 1px, transparent 1px 10px),
+    repeating-linear-gradient(to right, rgba(230, 154, 50, 0.7) 0 1px, transparent 1px 50px);
+  background-size: 100% 6px, 100% 11px;
+  background-position: bottom left, bottom left;
+  background-repeat: no-repeat;
+  user-select: none;
+}
+
+/* Live Floating Scroll Elevation Gauge (Desktop) */
+.elevation-hud {
+  position: fixed;
+  inset-inline-end: 1rem;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  z-index: 900;
+  background: rgba(23, 27, 31, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(174, 181, 185, 0.22);
+  border-inline-start: 3px solid var(--brand-amber);
+  padding: 0.65rem 0.75rem;
+  color: var(--brand-ivory);
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 108px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.elevation-hud.is-visible {
+  opacity: 1;
+}
+
+.elevation-hud__num {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--brand-amber);
+}
+
+.elevation-hud__bar {
+  width: 100%;
+  height: 3px;
+  background: rgba(174, 181, 185, 0.2);
+}
+
+.elevation-hud__fill {
+  height: 100%;
+  width: 0%;
+  background: var(--brand-amber);
+  transition: width 80ms linear;
+}
+
+@media (max-width: 1280px) {
+  .elevation-hud {
+    display: none;
+  }
+}
+
+/* Interactive Blueprint Structural X-Ray Explorer */
+.xray-shell {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 2rem;
+  align-items: stretch;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 4px solid var(--brand-amber);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+@media (max-width: 960px) {
+  .xray-shell {
+    grid-template-columns: 1fr;
+  }
+}
+
+.xray-stage {
+  position: relative;
+  background-color: #171B1F;
+  border: 1px solid rgba(174, 181, 185, 0.25);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 390px;
+  overflow: hidden;
+  background-image:
+    linear-gradient(to right, rgba(174, 181, 185, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(174, 181, 185, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  transition: background-color 350ms ease;
+}
+
+.xray-stage.is-blueprint {
+  background-color: #163246;
+  background-image:
+    linear-gradient(to right, rgba(246, 244, 239, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(246, 244, 239, 0.12) 1px, transparent 1px);
+}
+
+.xray-stage__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  z-index: 2;
+}
+
+.xray-svg {
+  width: 100%;
+  max-height: 290px;
+  margin-block: auto;
+}
+
+.xray-layer {
+  opacity: 0.34;
+  transition: opacity 320ms ease, filter 320ms ease;
+  cursor: pointer;
+}
+
+.xray-layer.is-active {
+  opacity: 1;
+  filter: drop-shadow(0 0 8px rgba(230, 154, 50, 0.45));
+}
+
+.xray-stage.is-blueprint .xray-layer:not(.is-active) {
+  opacity: 0.48;
+}
+
+.xray-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.xray-btn {
+  width: 100%;
+  text-align: start;
+  padding: 0.95rem 1.15rem;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-primary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.xray-btn:hover {
+  border-color: var(--brand-amber);
+}
+
+.xray-btn.is-active {
+  background-color: var(--brand-graphite);
+  color: var(--brand-ivory);
+  border-color: var(--brand-amber);
+  border-inline-start: 4px solid var(--brand-amber);
+}
+
+.xray-readout {
+  margin-top: auto;
+  padding: 1.25rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-inline-start: 4px solid var(--brand-blue);
+}
+
+/* Interactive Blueprint vs As-Built Comparison Slider */
+.compare-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 300px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background-color: #171B1F;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.compare-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.compare-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.compare-layer--blueprint {
+  clip-path: inset(0 50% 0 0);
+  background-color: #18364A;
+}
+
+[dir="rtl"] .compare-layer--blueprint {
+  clip-path: inset(0 0 0 50%);
+}
+
+.compare-layer--blueprint img {
+  filter: grayscale(1) contrast(1.35) brightness(0.68);
+  mix-blend-mode: luminosity;
+}
+
+.compare-layer--blueprint::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(246, 244, 239, 0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(246, 244, 239, 0.18) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-color: rgba(49, 86, 111, 0.45);
+}
+
+.compare-badge {
+  position: absolute;
+  inset-block-start: 1rem;
+  padding: 0.35rem 0.75rem;
+  background: rgba(23, 27, 31, 0.88);
+  color: var(--brand-amber);
+  border: 1px solid rgba(230, 154, 50, 0.45);
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  z-index: 4;
+}
+
+.compare-badge--start { inset-inline-start: 1rem; }
+.compare-badge--end { inset-inline-end: 1rem; }
+
+.compare-divider {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: 3px;
+  background-color: var(--brand-amber);
+  z-index: 5;
+  transform: translateX(-50%);
+  cursor: ew-resize;
+}
+
+.compare-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--brand-amber);
+  color: var(--brand-charcoal);
+  border: 3px solid var(--brand-charcoal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+/* Interactive Concrete Mixture, Steel Rebar & Brick Material Estimator */
+.mix-calc {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 4px solid var(--brand-amber);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+@media (max-width: 900px) {
+  .mix-calc {
+    grid-template-columns: 1fr;
+  }
+}
+
+.range-slider {
+  width: 100%;
+  accent-color: var(--brand-amber);
+  height: 6px;
+  cursor: pointer;
+}
+
+.mix-outputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 520px) {
+  .mix-outputs {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mix-stat {
+  background-color: var(--brand-graphite);
+  color: var(--brand-ivory);
+  padding: 1.25rem;
+  border: 1px solid rgba(174, 181, 185, 0.2);
+  border-inline-start: 3px solid var(--brand-amber);
+}
+
+.mix-stat__num {
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--brand-amber);
+  line-height: 1.1;
+}
+
+.mix-stat__lbl {
+  font-size: 0.82rem;
+  color: var(--brand-concrete);
+  margin-top: 0.3rem;
 }

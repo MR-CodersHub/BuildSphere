@@ -877,6 +877,15 @@
     const form = document.getElementById('quote-form');
     if (!form) return;
 
+    // Pre-fill from Material Estimator query params if present
+    const qParams = new URLSearchParams(window.location.search);
+    const pArea = qParams.get('area');
+    const pCat = qParams.get('cat');
+    const pUnit = qParams.get('unit');
+    if (pArea && form.querySelector('#q-area')) form.querySelector('#q-area').value = pArea;
+    if (pUnit && form.querySelector('#q-unit')) form.querySelector('#q-unit').value = pUnit;
+    if (pCat && form.querySelector('#q-category')) form.querySelector('#q-category').value = pCat;
+
     const attachedFiles = [];
     const dropzone = document.getElementById('quote-dropzone');
     const fileInput = document.getElementById('quote-file-input');
@@ -1227,7 +1236,181 @@
   }
 
   /* ========================================================================
-     13. Initialize Page Modules
+     13. Interactive Construction Tools:
+         Blueprint X-Ray Explorer, Split Comparison Slider, Concrete/Steel Calculator
+     ======================================================================== */
+  function initBlueprintXray() {
+    const shell = document.getElementById('blueprint-xray');
+    if (!shell) return;
+
+    const stage = shell.querySelector('#xray-stage');
+    const toggleBtn = shell.querySelector('#xray-mode-toggle');
+    const btns = shell.querySelectorAll('[data-xray-layer]');
+    const layers = shell.querySelectorAll('[data-xray-group]');
+    const titleEl = shell.querySelector('#xray-info-title');
+    const codeEl = shell.querySelector('#xray-info-code');
+    const descEl = shell.querySelector('#xray-info-desc');
+    const specA = shell.querySelector('#xray-spec-a');
+    const specB = shell.querySelector('#xray-spec-b');
+
+    const layerData = {
+      substructure: {
+        code: 'LAYER 01 // SUBSTRUCTURE & PILING',
+        title: 'Deep Bedrock Caissons & Diaphragm Slurry Walls',
+        desc: 'Epoxy-coated Grade-60 rebar cages embedded inside 78m drilled caissons and post-tensioned mat foundations designed for zero groundwater seepage.',
+        specA: '85 MPa Silica Concrete',
+        specB: '78m Max Bedrock Socket'
+      },
+      steel: {
+        code: 'LAYER 02 // COMPOSITE STEEL CORE',
+        title: 'AISC Wide-Flange I-Beams & Seismic Outriggers',
+        desc: 'High-ductility lateral belt trusses and perimeter moment frames modeled to LOD-400 BIM fabrication accuracy with bolted shear gussets.',
+        specA: '420 MPa Yield Steel',
+        specB: '0.02% Laser Plumb Tolerance'
+      },
+      masonry: {
+        code: 'LAYER 03 // CONCRETE SLABS & BRICK ENVELOPE',
+        title: 'Thermal Cavity Brickwork & Post-Tensioned Decks',
+        desc: 'Running-bond architectural masonry infill paired with slag-blended acoustic floor slabs reducing operational HVAC loads by 38%.',
+        specA: '-34% Embodied CO₂ Mix',
+        specB: 'STC 62 Acoustic Isolation'
+      },
+      crane: {
+        code: 'LAYER 04 // CRANE RIGGING & HOISTING',
+        title: 'Luffing-Jib Tower Cranes & Concrete Boom Pumps',
+        desc: 'Regenerative electric tower cranes equipped with anti-collision radar and 63m articulated concrete boom lines for vertical core pours.',
+        specA: '64 Ton Peak Hoist',
+        specB: '180 m³/hr Concrete Feed'
+      }
+    };
+
+    function activateLayer(key) {
+      const info = layerData[key];
+      if (!info) return;
+      btns.forEach((b) => b.classList.toggle('is-active', b.dataset.xrayLayer === key));
+      layers.forEach((l) => l.classList.toggle('is-active', l.dataset.xrayGroup === key));
+      if (codeEl) codeEl.textContent = info.code;
+      if (titleEl) titleEl.textContent = info.title;
+      if (descEl) descEl.textContent = info.desc;
+      if (specA) specA.textContent = info.specA;
+      if (specB) specB.textContent = info.specB;
+    }
+
+    btns.forEach((b) => b.addEventListener('click', () => activateLayer(b.dataset.xrayLayer)));
+    layers.forEach((l) => l.addEventListener('click', () => activateLayer(l.dataset.xrayGroup)));
+
+    if (toggleBtn && stage) {
+      toggleBtn.addEventListener('click', () => {
+        const active = stage.classList.toggle('is-blueprint');
+        toggleBtn.setAttribute('aria-pressed', String(active));
+        toggleBtn.textContent = active ? 'Standard Elevation View' : 'Blueprint X-Ray View';
+      });
+    }
+  }
+
+  function initCompareSlider() {
+    document.querySelectorAll('[data-compare-slider]').forEach((wrap) => {
+      const blueprintLayer = wrap.querySelector('.compare-layer--blueprint');
+      const divider = wrap.querySelector('.compare-divider');
+      if (!blueprintLayer || !divider) return;
+
+      let pct = 50;
+      let dragging = false;
+
+      function applyPct(next) {
+        pct = Math.min(94, Math.max(6, next));
+        const isRtl = document.documentElement.getAttribute('dir') === 'rtl';
+        divider.style.left = `${pct}%`;
+        blueprintLayer.style.clipPath = isRtl
+          ? `inset(0 0 0 ${100 - pct}%)`
+          : `inset(0 ${100 - pct}% 0 0)`;
+        wrap.setAttribute('aria-valuenow', String(Math.round(pct)));
+      }
+
+      function updateFromClientX(clientX) {
+        const rect = wrap.getBoundingClientRect();
+        const rel = ((clientX - rect.left) / Math.max(1, rect.width)) * 100;
+        applyPct(rel);
+      }
+
+      wrap.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        wrap.setPointerCapture(e.pointerId);
+        updateFromClientX(e.clientX);
+      });
+
+      wrap.addEventListener('pointermove', (e) => {
+        if (dragging) updateFromClientX(e.clientX);
+      });
+
+      wrap.addEventListener('pointerup', () => { dragging = false; });
+      wrap.addEventListener('pointercancel', () => { dragging = false; });
+
+      wrap.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') applyPct(pct - 4);
+        if (e.key === 'ArrowRight') applyPct(pct + 4);
+      });
+
+      window.addEventListener('buildsphere:dirchange', () => applyPct(pct));
+      applyPct(50);
+    });
+  }
+
+  function initMaterialCalculator() {
+    const calc = document.getElementById('material-calculator');
+    if (!calc) return;
+
+    const areaInput = calc.querySelector('#calc-area');
+    const areaDisplay = calc.querySelector('#calc-area-val');
+    const gradeSelect = calc.querySelector('#calc-grade');
+    const classSelect = calc.querySelector('#calc-class');
+
+    const outConcrete = calc.querySelector('#out-concrete');
+    const outTrucks = calc.querySelector('#out-trucks');
+    const outSteel = calc.querySelector('#out-steel');
+    const outBricks = calc.querySelector('#out-bricks');
+    const outCarbon = calc.querySelector('#out-carbon');
+    const quoteBridge = calc.querySelector('#calc-quote-link');
+
+    function recompute() {
+      const area = Number(areaInput?.value || 25000);
+      const gradeFactor = parseFloat(gradeSelect?.value || '1.0');
+      const [steelPerSqm, brickPerSqm, concreteDepth, catLabel] = (classSelect?.value || '0.09|42|0.42|Commercial High-Rise').split('|');
+
+      const concreteM3 = Math.round(area * parseFloat(concreteDepth) * gradeFactor);
+      const mixerTrucks = Math.ceil(concreteM3 / 9);
+      const rebarTons = Math.round(area * parseFloat(steelPerSqm));
+      const brickUnits = Math.round(area * parseFloat(brickPerSqm));
+      const co2Saved = Math.round(concreteM3 * (gradeFactor > 1.05 ? 0.14 : 0.09));
+
+      if (areaDisplay) areaDisplay.textContent = `${area.toLocaleString()} m²`;
+      if (outConcrete) outConcrete.textContent = `${concreteM3.toLocaleString()} m³`;
+      if (outTrucks) outTrucks.textContent = `${mixerTrucks.toLocaleString()} Mixer Loads`;
+      if (outSteel) outSteel.textContent = `${rebarTons.toLocaleString()} MT`;
+      if (outBricks) outBricks.textContent = `${brickUnits.toLocaleString()} Units`;
+      if (outCarbon) outCarbon.textContent = `-${co2Saved.toLocaleString()} tCO₂e Saved`;
+
+      if (quoteBridge) {
+        const params = new URLSearchParams({
+          area: String(area),
+          unit: 'sq m',
+          cat: catLabel
+        });
+        quoteBridge.href = `request-quote.html?${params.toString()}`;
+      }
+    }
+
+    [areaInput, gradeSelect, classSelect].forEach((el) => {
+      if (el) {
+        el.addEventListener('input', recompute);
+        el.addEventListener('change', recompute);
+      }
+    });
+    recompute();
+  }
+
+  /* ========================================================================
+     14. Initialize Page Modules
      ======================================================================== */
   document.addEventListener('DOMContentLoaded', () => {
     initHome2();
@@ -1243,5 +1426,8 @@
     initQuotePage();
     initAuthPages();
     initStatusPages();
+    initBlueprintXray();
+    initCompareSlider();
+    initMaterialCalculator();
   });
 })();
