@@ -129,7 +129,7 @@
 
     <section class="section">
       <div class="container">
-        <div class="filter-bar">
+        <div class="filter-bar filter-bar--projects">
           <div class="filter-pills" role="group" aria-label="Filter projects by sector">
             <button type="button" class="filter-btn is-active" data-project-filter="all">All Sectors</button>
             <button type="button" class="filter-btn" data-project-filter="residential">Residential</button>
@@ -139,129 +139,216 @@
             <button type="button" class="filter-btn" data-project-filter="bridge">Bridge</button>
             <button type="button" class="filter-btn" data-project-filter="infrastructure">Public Infrastructure</button>
           </div>
-          <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
-            <input type="search" id="projects-search" class="form-control" placeholder="Search city or project..." aria-label="Search projects" style="width:220px;padding:0.5rem 0.85rem;">
-            <span class="tech-code" id="projects-count">Showing 8 of 8 Developments</span>
+          <div class="filter-bar__tools">
+            <input type="search" id="projects-search" class="form-control filter-bar__search" placeholder="Search city or project..." aria-label="Search projects">
+            <span class="filter-bar__count" id="projects-count">Showing 9 of 9 Developments</span>
           </div>
         </div>
 
         <div class="grid grid-3" id="projects-grid">
-          <article class="card reveal" data-category="bridge">
-            <div class="card__media">
+          <article class="proj-card reveal" data-category="bridge">
+            <div class="proj-card__media">
               <img src="assets/images/proj-bridge.webp" alt="Apex Meridian Cable-Stayed Bridge pylons" loading="lazy">
               <span class="card__badge">Bridge</span>
+              <span class="proj-card__status"><span class="hero-command__dot" aria-hidden="true"></span> COMPLETED</span>
+              <span class="proj-card__vector" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 18h20M12 4v14M12 6l-7 12M12 6l7 12"/></svg>
+              </span>
             </div>
-            <div class="card__body">
-              <div class="card__meta"><span>Bayfront Corridor</span><span>$640M • Completed</span></div>
-              <h2 class="card__title">Apex Meridian Cable-Stayed Bridge</h2>
-              <p class="card__text">1,840m estuary crossing featuring twin 172m diamond concrete pylons and six express + dual rail lanes.</p>
-              <div class="card__footer">
+            <div class="proj-card__body">
+              <div class="proj-card__meta"><span>Bayfront Corridor</span><span>$640M</span></div>
+              <h2 class="proj-card__title">Apex Meridian Cable-Stayed Bridge</h2>
+              <p class="proj-card__desc">1,840m estuary crossing uniting twin 172m diamond pylons, six express lanes, and dual rail tracks.</p>
+              <div class="proj-card__specs">
+                <span class="tag tag--amber">680m Clear Span</span>
+                <span class="tag">120-Yr Design</span>
+              </div>
+              <div class="proj-card__footer">
                 <a href="project-details.html?id=meridian-bridge" class="text-link">Project Details <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
               </div>
             </div>
           </article>
 
-          <article class="card reveal" data-category="commercial">
-            <div class="card__media">
+          <article class="proj-card reveal reveal--delay-1" data-category="commercial">
+            <div class="proj-card__media">
               <img src="assets/images/proj-commercial.webp" alt="Veridian Sovereign Commercial Tower" loading="lazy">
               <span class="card__badge">Commercial</span>
+              <span class="proj-card__status"><span class="hero-command__dot" aria-hidden="true"></span> 88% DONE</span>
+              <span class="proj-card__vector" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18"/><path d="M5 9h14M5 15h14M12 3v18"/></svg>
+              </span>
             </div>
-            <div class="card__body">
-              <div class="card__meta"><span>Financial District</span><span>$485M • 88% Done</span></div>
-              <h2 class="card__title">Veridian Sovereign Commercial Tower</h2>
-              <p class="card__text">45-story LEED Platinum tower built with 85 MPa slip-formed core and 6,420 unitized glazing modules.</p>
-              <div class="card__footer">
+            <div class="proj-card__body">
+              <div class="proj-card__meta"><span>Financial District</span><span>$485M</span></div>
+              <h2 class="proj-card__title">Veridian Sovereign Commercial Tower</h2>
+              <p class="proj-card__desc">45-story LEED Platinum tower built with an 85 MPa slip-formed core and 6,420 unitized glazing modules.</p>
+              <div class="proj-card__specs">
+                <span class="tag tag--amber">214m Height</span>
+                <span class="tag">LOD-400 BIM</span>
+              </div>
+              <div class="proj-card__footer">
                 <a href="project-details.html?id=veridian-tower" class="text-link">Project Details <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
               </div>
             </div>
           </article>
 
-          <article class="card reveal" data-category="residential">
-            <div class="card__media">
+          <article class="proj-card reveal reveal--delay-2" data-category="residential">
+            <div class="proj-card__media">
               <img src="assets/images/proj-residential.webp" alt="Aurum Terraces Sky Residences" loading="lazy">
               <span class="card__badge">Residential</span>
+              <span class="proj-card__status"><span class="hero-command__dot" aria-hidden="true"></span> COMPLETED</span>
+              <span class="proj-card__vector" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="7" height="15"/><rect x="13" y="9" width="7" height="11"/><path d="M2 20h20"/></svg>
+              </span>
             </div>
-            <div class="card__body">
-              <div class="card__meta"><span>Riverpark Precinct</span><span>$310M • Completed</span></div>
-              <h2 class="card__title">Aurum Terraces Sky Residences</h2>
-              <p class="card__text">380 waterfront residences featuring 6.4m post-tensioned cantilevers and 9,200 m² elevated sky gardens.</p>
-              <div class="card__footer">
+            <div class="proj-card__body">
+              <div class="proj-card__meta"><span>Riverpark Precinct</span><span>$310M</span></div>
+              <h2 class="proj-card__title">Aurum Terraces Sky Residences</h2>
+              <p class="proj-card__desc">380 waterfront residences featuring 6.4m post-tensioned cantilevers and 9,200 m² elevated sky gardens.</p>
+              <div class="proj-card__specs">
+                <span class="tag tag--amber">380 Units</span>
+                <span class="tag">-41% HVAC</span>
+              </div>
+              <div class="proj-card__footer">
                 <a href="project-details.html?id=aurum-terraces" class="text-link">Project Details <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
               </div>
             </div>
           </article>
 
-          <article class="card reveal" data-category="road">
-            <div class="card__media">
+          <article class="proj-card reveal" data-category="road">
+            <div class="proj-card__media">
               <img src="assets/images/proj-highway.webp" alt="Northgate Multi-Level Expressway Interchange" loading="lazy">
               <span class="card__badge">Road</span>
+              <span class="proj-card__status"><span class="hero-command__dot" aria-hidden="true"></span> COMPLETED</span>
+              <span class="proj-card__vector" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20 8 4M20 20 16 4M12 6v3M12 13v3M12 19v1"/></svg>
+              </span>
             </div>
-            <div class="card__body">
-              <div class="card__meta"><span>Interstate M4/M9</span><span>$415M • Completed</span></div>
-              <h2 class="card__title">Northgate Expressway Interchange</h2>
-              <p class="card__text">Four-tier braided highway interchange with 14 precast segmental ramps serving 185,000 daily vehicles.</p>
-              <div class="card__footer">
+            <div class="proj-card__body">
+              <div class="proj-card__meta"><span>Interstate M4/M9</span><span>$415M</span></div>
+              <h2 class="proj-card__title">Northgate Expressway Interchange</h2>
+              <p class="proj-card__desc">Four-tier braided highway interchange with 14 precast segmental ramps serving 185,000 daily vehicles.</p>
+              <div class="proj-card__specs">
+                <span class="tag tag--amber">14 Spans</span>
+                <span class="tag">SMA-14 Deck</span>
+              </div>
+              <div class="proj-card__footer">
                 <a href="project-details.html?id=northgate-interchange" class="text-link">Project Details <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
               </div>
             </div>
           </article>
 
-          <article class="card reveal" data-category="industrial">
-            <div class="card__media">
+          <article class="proj-card reveal reveal--delay-1" data-category="industrial">
+            <div class="proj-card__media">
               <img src="assets/images/proj-industrial.webp" alt="Titan Clean-Tech Industrial and Logistics Hub" loading="lazy">
               <span class="card__badge">Industrial</span>
+              <span class="proj-card__status"><span class="hero-command__dot" aria-hidden="true"></span> 92% DONE</span>
+              <span class="proj-card__vector" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 20h20M4 20V10l6 4V10l6 4V6l4 2v12"/></svg>
+              </span>
             </div>
-            <div class="card__body">
-              <div class="card__meta"><span>Portside Zone</span><span>$265M • 92% Done</span></div>
-              <h2 class="card__title">Titan Clean-Tech Industrial Hub</h2>
-              <p class="card__text">160,000 m² automated logistics campus with FF 85 robotic slabs and 14.2 MWp rooftop solar array.</p>
-              <div class="card__footer">
+            <div class="proj-card__body">
+              <div class="proj-card__meta"><span>Portside Zone</span><span>$265M</span></div>
+              <h2 class="proj-card__title">Titan Clean-Tech Industrial Hub</h2>
+              <p class="proj-card__desc">160,000 m² automated logistics campus with FF 85 robotic slabs and 14.2 MWp rooftop solar microgrid.</p>
+              <div class="proj-card__specs">
+                <span class="tag tag--amber">14.2 MWp Solar</span>
+                <span class="tag">FF 85 Slabs</span>
+              </div>
+              <div class="proj-card__footer">
                 <a href="project-details.html?id=titan-logistics" class="text-link">Project Details <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
               </div>
             </div>
           </article>
 
-          <article class="card reveal" data-category="infrastructure">
-            <div class="card__media">
+          <article class="proj-card reveal reveal--delay-2" data-category="infrastructure">
+            <div class="proj-card__media">
               <img src="assets/images/proj-metro.webp" alt="Solaris Intermodal Metro Terminal" loading="lazy">
               <span class="card__badge">Public Infrastructure</span>
+              <span class="proj-card__status"><span class="hero-command__dot" aria-hidden="true"></span> 74% DONE</span>
+              <span class="proj-card__vector" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="14" rx="2"/><path d="M4 11h16M8 18l-2 3M16 18l2 3"/></svg>
+              </span>
             </div>
-            <div class="card__body">
-              <div class="card__meta"><span>Central Civic Hub</span><span>$790M • 74% Done</span></div>
-              <h2 class="card__title">Solaris Intermodal Metro Terminal</h2>
-              <p class="card__text">34m-deep subterranean transit complex topped by an 84m column-free steel-and-glass diagrid vault.</p>
-              <div class="card__footer">
+            <div class="proj-card__body">
+              <div class="proj-card__meta"><span>Central Civic Hub</span><span>$790M</span></div>
+              <h2 class="proj-card__title">Solaris Intermodal Metro Terminal</h2>
+              <p class="proj-card__desc">34m-deep subterranean transit complex crowned by an 84m column-free steel-and-glass diagrid vault.</p>
+              <div class="proj-card__specs">
+                <span class="tag tag--amber">290k/Day Flow</span>
+                <span class="tag">84m Vault</span>
+              </div>
+              <div class="proj-card__footer">
                 <a href="project-details.html?id=solaris-terminal" class="text-link">Project Details <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
               </div>
             </div>
           </article>
 
-          <article class="card reveal" data-category="infrastructure">
-            <div class="card__media">
+          <article class="proj-card reveal" data-category="infrastructure">
+            <div class="proj-card__media">
               <img src="assets/images/proj-water.webp" alt="Crestline Hydroelectric Concrete Dam Spillway" loading="lazy">
               <span class="card__badge">Public Infrastructure</span>
+              <span class="proj-card__status"><span class="hero-command__dot" aria-hidden="true"></span> COMPLETED</span>
+              <span class="proj-card__vector" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 16c3-2 6 2 9 0s6 2 9 0M3 20c3-2 6 2 9 0s6 2 9 0M5 12V5h14v7"/></svg>
+              </span>
             </div>
-            <div class="card__body">
-              <div class="card__meta"><span>Cascade Basin</span><span>$520M • Completed</span></div>
-              <h2 class="card__title">Crestline Hydro Spillway &amp; Reservoir</h2>
-              <p class="card__text">Roller-compacted concrete floodgate spillway and clean hydro turbine intake modernization.</p>
-              <div class="card__footer">
+            <div class="proj-card__body">
+              <div class="proj-card__meta"><span>Cascade Basin</span><span>$520M</span></div>
+              <h2 class="proj-card__title">Crestline Hydro Spillway &amp; Reservoir</h2>
+              <p class="proj-card__desc">Roller-compacted concrete floodgate spillway engineered with clean hydro turbine intake chambers.</p>
+              <div class="proj-card__specs">
+                <span class="tag tag--amber">RCC Spillway</span>
+                <span class="tag">Clean Hydro</span>
+              </div>
+              <div class="proj-card__footer">
                 <a href="project-details.html?id=meridian-bridge" class="text-link">View Civil Specs <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
               </div>
             </div>
           </article>
 
-          <article class="card reveal" data-category="commercial">
-            <div class="card__media">
+          <article class="proj-card reveal reveal--delay-1" data-category="commercial">
+            <div class="proj-card__media">
               <img src="assets/images/proj-detail-atrium.webp" alt="Civic Innovation Atrium steel structure" loading="lazy">
               <span class="card__badge">Commercial</span>
+              <span class="proj-card__status"><span class="hero-command__dot" aria-hidden="true"></span> COMPLETED</span>
+              <span class="proj-card__vector" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 20V6l7-3 7 3v14M5 12l7-4 7 4M5 17l7-4 7 4"/></svg>
+              </span>
             </div>
-            <div class="card__body">
-              <div class="card__meta"><span>Tech Boulevard</span><span>$215M • Completed</span></div>
-              <h2 class="card__title">Helios Civic &amp; Science Exchange</h2>
-              <p class="card__text">Architectural steel-framed public research pavilion featuring 12-story daylight-harvesting atrium.</p>
-              <div class="card__footer">
+            <div class="proj-card__body">
+              <div class="proj-card__meta"><span>Tech Boulevard</span><span>$215M</span></div>
+              <h2 class="proj-card__title">Helios Civic &amp; Science Exchange</h2>
+              <p class="proj-card__desc">Architectural steel-framed research pavilion anchored by a 12-story daylight-harvesting atrium.</p>
+              <div class="proj-card__specs">
+                <span class="tag tag--amber">12-Story Atrium</span>
+                <span class="tag">LEED Gold</span>
+              </div>
+              <div class="proj-card__footer">
                 <a href="project-details.html?id=veridian-tower" class="text-link">View Atrium Specs <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="proj-card reveal reveal--delay-2" data-category="bridge">
+            <div class="proj-card__media">
+              <img src="assets/images/hero-industries.webp" alt="Vanguard High-Speed Rail and Port Viaduct sweeping over urban skyline" loading="lazy">
+              <span class="card__badge">Bridge</span>
+              <span class="proj-card__status"><span class="hero-command__dot" aria-hidden="true"></span> COMPLETED</span>
+              <span class="proj-card__vector" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 16h20M6 16v5M12 16v5M18 16v5M3 12l18-4"/></svg>
+              </span>
+            </div>
+            <div class="proj-card__body">
+              <div class="proj-card__meta"><span>Pacific Corridor</span><span>$540M</span></div>
+              <h2 class="proj-card__title">Vanguard High-Speed Rail Viaduct</h2>
+              <p class="proj-card__desc">14.6km twin-track elevated rail viaduct resting on 186 cast-in-drilled-hole seismic concrete piers.</p>
+              <div class="proj-card__specs">
+                <span class="tag tag--amber">14.6km Rail</span>
+                <span class="tag">186 Piers</span>
+              </div>
+              <div class="proj-card__footer">
+                <a href="project-details.html?id=vanguard-viaduct" class="text-link">Project Details <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
               </div>
             </div>
           </article>
@@ -269,20 +356,85 @@
       </div>
     </section>
 
-    <!-- 3. Portfolio Impact Metrics -->
+    <!-- 3. Interactive Multi-Corridor Delivery & Live Telemetry Atlas (Unique Replacement) -->
     <section class="section section--dark">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header section-header--center">
           <div class="section-header__intro">
-            <span class="eyebrow eyebrow--light">CUMULATIVE PORTFOLIO IMPACT</span>
-            <h2 class="display-lg">Engineered Value Across All Six Sectors</h2>
+            <span class="eyebrow eyebrow--light">LIVE SECTOR TELEMETRY // CORRIDOR ATLAS</span>
+            <h2 class="display-lg">Engineering Complexity &amp; Active Structural Telemetry</h2>
+            <p>Inspect live field telemetry across our active bridge spans, supertall slip-formed cores, high-speed rail corridors, and decarbonized industrial plants.</p>
           </div>
         </div>
-        <div class="stats-grid reveal">
-          <div class="stat-box"><div class="stat-box__num" data-count="340" data-suffix="+">340+</div><div class="stat-box__label">Projects Handed Over</div><div class="stat-box__sub">Since 1998</div></div>
-          <div class="stat-box"><div class="stat-box__num">$18.4B</div><div class="stat-box__label">Delivered Capital Value</div><div class="stat-box__sub">Private &amp; Sovereign Assets</div></div>
-          <div class="stat-box"><div class="stat-box__num" data-count="99" data-suffix=".4%">99.4%</div><div class="stat-box__label">On-Time Completion</div><div class="stat-box__sub">4D BIM Scheduled</div></div>
-          <div class="stat-box"><div class="stat-box__num" data-count="38" data-suffix=" Spans">38 Spans</div><div class="stat-box__label">Major River &amp; Rail Bridges</div><div class="stat-box__sub">120-Year Design Life</div></div>
+
+        <div id="proj-atlas" class="proj-atlas-shell reveal">
+          <div class="proj-atlas-nav" role="group" aria-label="Select Portfolio Engineering Corridor">
+            <button type="button" class="proj-atlas-btn is-active" data-atlas-sector="civil" aria-pressed="true">
+              <span>
+                <span class="proj-atlas-btn__code">CORRIDOR 01 // MARINE &amp; BRIDGES</span>
+                <span class="proj-atlas-btn__title">Estuary Spans &amp; Deep Piling</span>
+              </span>
+              <span class="proj-atlas-btn__tag">98% Sync</span>
+            </button>
+            <button type="button" class="proj-atlas-btn" data-atlas-sector="commercial" aria-pressed="false">
+              <span>
+                <span class="proj-atlas-btn__code">CORRIDOR 02 // SUPERTALL CORES</span>
+                <span class="proj-atlas-btn__title">High-Rise Slip-Form &amp; Facades</span>
+              </span>
+              <span class="proj-atlas-btn__tag">4.2d Cycle</span>
+            </button>
+            <button type="button" class="proj-atlas-btn" data-atlas-sector="transit" aria-pressed="false">
+              <span>
+                <span class="proj-atlas-btn__code">CORRIDOR 03 // RAIL &amp; EXPRESSWAYS</span>
+                <span class="proj-atlas-btn__title">Overhead Viaduct &amp; 3D Paving</span>
+              </span>
+              <span class="proj-atlas-btn__tag">&plusmn;2mm QA</span>
+            </button>
+            <button type="button" class="proj-atlas-btn" data-atlas-sector="clean" aria-pressed="false">
+              <span>
+                <span class="proj-atlas-btn__code">CORRIDOR 04 // CLEAN-TECH &amp; HYDRO</span>
+                <span class="proj-atlas-btn__title">Solar Campuses &amp; Spillways</span>
+              </span>
+              <span class="proj-atlas-btn__tag">14.2 MWp</span>
+            </button>
+          </div>
+
+          <div class="proj-atlas-stage">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+              <span class="tech-code" id="atlas-stage-tag" style="color:var(--brand-amber);">CORRIDOR 01 // MARINE &amp; BRIDGE WORKS</span>
+              <span class="hero-command__live"><span class="hero-command__dot" aria-hidden="true"></span> LIVE BIM TELEMETRY</span>
+            </div>
+
+            <div>
+              <h3 class="heading-md" id="atlas-stage-title" style="color:#F8FAFC;margin-bottom:0.45rem;">Estuary Spans &amp; Deep Bedrock Piling Telemetry</h3>
+              <p id="atlas-stage-desc" style="color:#C7CED3;font-size:0.93rem;">1,840m balanced-cantilever steel-box decks supported on 78m chloride-resistant silica-fume caissons with 420 active fiber-optic strain nodes.</p>
+            </div>
+
+            <div class="proj-atlas-stage__diagram">
+              <svg class="proj-atlas-stage__svg" viewBox="0 0 540 112" fill="none" aria-hidden="true">
+                <line x1="20" y1="88" x2="520" y2="88" stroke="rgba(174,181,185,0.28)" stroke-width="1.5"/>
+                <path class="cmd-flow" d="M24 84 C110 24, 195 24, 270 64 S430 16, 516 74" stroke="#E69A32" stroke-width="2.4" fill="none"/>
+                <path d="M24 88 L24 44 L145 44 L270 28 L395 44 L516 32 L516 88" stroke="rgba(123,179,212,0.45)" stroke-dasharray="5 4" stroke-width="1.4" fill="rgba(49,86,111,0.14)"/>
+                <circle class="stat-v2__pulse" cx="145" cy="44" r="7" stroke="#E69A32" stroke-opacity="0.65"/>
+                <circle cx="145" cy="44" r="3.5" fill="#E69A32"/>
+                <circle class="stat-v2__pulse" cx="270" cy="64" r="7" stroke="#4BB588" stroke-opacity="0.65"/>
+                <circle cx="270" cy="64" r="3.5" fill="#4BB588"/>
+                <circle class="stat-v2__pulse" cx="425" cy="40" r="7" stroke="#E69A32" stroke-opacity="0.65"/>
+                <circle cx="425" cy="40" r="3.5" fill="#E69A32"/>
+              </svg>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--font-heading);font-size:0.72rem;color:var(--brand-amber);margin-top:0.55rem;">
+                <span id="atlas-stage-bar-lbl">98% Telemetry Sync &bull; 38 Spans Active</span>
+                <span>ISO 19650 VERIFIED</span>
+              </div>
+              <div class="stat-v2-card__bar" style="margin-top:0.35rem;"><div class="stat-v2-card__bar-fill" id="atlas-stage-bar" style="width:98%"></div></div>
+            </div>
+
+            <div class="proj-atlas-metrics">
+              <div class="proj-atlas-metric"><strong id="atlas-m1-v">1,840m</strong><span id="atlas-m1-l">Peak Bridge Envelope</span></div>
+              <div class="proj-atlas-metric"><strong id="atlas-m2-v">78m</strong><span id="atlas-m2-l">Rock Socket Depth</span></div>
+              <div class="proj-atlas-metric"><strong id="atlas-m3-v">100%</strong><span id="atlas-m3-l">Zero Maritime Closure</span></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -305,38 +457,125 @@
       </div>
     </section>
 
-    <!-- 5. Client Delivery Assurance -->
+    <!-- 5. Client Delivery Assurance (Redesigned Excellence Instruments) -->
     <section class="section texture-concrete">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header section-header--center">
           <div class="section-header__intro">
             <span class="eyebrow">DELIVERY EXCELLENCE</span>
             <h2 class="display-lg">Why Institutions Re-Award BuildSphere</h2>
+            <p>Open-book financial auditing, sensor-enabled BIM digital twins, and decade-long structural performance guarantees backing every asset.</p>
           </div>
         </div>
-        <div class="grid grid-3">
-          <div class="card steel-gusset" style="padding:1.75rem;"><span class="tag tag--amber">ZERO CLAIMS</span><h3 class="heading-sm" style="margin-block:0.75rem;">Open-Book Cost Transparency</h3><p class="card__text">Real-time BOQ valuation tracking and zero unexpected change-order escalations.</p></div>
-          <div class="card steel-gusset" style="padding:1.75rem;"><span class="tag tag--blue">FULL TELEMETRY</span><h3 class="heading-sm" style="margin-block:0.75rem;">Digital Twin Handover</h3><p class="card__text">Every completed development ships with full as-built BIM models and sensor histories.</p></div>
-          <div class="card steel-gusset" style="padding:1.75rem;"><span class="tag">TURNKEY WARRANTY</span><h3 class="heading-sm" style="margin-block:0.75rem;">10-Year Structural Backing</h3><p class="card__text">Comprehensive structural performance assurance across bridges, towers, and plants.</p></div>
+
+        <div class="proj-assurance-grid">
+          <article class="proj-assurance-card reveal">
+            <div>
+              <div class="proj-assurance-card__head">
+                <span class="tag tag--amber">ZERO CLAIMS</span>
+                <span class="proj-assurance-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="5" y="4" width="18" height="20" rx="2"/>
+                    <path class="cmd-flow" d="M9 11h10M9 16h10M9 20h6"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="proj-assurance-card__stat">0.0%</div>
+              <h3 class="heading-sm" style="margin-block:0.45rem 0.55rem;">Open-Book Cost Transparency</h3>
+              <p class="card__text">Real-time BOQ valuation tracking and subcontractor open-bid accountability eliminate unexpected change-order cost escalations.</p>
+            </div>
+            <div class="proj-assurance-card__foot">
+              <span>ISO 19650 VALUATION</span>
+              <span class="hero-command__dot" aria-hidden="true"></span>
+            </div>
+          </article>
+
+          <article class="proj-assurance-card reveal reveal--delay-1">
+            <div>
+              <div class="proj-assurance-card__head">
+                <span class="tag tag--blue">FULL TELEMETRY</span>
+                <span class="proj-assurance-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <polygon points="14,3 24,8.5 24,19.5 14,25 4,19.5 4,8.5"/>
+                    <path d="M4 8.5l10 5.5 10-5.5M14 14v11"/>
+                    <circle class="stat-v2__pulse" cx="14" cy="14" r="2.2" fill="currentColor" stroke="none"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="proj-assurance-card__stat">100%</div>
+              <h3 class="heading-sm" style="margin-block:0.45rem 0.55rem;">Digital Twin Handover</h3>
+              <p class="card__text">Every completed structure ships with full LOD-400 as-built BIM models, core test records, and live structural sensor histories.</p>
+            </div>
+            <div class="proj-assurance-card__foot">
+              <span>IOT + BIM DELIVERED</span>
+              <span class="hero-command__dot" aria-hidden="true"></span>
+            </div>
+          </article>
+
+          <article class="proj-assurance-card reveal reveal--delay-2">
+            <div>
+              <div class="proj-assurance-card__head">
+                <span class="tag">TURNKEY WARRANTY</span>
+                <span class="proj-assurance-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M14 3l8.5 3.5V14c0 5-3.6 9-8.5 10.5C9.1 23 5.5 19 5.5 14V6.5L14 3z"/>
+                    <path d="m10 14 3 3 5-5.5"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="proj-assurance-card__stat">10 Yrs</div>
+              <h3 class="heading-sm" style="margin-block:0.45rem 0.55rem;">10-Year Structural Backing</h3>
+              <p class="card__text">Comprehensive structural envelope and seismic performance assurance bonded across bridges, supertall cores, and industrial parks.</p>
+            </div>
+            <div class="proj-assurance-card__foot">
+              <span>AA+ INSURER BACKED</span>
+              <span class="hero-command__dot" aria-hidden="true"></span>
+            </div>
+          </article>
         </div>
       </div>
     </section>
     <div class="rebar-divider" aria-hidden="true"><span class="rebar-divider__clamp">STRUCTURAL GUARANTEE // 10-YR BACKING</span></div>
 
-    <!-- 6. Portfolio CTA -->
+    <!-- 6. Portfolio CTA (Split Layout with Floating Portfolio Commission Brief) -->
     <section class="section section--alt">
       <div class="container">
-        <div class="cta-band reveal steel-gusset">
+        <div class="cta-band cta-band--split reveal steel-gusset">
           <div class="cta-band__grid">
-            <div class="cta-band__text">
-              <span class="eyebrow eyebrow--light">COMMISSION YOUR DEVELOPMENT</span>
-              <h2 class="display-lg">Planning a Commercial Tower, Highway, or Civic Hub?</h2>
-              <p>Share your schematic footprint with our estimating directors to explore schedule and GMP pricing options.</p>
+            <div>
+              <div class="cta-band__text">
+                <span class="eyebrow eyebrow--light">COMMISSION YOUR DEVELOPMENT</span>
+                <h2 class="display-lg">Planning a Commercial Tower, Highway, or Civic Hub?</h2>
+                <p>Share your schematic footprint with our estimating directors to explore schedule and GMP pricing options.</p>
+              </div>
+              <div class="btn-group" style="margin-top:1.75rem;">
+                <a href="request-quote.html" class="btn btn--primary btn--lg">Request a Quote</a>
+                <a href="pricing.html" class="btn btn--outline-light btn--lg">Explore Pricing Tiers</a>
+              </div>
             </div>
-            <div class="btn-group">
-              <a href="request-quote.html" class="btn btn--primary btn--lg">Request a Quote</a>
-              <a href="pricing.html" class="btn btn--outline-light btn--lg">Explore Pricing Tiers</a>
-            </div>
+
+            <aside class="cta-floating-card steel-gusset" aria-label="Commission Briefing Desk">
+              <div class="cta-floating-card__head">
+                <span class="tag tag--amber">PORTFOLIO DESK // 48H ESTIMATE</span>
+                <span style="font-family:var(--font-heading);font-size:0.72rem;font-weight:700;color:var(--brand-concrete);letter-spacing:0.08em;">EPC &bull; GMP &bull; CMAR</span>
+              </div>
+              <h3 style="font-family:var(--font-heading);font-size:1.25rem;color:#F8FAFC;margin:0;line-height:1.25;">Feasibility &amp; Delivery Benchmarking</h3>
+              <ul class="cta-floating-card__list">
+                <li><span class="check">&#10003;</span> <span>Comparable Asset BOQ &amp; Tonnage Benchmark Analysis</span></li>
+                <li><span class="check">&#10003;</span> <span>Critical-Path Mobilization &amp; Crane Phasing Study</span></li>
+                <li><span class="check">&#10003;</span> <span>Fixed-Price Lump Sum or Open-Book GMP Proposal</span></li>
+              </ul>
+              <div class="cta-floating-card__stats">
+                <div class="cta-floating-stat">
+                  <strong>$18.4B+</strong>
+                  <span>Delivered Capital Assets</span>
+                </div>
+                <div class="cta-floating-stat">
+                  <strong>99.4%</strong>
+                  <span>On-Schedule Handover</span>
+                </div>
+              </div>
+            </aside>
           </div>
         </div>
       </div>

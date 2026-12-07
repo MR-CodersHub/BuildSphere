@@ -4192,3 +4192,489 @@
   text-transform: uppercase;
   color: var(--status-success);
 }
+
+
+/* ==========================================================================
+   PROJECTS PAGE REDESIGN — SINGLE-ROW FILTER BAR, ALIGNED 9-CARD PORTFOLIO,
+   INTERACTIVE DELIVERY CORRIDOR ATLAS & ASSURANCE VECTOR CARDS
+   ========================================================================== */
+
+/* 1. Single-Row Filter Bar (Desktop) & Right-Aligned Search + Counter */
+.filter-bar--projects {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  flex-wrap: nowrap;
+  margin-block-end: 2.25rem;
+  padding-block-end: 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.filter-bar--projects .filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.filter-bar--projects .filter-btn {
+  padding: 0.44rem 0.8rem;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.filter-bar__tools {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  white-space: nowrap;
+}
+
+.filter-bar__search {
+  width: 195px;
+  padding: 0.46rem 0.8rem !important;
+  font-size: 0.84rem !important;
+}
+
+.filter-bar__count {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.48rem 0.78rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-inline-start: 2px solid var(--brand-amber);
+  color: var(--text-accent);
+  white-space: nowrap;
+}
+
+@media (max-width: 1180px) {
+  .filter-bar--projects {
+    flex-wrap: wrap;
+  }
+  .filter-bar__tools {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 560px) {
+  .filter-bar__tools {
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .filter-bar__search {
+    width: 100%;
+  }
+}
+
+/* 2. Aligned 9-Card Architectural Portfolio Grid */
+.proj-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.proj-card::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--brand-amber), var(--brand-blue));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 350ms var(--ease-architectural);
+  z-index: 3;
+}
+
+[dir="rtl"] .proj-card::before {
+  transform-origin: right;
+}
+
+.proj-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--brand-amber);
+  box-shadow: var(--shadow-lg);
+}
+
+.proj-card:hover::before {
+  transform: scaleX(1);
+}
+
+.proj-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #171B1F;
+}
+
+.proj-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 650ms var(--ease-architectural);
+}
+
+.proj-card:hover .proj-card__media img {
+  transform: scale(1.07);
+}
+
+.proj-card__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(16, 20, 24, 0.78) 0%, transparent 52%);
+  pointer-events: none;
+}
+
+.proj-card__status {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-end: 0.75rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.62rem;
+  background: rgba(16, 20, 25, 0.88);
+  border: 1px solid rgba(174, 181, 185, 0.28);
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #F6F4EF;
+}
+
+.proj-card__vector {
+  position: absolute;
+  inset-block-end: 0.75rem;
+  inset-inline-end: 0.75rem;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border-radius: 2px;
+  background: rgba(18, 22, 27, 0.88);
+  border: 1px solid rgba(230, 154, 50, 0.55);
+  color: var(--brand-amber);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-base), color var(--transition-base), transform var(--transition-base);
+}
+
+.proj-card:hover .proj-card__vector {
+  background: var(--brand-amber);
+  color: var(--brand-charcoal);
+  transform: scale(1.08);
+}
+
+.proj-card__vector svg {
+  width: 21px;
+  height: 21px;
+}
+
+/* Fixed CSS Grid tracks inside .proj-card__body so EVERY card in a row aligns straight */
+.proj-card__body {
+  flex: 1 1 auto;
+  padding: clamp(1.25rem, 2.1vw, 1.65rem);
+  display: grid;
+  grid-template-rows: auto minmax(2.55em, auto) minmax(4.35em, auto) auto auto;
+  gap: 0.65rem;
+  align-content: start;
+}
+
+.proj-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-family: var(--font-heading);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.proj-card__meta span:last-child {
+  color: var(--text-accent);
+  white-space: nowrap;
+}
+
+.proj-card__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.08rem, 1.4vw, 1.24rem);
+  font-weight: 700;
+  line-height: 1.26;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.proj-card__desc {
+  font-size: 0.9rem;
+  line-height: 1.52;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.proj-card__specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-self: end;
+}
+
+.proj-card__footer {
+  margin-top: 0.25rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* 3. Interactive Sector Delivery Corridor Atlas (Replaces Cumulative Portfolio Impact) */
+.proj-atlas-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 0.41fr) minmax(0, 0.59fr);
+  gap: clamp(1.25rem, 2.5vw, 2.25rem);
+  align-items: stretch;
+}
+
+@media (max-width: 960px) {
+  .proj-atlas-shell {
+    grid-template-columns: 1fr;
+  }
+}
+
+.proj-atlas-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  height: 100%;
+}
+
+.proj-atlas-btn {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 1rem 1.2rem;
+  text-align: start;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-on-dark);
+  border-inline-start: 3px solid transparent;
+  border-radius: var(--radius-xs);
+  color: #DCE2E6;
+  transition: all var(--transition-fast);
+}
+
+.proj-atlas-btn:hover,
+.proj-atlas-btn.is-active {
+  background: rgba(230, 154, 50, 0.14);
+  border-color: rgba(230, 154, 50, 0.6);
+  border-inline-start-color: var(--brand-amber);
+  color: #F8FAFC;
+  transform: translateX(4px);
+}
+
+[dir="rtl"] .proj-atlas-btn:hover,
+[dir="rtl"] .proj-atlas-btn.is-active {
+  transform: translateX(-4px);
+}
+
+.proj-atlas-btn__code {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--brand-amber);
+  margin-bottom: 0.2rem;
+}
+
+.proj-atlas-btn__title {
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.proj-atlas-btn__tag {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.24rem 0.56rem;
+  background: rgba(16, 20, 25, 0.72);
+  border: 1px solid rgba(174, 181, 185, 0.25);
+  color: var(--brand-amber);
+  flex-shrink: 0;
+}
+
+.proj-atlas-stage {
+  position: relative;
+  background: linear-gradient(155deg, rgba(16, 21, 27, 0.96) 0%, rgba(28, 43, 56, 0.92) 100%);
+  border: 1px solid var(--border-on-dark);
+  border-top: 3px solid var(--brand-amber);
+  border-radius: var(--radius-xs);
+  padding: clamp(1.35rem, 2.4vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  color: #F6F4EF;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.38);
+}
+
+.proj-atlas-stage__diagram {
+  background: rgba(11, 15, 19, 0.72);
+  border: 1px solid rgba(174, 181, 185, 0.2);
+  padding: 0.9rem 1rem;
+  border-radius: 2px;
+}
+
+.proj-atlas-stage__svg {
+  width: 100%;
+  height: 112px;
+  display: block;
+}
+
+.proj-atlas-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (max-width: 580px) {
+  .proj-atlas-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+.proj-atlas-metric {
+  background: rgba(12, 16, 20, 0.65);
+  border: 1px solid rgba(174, 181, 185, 0.2);
+  border-inline-start: 2px solid var(--brand-amber);
+  padding: 0.65rem 0.85rem;
+}
+
+.proj-atlas-metric strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  color: var(--brand-amber);
+  line-height: 1.1;
+}
+
+.proj-atlas-metric span {
+  font-size: 0.74rem;
+  color: #C7CED3;
+}
+
+/* 4. Delivery Excellence Instrumented Assurance Cards */
+.proj-assurance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.2vw, 1.85rem);
+  align-items: stretch;
+}
+
+@media (max-width: 960px) {
+  .proj-assurance-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.proj-assurance-card {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-top: 3px solid var(--brand-amber);
+  border-radius: var(--radius-xs);
+  padding: clamp(1.45rem, 2.4vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.proj-assurance-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--brand-amber);
+  box-shadow: var(--shadow-lg);
+}
+
+.proj-assurance-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.proj-assurance-card__icon {
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-xs);
+  background: rgba(230, 154, 50, 0.14);
+  border: 1px solid rgba(230, 154, 50, 0.38);
+  color: var(--brand-amber);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color var(--transition-base), color var(--transition-base), transform var(--transition-base);
+}
+
+.proj-assurance-card:hover .proj-assurance-card__icon {
+  background: var(--brand-amber);
+  color: var(--brand-charcoal);
+  transform: scale(1.06);
+}
+
+.proj-assurance-card__icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.proj-assurance-card__stat {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 2.5vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text-accent);
+  margin-block: 0.35rem 0.25rem;
+}
+
+.proj-assurance-card__foot {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--status-success);
+}

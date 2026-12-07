@@ -372,6 +372,43 @@
         { phase: 'Vaulted Steel Canopy & Glazing', date: 'In Progress — 82%', pct: 82 },
         { phase: 'Rail Systems, Escalators & Signaling', date: 'In Progress — 45%', pct: 45 }
       ]
+    },
+    'vanguard-viaduct': {
+      title: 'Vanguard High-Speed Rail & Port Viaduct',
+      category: 'bridge',
+      categoryLabel: 'Bridge & Transit',
+      location: 'Pacific Intermodal Rail Corridor',
+      status: 'Completed — Q2 2026',
+      value: '$540 Million',
+      duration: '38 Months',
+      client: 'Pacific Freight & Rail Authority',
+      leadImg: 'assets/images/hero-industries.webp',
+      gallery: [
+        { src: 'assets/images/hero-industries.webp', caption: 'Elevated dual-track rail viaduct sweeping across regional expressway interchanges' },
+        { src: 'assets/images/proj-highway.webp', caption: 'Grade-separated freight lanes beneath continuous post-tensioned girders' },
+        { src: 'assets/images/proj-bridge.webp', caption: 'High-strength acoustic viaduct barriers along urban riverbanks' }
+      ],
+      summary: 'A 14.6-kilometer elevated twin-track rail viaduct bypassing congested surface freight bottlenecks on 186 cast-in-drilled-hole seismic concrete piers.',
+      specs: [
+        ['Elevated Corridor Length', '14.6 Kilometers Twin Track'],
+        ['Drilled Foundation Piers', '186 Seismic Concrete Columns'],
+        ['Clear Span Over Rail', '110 meters Steel-Box Arch'],
+        ['Freight Speed Design', '160 km/h Dynamic Load Rated'],
+        ['Design Service Life', '120 Years (AREMA Class 1)'],
+        ['Freight Throughput', '+240% Regional Cargo Volume']
+      ],
+      technologies: [
+        'Precast U-girder launching gantries working strictly during 6-hour nocturnal rail windows',
+        'Direct-fixation continuous welded rail with elastomeric noise isolation mats',
+        'GPS 3D structural deck camber laser tracking during concrete pours',
+        'High-durability blended slag concrete protecting coastal pier reinforcement'
+      ],
+      milestones: [
+        { phase: 'Deep Seismic Drilled Shafts', date: 'Completed Jun 2024', pct: 100 },
+        { phase: 'Precast Pier Caps & U-Girders', date: 'Completed Apr 2025', pct: 100 },
+        { phase: 'Welded Rail Track & OCS Power', date: 'Completed Jan 2026', pct: 100 },
+        { phase: 'Dynamic Load Testing & Handover', date: 'Completed May 2026', pct: 100 }
+      ]
     }
   };
 
@@ -1936,12 +1973,115 @@
     startCycle();
   }
 
+  function initProjectsAtlas() {
+    const atlas = document.getElementById('proj-atlas');
+    if (!atlas) return;
+
+    const btns = Array.from(atlas.querySelectorAll('[data-atlas-sector]'));
+    const tagEl = atlas.querySelector('#atlas-stage-tag');
+    const titleEl = atlas.querySelector('#atlas-stage-title');
+    const descEl = atlas.querySelector('#atlas-stage-desc');
+    const barEl = atlas.querySelector('#atlas-stage-bar');
+    const barLblEl = atlas.querySelector('#atlas-stage-bar-lbl');
+    const m1v = atlas.querySelector('#atlas-m1-v');
+    const m1l = atlas.querySelector('#atlas-m1-l');
+    const m2v = atlas.querySelector('#atlas-m2-v');
+    const m2l = atlas.querySelector('#atlas-m2-l');
+    const m3v = atlas.querySelector('#atlas-m3-v');
+    const m3l = atlas.querySelector('#atlas-m3-l');
+
+    const sectors = {
+      civil: {
+        tag: 'CORRIDOR 01 // MARINE & BRIDGE WORKS',
+        title: 'Estuary Spans & Deep Bedrock Piling Telemetry',
+        desc: '1,840m balanced-cantilever steel-box decks supported on 78m chloride-resistant silica-fume caissons with 420 active fiber-optic strain nodes.',
+        pct: '98%',
+        pctText: '98% Telemetry Sync • 38 Spans Active',
+        m1: ['1,840m', 'Peak Bridge Envelope'],
+        m2: ['78m', 'Rock Socket Depth'],
+        m3: ['100%', 'Zero Maritime Closure']
+      },
+      commercial: {
+        tag: 'CORRIDOR 02 // SUPERTALL & CIVIC TOWERS',
+        title: 'Jump-Formed Cores & Unitized Curtain Fabrication',
+        desc: '45-story LEED Platinum high-rise cores climbing on 4.2-day floor cycles using 85 MPa self-consolidating concrete and tuned wind mass dampers.',
+        pct: '92%',
+        pctText: '92% Critical-Path Compliance • Block 14',
+        m1: ['4.2 Days', 'Per Floor Cycle'],
+        m2: ['6,420', 'Curtain Wall Modules'],
+        m3: ['85 MPa', 'Core Compressive Strength']
+      },
+      transit: {
+        tag: 'CORRIDOR 03 // RAIL & EXPRESS CORRIDORS',
+        title: 'Overhead Gantry Launching & 3D Polymer Paving',
+        desc: '14.6km twin-track freight viaducts and four-level braided expressway interchanges erected with ±2mm automated 3D paving tolerances.',
+        pct: '95%',
+        pctText: '95% Live Corridor Safety • M4/M9 Link',
+        m1: ['14.6 km', 'Elevated Rail Viaduct'],
+        m2: ['±2 mm', '3D Screed Tolerance'],
+        m3: ['-62%', 'Freight Commute Delay']
+      },
+      clean: {
+        tag: 'CORRIDOR 04 // CLEAN-TECH & HYDRO WORKS',
+        title: 'BIPV Microgrid Campuses & Hydro Turbine Spillways',
+        desc: '160,000 m² super-flat robotic warehouse slabs (FF 85) crowned by 14.2 MWp rooftop solar arrays and low-clinker roller-compacted dams.',
+        pct: '94%',
+        pctText: '94% Decarbonized Mix Target •Cascade & Port',
+        m1: ['14.2 MWp', 'On-Site Solar Array'],
+        m2: ['FF 85', 'Laser-Screed Floor Slab'],
+        m3: ['-34%', 'Embodied CO₂ Reduction']
+      }
+    };
+
+    const keys = Object.keys(sectors);
+    let activeIdx = 0;
+
+    const applySector = (key) => {
+      const s = sectors[key];
+      if (!s) return;
+      activeIdx = Math.max(0, keys.indexOf(key));
+      btns.forEach((b) => {
+        const hit = b.dataset.atlasSector === key;
+        b.classList.toggle('is-active', hit);
+        b.setAttribute('aria-pressed', String(hit));
+      });
+      if (tagEl) tagEl.textContent = s.tag;
+      if (titleEl) titleEl.textContent = s.title;
+      if (descEl) descEl.textContent = s.desc;
+      if (barEl) barEl.style.width = s.pct;
+      if (barLblEl) barLblEl.textContent = s.pctText;
+      if (m1v) m1v.textContent = s.m1[0];
+      if (m1l) m1l.textContent = s.m1[1];
+      if (m2v) m2v.textContent = s.m2[0];
+      if (m2l) m2l.textContent = s.m2[1];
+      if (m3v) m3v.textContent = s.m3[0];
+      if (m3l) m3l.textContent = s.m3[1];
+    };
+
+    btns.forEach((b) => b.addEventListener('click', () => applySector(b.dataset.atlasSector)));
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer = prefersReduced ? null : setInterval(() => {
+      applySector(keys[(activeIdx + 1) % keys.length]);
+    }, 6400);
+
+    atlas.addEventListener('mouseenter', () => { if (timer) { clearInterval(timer); timer = null; } });
+    atlas.addEventListener('mouseleave', () => {
+      if (!prefersReduced && !timer) {
+        timer = setInterval(() => applySector(keys[(activeIdx + 1) % keys.length]), 6400);
+      }
+    });
+
+    applySector('civil');
+  }
+
   /* ========================================================================
      15. Initialize Page Modules
      ======================================================================== */
   document.addEventListener('DOMContentLoaded', () => {
     initHome2();
     initProjectsFilter();
+    initProjectsAtlas();
     initServiceDetails();
     initProjectDetails();
     initLightboxAndModals();
