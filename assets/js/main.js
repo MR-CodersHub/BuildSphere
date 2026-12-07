@@ -528,43 +528,6 @@
         );
       }
     }
-
-    // Floating Architectural Elevation HUD Gauge on Main Content Pages
-    const mainEl = document.querySelector('main');
-    const isAuthOrError = document.querySelector('.auth-shell, .status-page') || document.body.classList.contains('auth-page');
-    if (mainEl && !isAuthOrError && !document.getElementById('elevation-hud')) {
-      const hud = document.createElement('aside');
-      hud.id = 'elevation-hud';
-      hud.className = 'elevation-hud';
-      hud.setAttribute('aria-hidden', 'true');
-      hud.innerHTML = `
-        <span style="color:#AEB5B9;">SITE DATUM</span>
-        <span class="elevation-hud__num" id="hud-elev-val">EL +0.0m</span>
-        <span id="hud-elev-zone" style="color:#F6F4EF;font-size:0.65rem;">SUBSTRUCTURE</span>
-        <div class="elevation-hud__bar"><div class="elevation-hud__fill" id="hud-elev-fill"></div></div>
-      `;
-      document.body.appendChild(hud);
-
-      const elevVal = hud.querySelector('#hud-elev-val');
-      const elevZone = hud.querySelector('#hud-elev-zone');
-      const elevFill = hud.querySelector('#hud-elev-fill');
-
-      const updateHud = () => {
-        const scrollMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        const pct = Math.min(100, Math.max(0, (window.scrollY / scrollMax) * 100));
-        hud.classList.toggle('is-visible', window.scrollY > 180);
-        const meters = Math.round((pct / 100) * 214);
-        if (elevVal) elevVal.textContent = `EL +${meters}.0m`;
-        if (elevFill) elevFill.style.width = `${pct.toFixed(1)}%`;
-        if (elevZone) {
-          elevZone.textContent =
-            pct < 25 ? 'FOUNDATION' : pct < 55 ? 'STRUCTURAL CORE' : pct < 85 ? 'SUPERSTRUCTURE' : 'ROOF CROWN';
-        }
-      };
-
-      window.addEventListener('scroll', updateHud, { passive: true });
-      updateHud();
-    }
   }
 
   /* ========================================================================

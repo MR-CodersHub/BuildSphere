@@ -1430,60 +1430,6 @@
   user-select: none;
 }
 
-/* Live Floating Scroll Elevation Gauge (Desktop) */
-.elevation-hud {
-  position: fixed;
-  inset-inline-end: 1rem;
-  inset-block-start: 50%;
-  transform: translateY(-50%);
-  z-index: 900;
-  background: rgba(23, 27, 31, 0.88);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(174, 181, 185, 0.22);
-  border-inline-start: 3px solid var(--brand-amber);
-  padding: 0.65rem 0.75rem;
-  color: var(--brand-ivory);
-  font-family: var(--font-heading);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  min-width: 108px;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity var(--transition-base);
-}
-
-.elevation-hud.is-visible {
-  opacity: 1;
-}
-
-.elevation-hud__num {
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: var(--brand-amber);
-}
-
-.elevation-hud__bar {
-  width: 100%;
-  height: 3px;
-  background: rgba(174, 181, 185, 0.2);
-}
-
-.elevation-hud__fill {
-  height: 100%;
-  width: 0%;
-  background: var(--brand-amber);
-  transition: width 80ms linear;
-}
-
-@media (max-width: 1280px) {
-  .elevation-hud {
-    display: none;
-  }
-}
-
 /* Interactive Blueprint Structural X-Ray Explorer */
 .xray-shell {
   display: grid;
@@ -1958,4 +1904,647 @@
   width: 100%;
   min-width: 680px;
   height: auto;
+}
+
+/* ==========================================================================
+   HOME 1 REDESIGNS:
+   1. Animated Stats Showcase (Alternating Row/Tile Contrast)
+   2. Integrated Capabilities Photo + Vector Cards
+   3. Signature Portfolio Straight Grid Alignment
+   4. Client Perspectives Animated Slider + Portraits
+   ========================================================================== */
+
+/* 1. Red & Grey Brick Stats Showcase with Straight Edges & Carved Relief Data */
+.stats-v2-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+  align-items: stretch;
+}
+
+.stat-brick-shell {
+  display: flex;
+  transition: transform var(--transition-base);
+}
+
+.stat-brick-shell:hover {
+  transform: translateY(-6px);
+}
+
+.stat-v2-card {
+  position: relative;
+  width: 100%;
+  padding: clamp(0.95rem, 1.45vw, 1.25rem);
+  border-radius: var(--radius-xs);
+  border: 1px solid rgba(15, 18, 22, 0.45);
+  display: flex;
+  flex-direction: column;
+  color: #F6F4EF;
+  overflow: hidden;
+  box-shadow:
+    0 14px 28px rgba(17, 21, 26, 0.24),
+    inset 0 2px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.48),
+    inset 3px 0 8px rgba(0, 0, 0, 0.28),
+    inset -3px 0 8px rgba(0, 0, 0, 0.28);
+  transition: box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.stat-brick-shell:hover .stat-v2-card {
+  border-color: rgba(230, 154, 50, 0.65);
+  box-shadow:
+    0 22px 36px rgba(17, 21, 26, 0.34),
+    inset 0 2px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.48);
+}
+
+/* Red Terracotta Clay Brick Variant */
+.stat-brick--red {
+  background-color: #7D2C1F;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(255, 224, 194, 0.14) 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 76% 68%, rgba(24, 8, 5, 0.32) 0 1.5px, transparent 2.2px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' viewBox='0 0 96 48'%3E%3Crect width='96' height='48' fill='none'/%3E%3Cpath d='M0 24h96M0 48h96M48 0v24M0 24v24M96 24v24' stroke='%23E3D2C3' stroke-opacity='0.28' stroke-width='2.2' fill='none'/%3E%3Crect x='2' y='2' width='44' height='20' fill='%23A64030' fill-opacity='0.34'/%3E%3Crect x='50' y='26' width='44' height='20' fill='%23591A10' fill-opacity='0.36'/%3E%3C/svg%3E"),
+    linear-gradient(155deg, #9A3A2A 0%, #7C2B1E 55%, #5A1D13 100%);
+  background-size: 28px 28px, 36px 36px, 96px 48px, 100% 100%;
+}
+
+/* Grey Cast-Concrete Masonry Brick Variant */
+.stat-brick--grey {
+  background-color: #484F55;
+  background-image:
+    radial-gradient(circle at 24% 32%, rgba(255, 255, 255, 0.14) 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 72% 76%, rgba(16, 20, 24, 0.34) 0 1.6px, transparent 2.2px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' viewBox='0 0 96 48'%3E%3Crect width='96' height='48' fill='none'/%3E%3Cpath d='M0 24h96M0 48h96M48 0v24M0 24v24M96 24v24' stroke='%23CFD6DA' stroke-opacity='0.24' stroke-width='2.2' fill='none'/%3E%3Crect x='2' y='2' width='44' height='20' fill='%23646E75' fill-opacity='0.35'/%3E%3Crect x='50' y='26' width='44' height='20' fill='%232D3237' fill-opacity='0.4'/%3E%3C/svg%3E"),
+    linear-gradient(155deg, #5F676E 0%, #454C52 55%, #2E3439 100%);
+  background-size: 26px 26px, 34px 34px, 96px 48px, 100% 100%;
+}
+
+/* Engraved Inner Stone Plaque / Chiseled Recess */
+.stat-v2-card__carved {
+  background: rgba(15, 18, 20, 0.30);
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  box-shadow:
+    inset 2px 3px 8px rgba(0, 0, 0, 0.62),
+    inset -1px -1px 2px rgba(255, 255, 255, 0.16);
+  padding: clamp(0.9rem, 1.35vw, 1.1rem);
+  display: grid;
+  grid-template-rows: 40px auto minmax(1.35em, auto) 1fr auto;
+  align-items: start;
+  gap: 0.65rem;
+  flex: 1 1 auto;
+}
+
+.stat-v2-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 40px;
+  align-self: center;
+}
+
+.stat-v2-card__code {
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(246, 224, 189, 0.90);
+  text-shadow: 0 -1.5px 1px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.stat-v2-card__vector {
+  width: 38px;
+  height: 38px;
+  border-radius: 2px;
+  background: rgba(12, 14, 16, 0.34);
+  border: 1px solid rgba(0, 0, 0, 0.45);
+  box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 255, 255, 0.15);
+  color: #F4BA64;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform var(--transition-base), color var(--transition-base), background-color var(--transition-base);
+}
+
+.stat-brick-shell:hover .stat-v2-card__vector {
+  transform: scale(1.08);
+  background: rgba(230, 154, 50, 0.92);
+  color: #171B1F;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.stat-v2-card__vector svg {
+  width: 22px;
+  height: 22px;
+}
+
+.stat-v2__pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cmdNodeGlow 2.4s ease-in-out infinite;
+}
+
+.stat-v2__orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gearRotate 14s linear infinite;
+}
+
+.stat-v2__dash {
+  stroke-dasharray: 6 4;
+  animation: cmdFlowDash 3.2s linear infinite;
+}
+
+.stat-v2-card__num {
+  font-family: var(--font-heading);
+  font-size: clamp(1.65rem, 2.25vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.05;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: #F7C271;
+  text-shadow:
+    0 -2px 2px rgba(8, 10, 12, 0.92),
+    -1px -1px 1px rgba(8, 10, 12, 0.72),
+    0 1.5px 0 rgba(255, 255, 255, 0.22);
+  margin-top: 0.2rem;
+}
+
+.stat-v2-card__label {
+  font-family: var(--font-heading);
+  font-size: clamp(0.9rem, 1.08vw, 1rem);
+  font-weight: 700;
+  line-height: 1.28;
+  color: #FAF6F0;
+  text-shadow: 0 -1.5px 1px rgba(8, 10, 12, 0.88), 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.stat-v2-card__sub {
+  font-size: 0.84rem;
+  color: rgba(240, 236, 229, 0.86);
+  text-shadow: 0 -1px 1px rgba(8, 10, 12, 0.75);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.stat-v2-card__bar {
+  align-self: end;
+  margin-top: 0.35rem;
+  height: 6px;
+  width: 100%;
+  background: rgba(10, 12, 14, 0.58);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  border-radius: 1px;
+}
+
+.stat-v2-card__bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #C87E1A, #F3B764);
+  position: relative;
+}
+
+.stat-v2-card__bar-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+  animation: metricShimmer 3s ease-in-out infinite;
+}
+
+@media (max-width: 1024px) {
+  .stats-v2-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 580px) {
+  .stats-v2-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 2. Integrated Capabilities Animated Cards with Photography & Vectors */
+.cap-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  position: relative;
+  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.cap-card::after {
+  content: '';
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--brand-amber), var(--brand-blue));
+  transition: width 420ms var(--ease-architectural);
+}
+
+.cap-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--brand-amber);
+  box-shadow: var(--shadow-lg);
+}
+
+.cap-card:hover::after {
+  width: 100%;
+}
+
+.cap-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--brand-charcoal);
+}
+
+.cap-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 680ms var(--ease-architectural), filter 420ms ease;
+}
+
+.cap-card:hover .cap-card__media img {
+  transform: scale(1.08);
+}
+
+.cap-card__media::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(16, 20, 24, 0.25) 0%, rgba(16, 20, 24, 0.65) 100%);
+  pointer-events: none;
+}
+
+.cap-card__media::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 75%;
+  height: 100%;
+  z-index: 2;
+  background: linear-gradient(110deg, transparent 20%, rgba(230, 154, 50, 0.24) 50%, transparent 80%);
+  transition: left 720ms var(--ease-architectural);
+  pointer-events: none;
+}
+
+.cap-card:hover .cap-card__media::after {
+  left: 140%;
+}
+
+.cap-card__media .card__badge {
+  z-index: 3;
+}
+
+.cap-card__vector {
+  position: absolute;
+  inset-block-end: 0.75rem;
+  inset-inline-end: 0.85rem;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(23, 27, 31, 0.88);
+  border: 1px solid rgba(230, 154, 50, 0.55);
+  color: var(--brand-amber);
+  border-radius: 2px;
+  backdrop-filter: blur(6px);
+  transition: transform var(--transition-base), background-color var(--transition-base), color var(--transition-base);
+}
+
+.cap-card:hover .cap-card__vector {
+  transform: scale(1.1) rotate(-4deg);
+  background-color: var(--brand-amber);
+  color: var(--brand-charcoal);
+}
+
+.cap-card__vector svg {
+  width: 22px;
+  height: 22px;
+}
+
+.cap-card__body {
+  flex: 1 1 auto;
+  padding: clamp(1.25rem, 2.2vw, 1.65rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.cap-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.24rem;
+  font-weight: 700;
+  line-height: 1.25;
+  min-height: 2.5em;
+}
+
+.cap-card__specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+}
+
+/* 3. Straight Horizontal Alignment on Signature Portfolio Cards */
+.portfolio-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.portfolio-card .card__body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.portfolio-card .card__meta {
+  min-height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.portfolio-card .card__title {
+  min-height: 2.6em;
+}
+
+.portfolio-card .card__text {
+  flex: 1 1 auto;
+}
+
+.portfolio-card__specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.portfolio-spec {
+  background: var(--bg-secondary);
+  padding: 0.45rem 0.65rem;
+  border-inline-start: 2px solid var(--brand-amber);
+}
+
+.portfolio-spec__val {
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.portfolio-spec__lbl {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* 4. Client Perspectives Animated Redesign & Straight Slider Alignment */
+.slider-wrapper--centered {
+  max-width: 1020px;
+  margin-inline: auto;
+}
+
+.testimonial-v2 {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 100%);
+  border: 1px solid var(--border-on-dark);
+  border-inline-start: 4px solid var(--brand-amber);
+  padding: clamp(1.75rem, 3.6vw, 2.75rem);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 315px;
+}
+
+.testimonial-v2::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--brand-amber), rgba(230, 154, 50, 0.25), transparent);
+  animation: metricShimmer 4.5s ease-in-out infinite;
+}
+
+.testimonial-v2__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  min-height: 40px;
+  margin-bottom: 1.25rem;
+}
+
+.testimonial-v2__quote-svg {
+  width: 34px;
+  height: 34px;
+  color: var(--brand-amber);
+  opacity: 0.78;
+}
+
+.testimonial-v2__kpi {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.8rem;
+  background: rgba(230, 154, 50, 0.14);
+  border: 1px solid rgba(230, 154, 50, 0.4);
+  font-family: var(--font-heading);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-amber);
+}
+
+.testimonial-v2 .testimonial-quote {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  margin-block: 0 1.5rem;
+  font-size: clamp(1.08rem, 1.55vw, 1.36rem);
+  line-height: 1.56;
+}
+
+.testimonial-v2 .testimonial-author {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding-top: 1.25rem;
+}
+
+.testimonial-v2 .testimonial-author .tag {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.testimonial-v2__author-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.testimonial-v2__avatar-box {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.testimonial-v2__avatar-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(230, 154, 50, 0.75);
+  animation: gearRotate 18s linear infinite;
+  pointer-events: none;
+}
+
+.testimonial-v2__avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 2px solid var(--brand-amber);
+  background-color: var(--brand-charcoal);
+}
+
+.testimonial-v2__stars {
+  color: var(--brand-amber);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.15rem;
+}
+
+/* 5. Split Pre-Construction CTA Band with Floating Tender Card */
+.cta-band--split .cta-band__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+@media (max-width: 920px) {
+  .cta-band--split .cta-band__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cta-floating-card {
+  position: relative;
+  background: linear-gradient(155deg, rgba(16, 21, 26, 0.94) 0%, rgba(28, 43, 56, 0.90) 100%);
+  border: 1px solid rgba(174, 181, 185, 0.28);
+  border-top: 3px solid var(--brand-amber);
+  padding: clamp(1.35rem, 2.4vw, 1.85rem);
+  border-radius: var(--radius-xs);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  animation: ctaCardFloat 5.2s ease-in-out infinite;
+}
+
+.cta-floating-card:hover {
+  animation-play-state: paused;
+  border-color: var(--brand-amber);
+}
+
+@keyframes ctaCardFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+.cta-floating-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.cta-floating-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.88rem;
+  color: #DCE2E6;
+}
+
+.cta-floating-card__list li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.cta-floating-card__list li span.check {
+  color: var(--brand-amber);
+  font-weight: 700;
+}
+
+.cta-floating-card__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(174, 181, 185, 0.2);
+}
+
+.cta-floating-stat {
+  background: rgba(12, 15, 18, 0.55);
+  border: 1px solid rgba(174, 181, 185, 0.18);
+  padding: 0.55rem 0.75rem;
+  border-inline-start: 2px solid var(--brand-amber);
+}
+
+.cta-floating-stat strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  color: var(--brand-amber);
+}
+
+.cta-floating-stat span {
+  font-size: 0.74rem;
+  color: var(--brand-concrete);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat-v2__pulse,
+  .stat-v2__orbit,
+  .stat-v2__dash,
+  .stat-v2-card__bar-fill::after,
+  .testimonial-v2::before,
+  .testimonial-v2__avatar-ring,
+  .cta-floating-card {
+    animation: none !important;
+  }
 }
