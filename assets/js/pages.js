@@ -1583,51 +1583,137 @@
      ======================================================================== */
   function initContactPage() {
     const pins = document.querySelectorAll('[data-office-pin]');
+    const dirFocusBtns = document.querySelectorAll('[data-focus-office]');
     const officeTitle = document.getElementById('map-office-title');
     const officeAddr = document.getElementById('map-office-address');
     const officePhone = document.getElementById('map-office-phone');
     const officeCoords = document.getElementById('map-office-coords');
+    const gmapFrame = document.getElementById('office-gmap-frame');
+    const mapExtLink = document.getElementById('map-ext-link');
 
     const offices = {
       hq: {
         title: 'North America Global HQ — Chicago',
         addr: '450 West Wacker Drive, Suite 3800, Chicago, IL 60606',
         phone: '+1 (312) 555-0194',
-        coords: '41.8868° N, 87.6382° W'
+        coords: '41.8868° N, 87.6382° W',
+        gmapQuery: '450+West+Wacker+Drive,+Chicago,+IL+60606'
       },
       emea: {
         title: 'EMEA Civil Engineering Hub — London',
         addr: '22 Bishopsgate, Level 34, London EC2N 4BQ, UK',
         phone: '+44 20 7946 0821',
-        coords: '51.5145° N, 0.0831° W'
+        coords: '51.5145° N, 0.0831° W',
+        gmapQuery: '22+Bishopsgate,+London+EC2N+4BQ,+UK'
       },
       mena: {
         title: 'Middle East Mega-Projects — Dubai',
         addr: 'DIFC Gate Village Building 08, Level 4, Dubai, UAE',
         phone: '+971 4 555 0148',
-        coords: '25.2116° N, 55.2818° E'
+        coords: '25.2116° N, 55.2818° E',
+        gmapQuery: 'DIFC+Gate+Village,+Dubai,+UAE'
       },
       apac: {
         title: 'Asia-Pacific Transit Desk — Singapore',
         addr: '10 Marina Boulevard, Marina Bay Financial Centre T2, Singapore',
         phone: '+65 6555 0172',
-        coords: '1.2797° N, 103.8543° E'
+        coords: '1.2797° N, 103.8543° E',
+        gmapQuery: '10+Marina+Boulevard,+Singapore+018983'
+      }
+    };
+
+    const setOffice = (key) => {
+      const data = offices[key];
+      if (!data) return;
+      pins.forEach((p) => {
+        const hit = p.dataset.officePin === key;
+        p.classList.toggle('is-active', hit);
+        p.setAttribute('aria-pressed', String(hit));
+      });
+      if (officeTitle) officeTitle.textContent = data.title;
+      if (officeAddr) officeAddr.textContent = data.addr;
+      if (officePhone) officePhone.textContent = data.phone;
+      if (officeCoords) officeCoords.textContent = data.coords;
+      if (gmapFrame) {
+        gmapFrame.src = `https://maps.google.com/maps?q=${data.gmapQuery}&z=14&output=embed`;
+        gmapFrame.title = `Google Map location for ${data.title}`;
+      }
+      if (mapExtLink) {
+        mapExtLink.href = `https://maps.google.com/?q=${data.gmapQuery}`;
       }
     };
 
     if (pins.length) {
       pins.forEach((pin) => {
-        pin.addEventListener('click', () => {
-          const data = offices[pin.dataset.officePin];
-          if (!data) return;
-          pins.forEach((p) => p.classList.remove('is-active'));
-          pin.classList.add('is-active');
-          if (officeTitle) officeTitle.textContent = data.title;
-          if (officeAddr) officeAddr.textContent = data.addr;
-          if (officePhone) officePhone.textContent = data.phone;
-          if (officeCoords) officeCoords.textContent = data.coords;
+        pin.addEventListener('click', () => setOffice(pin.dataset.officePin));
+      });
+    }
+
+    if (dirFocusBtns.length) {
+      dirFocusBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setOffice(btn.dataset.focusOffice);
+          const mapCard = document.querySelector('.office-gmap-card');
+          if (mapCard) mapCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
         });
       });
+    }
+
+    // Procurement & RFPs 3-Stage Onboarding Pipeline
+    const rfpShell = document.getElementById('rfp-pipeline');
+    if (rfpShell) {
+      const rfpCards = Array.from(rfpShell.querySelectorAll('[data-rfp-step]'));
+      const rfpCode = rfpShell.querySelector('#rfp-console-code');
+      const rfpText = rfpShell.querySelector('#rfp-console-text');
+
+      const steps = [
+        {
+          code: 'STAGE 01 // SAFETY & EMR VERIFICATION CHECKLIST',
+          text: 'Required Dossier: 3-year OSHA 300A / TRIR safety summaries (< 0.80 benchmark), ISO 45001 certification, and crane/excavation safety charter.'
+        },
+        {
+          code: 'STAGE 02 // BONDING & LAB QA CREDENTIAL AUDIT',
+          text: 'Required Dossier: Audited surety bonding capacity letter, ISO 17025 material lab partnerships, and structural steel/concrete throughput logs.'
+        },
+        {
+          code: 'STAGE 03 // SEALED BID PORTAL ACTIVATION',
+          text: 'Activation Protocol: Verified partners receive encrypted Common Data Environment (CDE) invitation keys and 48-hour sealed RFP submission windows.'
+        }
+      ];
+
+      let activeStep = 0;
+
+      const selectRfpStep = (idx) => {
+        const i = Number(idx);
+        const item = steps[i];
+        if (!item) return;
+        activeStep = i;
+        rfpCards.forEach((c) => {
+          const hit = Number(c.dataset.rfpStep) === i;
+          c.classList.toggle('is-active', hit);
+          c.setAttribute('aria-pressed', String(hit));
+        });
+        if (rfpCode) rfpCode.textContent = item.code;
+        if (rfpText) rfpText.textContent = item.text;
+      };
+
+      rfpCards.forEach((c) => c.addEventListener('click', () => selectRfpStep(c.dataset.rfpStep)));
+
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let timer = prefersReduced ? null : setInterval(() => {
+        selectRfpStep((activeStep + 1) % steps.length);
+      }, 6000);
+
+      rfpShell.addEventListener('mouseenter', () => {
+        if (timer) { clearInterval(timer); timer = null; }
+      });
+      rfpShell.addEventListener('mouseleave', () => {
+        if (!prefersReduced && !timer) {
+          timer = setInterval(() => selectRfpStep((activeStep + 1) % steps.length), 6000);
+        }
+      });
+
+      selectRfpStep(0);
     }
 
     const contactForm = document.getElementById('contact-form');

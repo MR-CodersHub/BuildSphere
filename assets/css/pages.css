@@ -6726,3 +6726,523 @@
     animation: none !important;
   }
 }
+
+/* Contact Page Redesign: Channels, Embedded Google Map, International Directory & RFP Pipeline */
+@keyframes ccFlow {
+  from { stroke-dashoffset: 32; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes ccPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.24);
+    opacity: 1;
+  }
+}
+
+@keyframes ccRadar {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.75;
+  }
+  80% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.contact-channels-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.2vw, 1.85rem);
+}
+
+@media (max-width: 960px) {
+  .contact-channels-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contact-channel-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+  padding: 1.5rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--brand-blue);
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.contact-channel-card:hover {
+  transform: translateY(-6px);
+  border-top-color: var(--brand-amber);
+  border-color: rgba(230, 154, 50, 0.58);
+  box-shadow: var(--shadow-lg);
+}
+
+.contact-channel-card__viz {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.95rem;
+  background: linear-gradient(145deg, #12171E 0%, #1B2734 100%);
+  border: 1px solid rgba(174, 181, 185, 0.22);
+  border-radius: var(--radius-xs);
+}
+
+.contact-channel-svg {
+  width: 54px;
+  height: 40px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.cc-flow {
+  stroke-dasharray: 6 4;
+  animation: ccFlow 1.5s linear infinite;
+}
+
+.cc-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ccPulse 2.4s ease-in-out infinite;
+}
+
+.cc-radar {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ccRadar 2.5s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+}
+
+.contact-channel-card__sla {
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.24rem 0.55rem;
+  background: rgba(230, 154, 50, 0.16);
+  border: 1px solid rgba(230, 154, 50, 0.52);
+  color: var(--brand-amber);
+  border-radius: var(--radius-xs);
+}
+
+.contact-channel-card__code {
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-accent);
+  text-transform: uppercase;
+}
+
+.contact-channel-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.contact-channel-card__desc {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  margin: 0;
+  min-height: 3.1em;
+}
+
+.contact-channel-card__foot {
+  margin-top: auto;
+  padding: 0.85rem 1rem;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-inline-start: 3px solid var(--brand-amber);
+  border-radius: var(--radius-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.contact-channel-card__link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: none;
+  word-break: break-word;
+  transition: color var(--transition-fast);
+}
+
+.contact-channel-card__link:hover {
+  color: var(--text-accent);
+}
+
+.contact-channel-card__link svg {
+  width: 15px;
+  height: 15px;
+  color: var(--brand-amber);
+  flex-shrink: 0;
+}
+
+/* Google Map Regional Office Explorer */
+.office-gmap-card {
+  background: linear-gradient(155deg, rgba(16, 21, 27, 0.98) 0%, rgba(28, 43, 56, 0.94) 100%);
+  border: 1px solid var(--border-on-dark);
+  border-top: 3px solid var(--brand-amber);
+  border-radius: var(--radius-xs);
+  padding: clamp(1.25rem, 2.2vw, 1.65rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  color: #F6F4EF;
+  box-shadow: var(--shadow-lg);
+}
+
+.office-pin-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+@media (max-width: 560px) {
+  .office-pin-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.office-pin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.55rem 0.65rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(174, 181, 185, 0.25);
+  border-radius: var(--radius-xs);
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #D9DDE0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.office-pin-btn:hover,
+.office-pin-btn.is-active {
+  background-color: var(--brand-amber);
+  border-color: var(--brand-amber);
+  color: var(--brand-charcoal);
+}
+
+.office-gmap-wrap {
+  position: relative;
+  width: 100%;
+  height: 275px;
+  border: 1px solid rgba(174, 181, 185, 0.25);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  background: #11161C;
+}
+
+.office-gmap-frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.office-gmap-meta {
+  background: rgba(12, 16, 21, 0.88);
+  padding: 1rem 1.15rem;
+  border: 1px solid rgba(174, 181, 185, 0.22);
+  border-inline-start: 3px solid var(--brand-amber);
+  border-radius: var(--radius-xs);
+}
+
+.office-gmap-ext {
+  color: var(--brand-amber);
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.office-gmap-ext:hover {
+  text-decoration: underline;
+}
+
+/* International Directory Redesign */
+.dir-grid-pro {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 1120px) {
+  .dir-grid-pro {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .dir-grid-pro {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dir-card-pro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  height: 100%;
+  padding: 1.45rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--brand-blue);
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.dir-card-pro:hover {
+  transform: translateY(-5px);
+  border-top-color: var(--brand-amber);
+  border-color: rgba(230, 154, 50, 0.58);
+  box-shadow: var(--shadow-lg);
+}
+
+.dir-card-pro__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.dir-card-pro__tz {
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.dir-card-pro__icon {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+}
+
+.dir-card-pro__icon svg {
+  width: 32px;
+  height: 26px;
+}
+
+.dir-card-pro__scope {
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-accent);
+  text-transform: uppercase;
+}
+
+.dir-card-pro__title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.dir-card-pro__addr {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  min-height: 2.8em;
+}
+
+.dir-card-pro__foot {
+  margin-top: auto;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.dir-card-pro__maplink {
+  font-size: 0.76rem;
+  color: var(--text-accent);
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dir-card-pro__maplink:hover {
+  text-decoration: underline;
+}
+
+/* Procurement & RFPs Interactive Onboarding Pipeline */
+.rfp-pipeline-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.rfp-step-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 960px) {
+  .rfp-step-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rfp-step-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.45rem;
+  text-align: start;
+  background: linear-gradient(160deg, rgba(22, 28, 35, 0.96) 0%, rgba(14, 18, 24, 0.98) 100%);
+  border: 1px solid var(--border-on-dark);
+  border-top: 3px solid rgba(174, 181, 185, 0.35);
+  border-radius: var(--radius-xs);
+  color: #DCE2E6;
+  cursor: pointer;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.rfp-step-card:hover,
+.rfp-step-card.is-active {
+  transform: translateY(-5px);
+  border-color: rgba(230, 154, 50, 0.65);
+  border-top-color: var(--brand-amber);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.38);
+}
+
+.rfp-step-card__svgbox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.85rem;
+  background: rgba(11, 15, 19, 0.82);
+  border: 1px solid rgba(174, 181, 185, 0.18);
+  border-radius: var(--radius-xs);
+}
+
+.rfp-step-card__svgbox svg {
+  width: 44px;
+  height: 36px;
+}
+
+.rfp-step-card__badge {
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--brand-amber);
+}
+
+.rfp-step-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #F8FAFC;
+  line-height: 1.25;
+}
+
+.rfp-step-card__desc {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #C7CED3;
+  min-height: 3.1em;
+}
+
+.rfp-step-card__meta {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(174, 181, 185, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--brand-amber);
+}
+
+.rfp-console {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding: 1.15rem 1.35rem;
+  background: rgba(12, 16, 21, 0.9);
+  border: 1px solid rgba(174, 181, 185, 0.22);
+  border-inline-start: 3px solid var(--brand-amber);
+  border-radius: var(--radius-xs);
+}
+
+.rfp-console__code {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--brand-amber);
+  margin-bottom: 0.25rem;
+}
+
+.rfp-console__text {
+  font-size: 0.9rem;
+  color: #F6F4EF;
+  line-height: 1.5;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-flow,
+  .cc-pulse,
+  .cc-radar {
+    animation: none !important;
+  }
+}
