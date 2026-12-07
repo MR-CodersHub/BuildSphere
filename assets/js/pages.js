@@ -1126,22 +1126,120 @@
   function initPricingPage() {
     const modeBtns = document.querySelectorAll('[data-pricing-mode]');
     const priceEls = document.querySelectorAll('[data-price-turnkey][data-price-advisory]');
-    if (!modeBtns.length || !priceEls.length) return;
-
-    modeBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const mode = btn.dataset.pricingMode;
-        modeBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
-        priceEls.forEach((el) => {
-          const val = mode === 'advisory' ? el.dataset.priceAdvisory : el.dataset.priceTurnkey;
-          const unit = mode === 'advisory' ? el.dataset.unitAdvisory : el.dataset.unitTurnkey;
-          const numEl = el.querySelector('.price-val');
-          const unitEl = el.querySelector('.pricing-card__unit');
-          if (numEl) numEl.textContent = val;
-          if (unitEl && unit) unitEl.textContent = unit;
+    if (modeBtns.length && priceEls.length) {
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.pricingMode;
+          modeBtns.forEach((b) => {
+            const hit = b === btn;
+            b.classList.toggle('is-active', hit);
+            b.setAttribute('aria-pressed', String(hit));
+          });
+          priceEls.forEach((el) => {
+            const val = mode === 'advisory' ? el.dataset.priceAdvisory : el.dataset.priceTurnkey;
+            const unit = mode === 'advisory' ? el.dataset.unitAdvisory : el.dataset.unitTurnkey;
+            const numEl = el.querySelector('.price-val');
+            const unitEl = el.querySelector('.pricing-card__unit');
+            const meterFill = el.querySelector('.pricing-card__meter-fill');
+            const meterPct = el.querySelector('.pricing-card__meter-pct');
+            if (numEl) {
+              numEl.textContent = val;
+              numEl.classList.remove('is-updating');
+              void numEl.offsetWidth;
+              numEl.classList.add('is-updating');
+            }
+            if (unitEl && unit) unitEl.textContent = unit;
+            if (meterFill && el.dataset.meterTurnkey && el.dataset.meterAdvisory) {
+              const targetPct = mode === 'advisory' ? el.dataset.meterAdvisory : el.dataset.meterTurnkey;
+              meterFill.style.width = targetPct;
+              if (meterPct) meterPct.textContent = targetPct;
+            }
+          });
         });
       });
+    }
+
+    // CAPEX Budget Variables Interactive Sensitivity Matrix
+    const budgetShell = document.getElementById('budget-driver-matrix');
+    if (!budgetShell) return;
+
+    const segs = Array.from(budgetShell.querySelectorAll('[data-budget-seg]'));
+    const cards = Array.from(budgetShell.querySelectorAll('[data-budget-factor]'));
+    const briefCode = budgetShell.querySelector('#budget-brief-code');
+    const briefText = budgetShell.querySelector('#budget-brief-text');
+    const briefSaving = budgetShell.querySelector('#budget-brief-saving');
+    const briefLbl = budgetShell.querySelector('#budget-brief-lbl');
+
+    const drivers = [
+      {
+        code: 'MITIGATION PROTOCOL 01 // GEOTECHNICAL RISK CONTROL',
+        text: 'Early multi-depth CPT borehole logging and jet-grouting perimeter shoring eliminate unexpected rock-socket delays and substructure cost overruns.',
+        saving: 'Up to 18%',
+        lbl: 'Substructure Contingency Reduced'
+      },
+      {
+        code: 'MITIGATION PROTOCOL 02 // STRUCTURAL TONNAGE OPTIMIZATION',
+        text: 'BIM LOD-400 composite frame analysis and 85 MPa high-strength slip-form concrete shrink column cross-sections and reduce structural steel weight.',
+        saving: '-11.5% Steel',
+        lbl: 'Grade-60 Framing Weight Saved'
+      },
+      {
+        code: 'MITIGATION PROTOCOL 03 // MEP & CLEAN ENERGY VALUE ENGINEERING',
+        text: 'Pre-fabricated modular mechanical risers, heat-recovery chillers, and clean microgrid staging compress LEED Platinum balance-of-plant CAPEX.',
+        saving: '-24% OpEx',
+        lbl: '25-Year Lifecycle Energy ROI'
+      },
+      {
+        code: 'MITIGATION PROTOCOL 04 // FLEET LOGISTICS & PHASING CONTROL',
+        text: 'Directly deploying owned self-climbing luffing cranes and just-in-time nocturnal transit mixers cuts rental escalation and tight-site idle hours.',
+        saving: 'Zero Rental',
+        lbl: 'Internal Tier-4 Fleet Overhead'
+      }
+    ];
+
+    let activeIdx = 0;
+
+    const selectDriver = (idx) => {
+      const i = Number(idx);
+      const item = drivers[i];
+      if (!item) return;
+      activeIdx = i;
+
+      segs.forEach((s) => {
+        const hit = Number(s.dataset.budgetSeg) === i;
+        s.classList.toggle('is-active', hit);
+        s.setAttribute('aria-pressed', String(hit));
+      });
+      cards.forEach((c) => {
+        const hit = Number(c.dataset.budgetFactor) === i;
+        c.classList.toggle('is-active', hit);
+        c.setAttribute('aria-pressed', String(hit));
+      });
+
+      if (briefCode) briefCode.textContent = item.code;
+      if (briefText) briefText.textContent = item.text;
+      if (briefSaving) briefSaving.textContent = item.saving;
+      if (briefLbl) briefLbl.textContent = item.lbl;
+    };
+
+    segs.forEach((s) => s.addEventListener('click', () => selectDriver(s.dataset.budgetSeg)));
+    cards.forEach((c) => c.addEventListener('click', () => selectDriver(c.dataset.budgetFactor)));
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer = prefersReduced ? null : setInterval(() => {
+      selectDriver((activeIdx + 1) % drivers.length);
+    }, 6200);
+
+    budgetShell.addEventListener('mouseenter', () => {
+      if (timer) { clearInterval(timer); timer = null; }
     });
+    budgetShell.addEventListener('mouseleave', () => {
+      if (!prefersReduced && !timer) {
+        timer = setInterval(() => selectDriver((activeIdx + 1) % drivers.length), 6200);
+      }
+    });
+
+    selectDriver(0);
   }
 
   /* ========================================================================

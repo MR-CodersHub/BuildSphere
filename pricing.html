@@ -146,343 +146,453 @@
           </p>
         </div>
 
-        <!-- Mode Toggle -->
-        <div class="filter-bar">
-          <div>
-            <span class="eyebrow" style="margin-bottom:0.25rem;">ENGAGEMENT SCOPE</span>
-            <h2 class="heading-lg">Select Costing Model</h2>
+        <!-- Mode Toggle & Centered Header -->
+        <div class="section-header section-header--center">
+          <div class="section-header__intro">
+            <span class="eyebrow">ENGAGEMENT SCOPE</span>
+            <h2 class="display-lg">Select Costing Model &amp; Delivery Tier</h2>
+            <p>Switch seamlessly between baseline turnkey construction benchmarks and standalone pre-construction feasibility, BIM LOD-400, and geotechnical packages.</p>
           </div>
-          <div class="filter-pills">
-            <button type="button" class="filter-btn is-active" data-pricing-mode="turnkey">Turnkey Construction
-              Benchmark</button>
-            <button type="button" class="filter-btn" data-pricing-mode="advisory">Pre-Construction &amp; Engineering
-              Only</button>
+        </div>
+
+        <div class="pricing-scope-switch-wrap">
+          <div class="pricing-scope-switch" role="group" aria-label="Select Project Costing Model">
+            <button type="button" class="pricing-scope-btn is-active" data-pricing-mode="turnkey" aria-pressed="true">
+              <span>Turnkey Construction Benchmark</span>
+              <span class="pricing-scope-btn__meta">Full EPC</span>
+            </button>
+            <button type="button" class="pricing-scope-btn" data-pricing-mode="advisory" aria-pressed="false">
+              <span>Pre-Construction &amp; Engineering Only</span>
+              <span class="pricing-scope-btn__meta">Feasibility</span>
+            </button>
           </div>
         </div>
 
         <!-- 3 Pricing Tiers -->
-        <div class="grid grid-3" style="margin-bottom:4rem;">
-          <article class="pricing-card reveal" data-price-turnkey="$185 – $240"
+        <div class="pricing-tier-grid" style="margin-bottom:4rem;">
+          <article class="pricing-card pricing-card--pro reveal" data-price-turnkey="$185 – $240"
             data-unit-turnkey="/ sq ft (Indicative Turnkey)" data-price-advisory="$48,000+"
-            data-unit-advisory="/ Feasibility &amp; Geotech Brief">
-            <div>
+            data-unit-advisory="/ Feasibility &amp; Geotech Brief"
+            data-meter-turnkey="68%" data-meter-advisory="38%">
+            <div class="pricing-card__head">
               <span class="tag">TIER 01 // FOUNDATIONS &amp; CIVIL</span>
-              <h3 class="heading-md" style="margin-top:0.75rem;">Civil &amp; Industrial Core</h3>
-              <p class="card__text" style="margin-top:0.4rem;">Ideal for commercial site grading, logistics warehouses,
-                structural steel shells, and municipal road corridors.</p>
+              <h3 class="heading-md">Civil &amp; Industrial Core</h3>
             </div>
-            <div class="pricing-card__price">
-              <span class="price-val">$185 – $240</span>
-              <div class="pricing-card__unit">/ sq ft (Indicative Turnkey)</div>
+            <p class="pricing-card__desc">Ideal for commercial site grading, logistics warehouses, structural steel shells, and municipal road corridors.</p>
+            <div class="pricing-card__price-box">
+              <div class="pricing-card__price">
+                <span class="price-val">$185 – $240</span>
+                <div class="pricing-card__unit">/ sq ft (Indicative Turnkey)</div>
+              </div>
+            </div>
+            <div class="pricing-card__meter" aria-hidden="true">
+              <div class="pricing-card__meter-label"><span>Scope Integration Index</span><span class="pricing-card__meter-pct">68%</span></div>
+              <div class="pricing-card__meter-track"><div class="pricing-card__meter-fill" style="width:68%;"></div></div>
             </div>
             <ul class="spec-list">
-              <li><span class="spec-list__icon">&#10003;</span><span>Geotechnical CPT &amp; foundation piling</span>
-              </li>
-              <li><span class="spec-list__icon">&#10003;</span><span>Structural steel &amp; super-flat slab pours</span>
-              </li>
+              <li><span class="spec-list__icon">&#10003;</span><span>Geotechnical CPT &amp; foundation piling</span></li>
+              <li><span class="spec-list__icon">&#10003;</span><span>Structural steel &amp; super-flat slab pours</span></li>
               <li><span class="spec-list__icon">&#10003;</span><span>Stormwater utilities &amp; site paving</span></li>
               <li><span class="spec-list__icon">&#10003;</span><span>Weekly open-book progress valuations</span></li>
+              <li><span class="spec-list__icon">&#10003;</span><span>ASCE-7 seismic compliance &amp; handover dossier</span></li>
             </ul>
-            <a href="request-quote.html" class="btn btn--outline" style="margin-top:auto;">Request Custom BOQ Quote</a>
+            <a href="request-quote.html" class="btn btn--outline">Request Custom BOQ Quote</a>
           </article>
 
-          <article class="pricing-card pricing-card--featured reveal reveal--delay-1" data-price-turnkey="$290 – $420"
+          <article class="pricing-card pricing-card--pro pricing-card--featured reveal reveal--delay-1" data-price-turnkey="$290 – $420"
             data-unit-turnkey="/ sq ft (Design-Build GMP)" data-price-advisory="$125,000+"
-            data-unit-advisory="/ Full LOD-400 BIM Package">
-            <div>
+            data-unit-advisory="/ Full LOD-400 BIM Package"
+            data-meter-turnkey="94%" data-meter-advisory="58%">
+            <div class="pricing-card__head">
               <span class="tag tag--amber">MOST REQUESTED // TURNKEY GMP</span>
-              <h3 class="heading-md" style="margin-top:0.75rem;">Commercial &amp; High-Rise Tower</h3>
-              <p class="card__text" style="margin-top:0.4rem;">Comprehensive Design-Build Guaranteed Maximum Price
-                delivery for corporate offices, mixed-use towers, and luxury residential.</p>
+              <h3 class="heading-md">Commercial &amp; High-Rise Tower</h3>
             </div>
-            <div class="pricing-card__price" style="color:var(--brand-amber);">
-              <span class="price-val">$290 – $420</span>
-              <div class="pricing-card__unit">/ sq ft (Design-Build GMP)</div>
+            <p class="pricing-card__desc">Comprehensive Design-Build Guaranteed Maximum Price delivery for corporate offices, mixed-use towers, and luxury residential.</p>
+            <div class="pricing-card__price-box">
+              <div class="pricing-card__price">
+                <span class="price-val">$290 – $420</span>
+                <div class="pricing-card__unit">/ sq ft (Design-Build GMP)</div>
+              </div>
+            </div>
+            <div class="pricing-card__meter" aria-hidden="true">
+              <div class="pricing-card__meter-label"><span>Scope Integration Index</span><span class="pricing-card__meter-pct">94%</span></div>
+              <div class="pricing-card__meter-track"><div class="pricing-card__meter-fill" style="width:94%;"></div></div>
             </div>
             <ul class="spec-list">
-              <li><span class="spec-list__icon">&#10003;</span><span>Full LOD-400 BIM digital twin coordination</span>
-              </li>
-              <li><span class="spec-list__icon">&#10003;</span><span>Jump-form core &amp; unitized curtain wall</span>
-              </li>
-              <li><span class="spec-list__icon">&#10003;</span><span>MEP commissioning &amp; LEED Gold/Platinum</span>
-              </li>
-              <li><span class="spec-list__icon">&#10003;</span><span>Owned luffing crane &amp; pump allocation</span>
-              </li>
+              <li><span class="spec-list__icon">&#10003;</span><span>Full LOD-400 BIM digital twin coordination</span></li>
+              <li><span class="spec-list__icon">&#10003;</span><span>Jump-form core &amp; unitized curtain wall</span></li>
+              <li><span class="spec-list__icon">&#10003;</span><span>MEP commissioning &amp; LEED Gold/Platinum</span></li>
+              <li><span class="spec-list__icon">&#10003;</span><span>Owned luffing crane &amp; pump allocation</span></li>
               <li><span class="spec-list__icon">&#10003;</span><span>100% shared GMP cost-savings split</span></li>
             </ul>
-            <a href="request-quote.html" class="btn btn--primary" style="margin-top:auto;">Get Project-Specific
-              Estimate</a>
+            <a href="request-quote.html" class="btn btn--primary">Get Project-Specific Estimate</a>
           </article>
 
-          <article class="pricing-card reveal reveal--delay-2" data-price-turnkey="Custom EPC"
+          <article class="pricing-card pricing-card--pro reveal reveal--delay-2" data-price-turnkey="Custom EPC"
             data-unit-turnkey="Milestone Lump-Sum / PPP" data-price-advisory="$240,000+"
-            data-unit-advisory="/ Front-End Engineering (FEED)">
-            <div>
+            data-unit-advisory="/ Front-End Engineering (FEED)"
+            data-meter-turnkey="100%" data-meter-advisory="76%">
+            <div class="pricing-card__head">
               <span class="tag tag--blue">TIER 03 // MEGA-INFRASTRUCTURE</span>
-              <h3 class="heading-md" style="margin-top:0.75rem;">Sovereign Infrastructure EPC</h3>
-              <p class="card__text" style="margin-top:0.4rem;">Tailored public tenders for bridges, metro terminals,
-                hydro spillways, and expressway interchanges over $100M.</p>
+              <h3 class="heading-md">Sovereign Infrastructure EPC</h3>
             </div>
-            <div class="pricing-card__price">
-              <span class="price-val">Custom EPC</span>
-              <div class="pricing-card__unit">Milestone Lump-Sum / PPP</div>
+            <p class="pricing-card__desc">Tailored public tenders for bridges, metro terminals, hydro spillways, and expressway interchanges over $100M.</p>
+            <div class="pricing-card__price-box">
+              <div class="pricing-card__price">
+                <span class="price-val">Custom EPC</span>
+                <div class="pricing-card__unit">Milestone Lump-Sum / PPP</div>
+              </div>
+            </div>
+            <div class="pricing-card__meter" aria-hidden="true">
+              <div class="pricing-card__meter-label"><span>Scope Integration Index</span><span class="pricing-card__meter-pct">100%</span></div>
+              <div class="pricing-card__meter-track"><div class="pricing-card__meter-fill" style="width:100%;"></div></div>
             </div>
             <ul class="spec-list">
               <li><span class="spec-list__icon">&#10003;</span><span>Front-End Engineering Design (FEED)</span></li>
-              <li><span class="spec-list__icon">&#10003;</span><span>Long-span cable-stayed &amp; tunnel works</span>
-              </li>
-              <li><span class="spec-list__icon">&#10003;</span><span>Embedded fiber-optic asset health sensors</span>
-              </li>
-              <li><span class="spec-list__icon">&#10003;</span><span>Performance bonding &amp; 10-yr warranty</span>
-              </li>
+              <li><span class="spec-list__icon">&#10003;</span><span>Long-span cable-stayed &amp; tunnel works</span></li>
+              <li><span class="spec-list__icon">&#10003;</span><span>Embedded fiber-optic asset health sensors</span></li>
+              <li><span class="spec-list__icon">&#10003;</span><span>Performance bonding &amp; 10-yr warranty</span></li>
+              <li><span class="spec-list__icon">&#10003;</span><span>Public-private governance &amp; lifecycle BIM audit</span></li>
             </ul>
-            <a href="contact.html" class="btn btn--secondary" style="margin-top:auto;">Contact Tender Directorate</a>
+            <a href="contact.html" class="btn btn--secondary">Contact Tender Directorate</a>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 3. Deliverables Comparison Matrix -->
+    <!-- 3. Deliverables Comparison Matrix (Centered Header) -->
     <section class="section section--alt">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header section-header--center">
           <div class="section-header__intro">
             <span class="eyebrow">INCLUSION COMPARISON</span>
             <h2 class="display-lg">Deliverables Matrix Across Packages</h2>
+            <p>Line-by-line engineering authority, BIM digital twin granularity, owned fleet reservation priority, and open-book financial governance.</p>
           </div>
         </div>
-          <div class="table-wrap reveal">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Engineering &amp; Site Deliverable</th>
-                  <th>Civil &amp; Industrial Core</th>
-                  <th>Commercial High-Rise GMP</th>
-                  <th>Sovereign EPC</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Geotechnical &amp; Subsurface Borehole Review</td>
-                  <td>Included</td>
-                  <td>Included</td>
-                  <td>Full Seismic &amp; Marine Suite</td>
-                </tr>
-                <tr>
-                  <td>4D BIM Clash Detection &amp; Digital Twin</td>
-                  <td>LOD 350</td>
-                  <td>LOD 400 Fabrication</td>
-                  <td>LOD 400 + Asset Twin</td>
-                </tr>
-                <tr>
-                  <td>Dedicated BuildSphere Heavy Crane Fleet</td>
-                  <td>Optional Allocation</td>
-                  <td>Priority Included</td>
-                  <td>Custom Gantry &amp; TBM</td>
-                </tr>
-                <tr>
-                  <td>Independent Materials &amp; NDT Lab QA</td>
-                  <td>Included</td>
-                  <td>Included</td>
-                  <td>24/7 Embedded Site Lab</td>
-                </tr>
-                <tr>
-                  <td>Open-Book Cost &amp; Escalation Protection</td>
-                  <td>Fixed Unit Rate</td>
-                  <td>Guaranteed Maximum Price</td>
-                  <td>Bonded Fixed Milestone</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+        <div class="table-wrap reveal">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Engineering &amp; Site Deliverable</th>
+                <th>Civil &amp; Industrial Core</th>
+                <th>Commercial High-Rise GMP</th>
+                <th>Sovereign EPC</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Geotechnical &amp; Subsurface Borehole Review</td>
+                <td>Included</td>
+                <td>Included</td>
+                <td>Full Seismic &amp; Marine Suite</td>
+              </tr>
+              <tr>
+                <td>4D BIM Clash Detection &amp; Digital Twin</td>
+                <td>LOD 350</td>
+                <td>LOD 400 Fabrication</td>
+                <td>LOD 400 + Asset Twin</td>
+              </tr>
+              <tr>
+                <td>Dedicated BuildSphere Heavy Crane Fleet</td>
+                <td>Optional Allocation</td>
+                <td>Priority Included</td>
+                <td>Custom Gantry &amp; TBM</td>
+              </tr>
+              <tr>
+                <td>Independent Materials &amp; NDT Lab QA</td>
+                <td>Included</td>
+                <td>Included</td>
+                <td>24/7 Embedded Site Lab</td>
+              </tr>
+              <tr>
+                <td>Open-Book Cost &amp; Escalation Protection</td>
+                <td>Fixed Unit Rate</td>
+                <td>Guaranteed Maximum Price</td>
+                <td>Bonded Fixed Milestone</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
+      </div>
     </section>
 
-        <!-- 4. Key CAPEX Cost Drivers -->
-        <section class="section section--dark">
-          <div class="container">
-            <div class="section-header">
-              <div class="section-header__intro">
-                <span class="eyebrow eyebrow--light">BUDGET VARIABLES</span>
-                <h2 class="display-lg">Four Core Factors Governing Final Project Cost</h2>
+    <!-- 4. Key CAPEX Cost Drivers (Interactive Sensitivity Matrix + Estimator) -->
+    <section class="section section--dark">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <div class="section-header__intro">
+            <span class="eyebrow eyebrow--light">BUDGET VARIABLES</span>
+            <h2 class="display-lg">Four Core Factors Governing Final Project Cost</h2>
+            <p>Select any structural cost driver below to inspect CAPEX weighting and mitigation engineering, then model primary concrete and steel tonnage.</p>
+          </div>
+        </div>
+
+        <div id="budget-driver-matrix" class="budget-matrix-shell reveal">
+          <!-- Interactive Proportional Share Strip -->
+          <div class="budget-distribution" role="group" aria-label="CAPEX Share Distribution Bar">
+            <button type="button" class="budget-seg is-active" data-budget-seg="0" aria-pressed="true">
+              <span>Subsurface</span><strong>28%</strong>
+            </button>
+            <button type="button" class="budget-seg" data-budget-seg="1" aria-pressed="false">
+              <span>Structural Span</span><strong>32%</strong>
+            </button>
+            <button type="button" class="budget-seg" data-budget-seg="2" aria-pressed="false">
+              <span>MEP &amp; LEED</span><strong>26%</strong>
+            </button>
+            <button type="button" class="budget-seg" data-budget-seg="3" aria-pressed="false">
+              <span>Phasing</span><strong>14%</strong>
+            </button>
+          </div>
+
+          <!-- 4 Animated Structural Factor Cards -->
+          <div class="budget-grid" role="group" aria-label="Select Cost Factor to Inspect Mitigation">
+            <button type="button" class="budget-card is-active" data-budget-factor="0" aria-pressed="true">
+              <span class="budget-card__iconbox" aria-hidden="true">
+                <svg class="budget-svg" viewBox="0 0 48 36" fill="none">
+                  <line x1="24" y1="2" x2="24" y2="33" stroke="#7BB3D4" stroke-width="1.8" class="budget-svg-flow"/>
+                  <path d="M4 14 Q16 10 24 14 T44 14" stroke="#E69A32" stroke-width="1.6" fill="none"/>
+                  <path d="M4 24 Q16 20 24 24 T44 24" stroke="#AEB5B9" stroke-width="1.4" stroke-dasharray="3 2" fill="none"/>
+                  <circle class="budget-svg-pulse" cx="24" cy="24" r="3.5" fill="#E69A32"/>
+                </svg>
+                <span class="budget-card__share"><strong>28%</strong><span>CAPEX Share</span></span>
+              </span>
+              <span class="budget-card__code">FACTOR 01 // GEOTECH</span>
+              <span class="budget-card__title">Subsurface Geology</span>
+              <span class="budget-card__desc">Bedrock depth, groundwater dewatering, and seismic piling determine substructure cost share.</span>
+              <span class="budget-card__footer">
+                <span class="budget-card__meter-meta"><span>SENSITIVITY</span><span>HIGH</span></span>
+                <span class="budget-card__bar"><span style="width:86%;"></span></span>
+              </span>
+            </button>
+
+            <button type="button" class="budget-card" data-budget-factor="1" aria-pressed="false">
+              <span class="budget-card__iconbox" aria-hidden="true">
+                <svg class="budget-svg" viewBox="0 0 48 36" fill="none">
+                  <polygon points="4,28 24,8 44,28" stroke="#E69A32" stroke-width="1.8" fill="none"/>
+                  <line x1="14" y1="18" x2="34" y2="18" stroke="#7BB3D4" stroke-width="1.6" class="budget-svg-flow"/>
+                  <line x1="24" y1="8" x2="24" y2="28" stroke="#AEB5B9" stroke-width="1.4"/>
+                  <circle class="budget-svg-pulse" cx="24" cy="8" r="3" fill="#E69A32"/>
+                </svg>
+                <span class="budget-card__share"><strong>32%</strong><span>CAPEX Share</span></span>
+              </span>
+              <span class="budget-card__code">FACTOR 02 // FRAME</span>
+              <span class="budget-card__title">Structural Span &amp; Height</span>
+              <span class="budget-card__desc">Clear truss spans, outrigger density, and curtain-wall wind ratings shape steel tonnage.</span>
+              <span class="budget-card__footer">
+                <span class="budget-card__meter-meta"><span>SENSITIVITY</span><span>CRITICAL</span></span>
+                <span class="budget-card__bar"><span style="width:94%;"></span></span>
+              </span>
+            </button>
+
+            <button type="button" class="budget-card" data-budget-factor="2" aria-pressed="false">
+              <span class="budget-card__iconbox" aria-hidden="true">
+                <svg class="budget-svg" viewBox="0 0 48 36" fill="none">
+                  <rect x="6" y="7" width="36" height="22" rx="2" stroke="#7BB3D4" stroke-width="1.4"/>
+                  <path d="M12 22 L20 12 L26 19 L36 11" stroke="#E69A32" stroke-width="1.8" fill="none" class="budget-svg-flow"/>
+                  <circle class="budget-svg-pulse" cx="36" cy="11" r="3" fill="#4BB588"/>
+                </svg>
+                <span class="budget-card__share"><strong>26%</strong><span>CAPEX Share</span></span>
+              </span>
+              <span class="budget-card__code">FACTOR 03 // SYSTEMS</span>
+              <span class="budget-card__title">MEP &amp; Sustainability</span>
+              <span class="budget-card__desc">LEED Platinum envelopes, geothermal loops, and Tier-IV power backup specifications.</span>
+              <span class="budget-card__footer">
+                <span class="budget-card__meter-meta"><span>SENSITIVITY</span><span>MODERATE</span></span>
+                <span class="budget-card__bar"><span style="width:76%;"></span></span>
+              </span>
+            </button>
+
+            <button type="button" class="budget-card" data-budget-factor="3" aria-pressed="false">
+              <span class="budget-card__iconbox" aria-hidden="true">
+                <svg class="budget-svg" viewBox="0 0 48 36" fill="none">
+                  <path d="M12 30 L12 8 L40 8" stroke="#E69A32" stroke-width="1.8" fill="none"/>
+                  <line x1="12" y1="14" x2="26" y2="8" stroke="#7BB3D4" stroke-width="1.4"/>
+                  <line x1="34" y1="8" x2="34" y2="23" stroke="#AEB5B9" stroke-width="1.6" class="budget-svg-flow"/>
+                  <circle class="budget-svg-pulse" cx="34" cy="24" r="3" fill="#E69A32"/>
+                </svg>
+                <span class="budget-card__share"><strong>14%</strong><span>CAPEX Share</span></span>
+              </span>
+              <span class="budget-card__code">FACTOR 04 // LOGISTICS</span>
+              <span class="budget-card__title">Phasing &amp; Site Access</span>
+              <span class="budget-card__desc">Dense urban night-deliveries vs. open greenfield staging and crane mobilization windows.</span>
+              <span class="budget-card__footer">
+                <span class="budget-card__meter-meta"><span>SENSITIVITY</span><span>SCHEDULE</span></span>
+                <span class="budget-card__bar"><span style="width:58%;"></span></span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Synchronized Mitigation Engineering Strip -->
+          <div class="budget-brief" aria-live="polite">
+            <div class="budget-brief__left">
+              <span class="budget-brief__code" id="budget-brief-code">MITIGATION PROTOCOL 01 // GEOTECHNICAL RISK CONTROL</span>
+              <p class="budget-brief__text" id="budget-brief-text">Early multi-depth CPT borehole logging and jet-grouting perimeter shoring eliminate unexpected rock-socket delays and substructure cost overruns.</p>
+            </div>
+            <div class="budget-brief__badge">
+              <strong id="budget-brief-saving">Up to 18%</strong>
+              <span id="budget-brief-lbl">Substructure Contingency Reduced</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Concrete Mixture, Rebar Steel & Brick Estimator -->
+        <div id="material-calculator" class="mix-calc reveal" style="margin-top:2.25rem;color:var(--text-primary);">
+          <div style="display:flex;flex-direction:column;gap:1.25rem;">
+            <div>
+              <span class="eyebrow" style="margin-bottom:0.35rem;">INTERACTIVE QUANTITY ESTIMATOR</span>
+              <h3 class="heading-lg">Concrete Mixture, Steel Rebar &amp; Brick Calculator</h3>
+              <p class="card__text" style="margin-top:0.4rem;">Slide built-up area and select structural specifications to estimate concrete volume, mixer trucks, Grade-60 steel tonnage, and brick requirements.</p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="calc-area">Built-Up Floor Area <strong id="calc-area-val" style="color:var(--brand-amber);">25,000 m²</strong></label>
+              <input type="range" id="calc-area" class="range-slider" min="2000" max="150000" step="1000" value="25000">
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="calc-grade">Concrete Mixture Specification</label>
+                <select id="calc-grade" class="form-control">
+                  <option value="0.92">C35 Standard Foundation Mix</option>
+                  <option value="1.05" selected>C55 Structural Frame (30% Slag)</option>
+                  <option value="1.18">C85 Supertall Low-Carbon Silica</option>
+                </select>
               </div>
-                </div>
-                <div class="grid grid-4">
-                  <div class="card"
-                    style="background:rgba(255,255,255,0.03);border-color:var(--border-on-dark);padding:1.5rem;"><span
-                      class="tech-code" style="color:var(--brand-amber);">FACTOR 01</span>
-                    <h3 class="heading-sm" style="margin-block:0.6rem;color:#F6F4EF;">Subsurface Geology</h3>
-                    <p style="color:#AEB5B9;font-size:0.9rem;">Bedrock depth, groundwater dewatering, and seismic piling
-                      determine substructure cost share.</p>
-                  </div>
-                  <div class="card"
-                    style="background:rgba(255,255,255,0.03);border-color:var(--border-on-dark);padding:1.5rem;"><span
-                      class="tech-code" style="color:var(--brand-amber);">FACTOR 02</span>
-                    <h3 class="heading-sm" style="margin-block:0.6rem;color:#F6F4EF;">Structural Span &amp; Height</h3>
-                    <p style="color:#AEB5B9;font-size:0.9rem;">Clear truss spans, outrigger density, and curtain-wall
-                      wind ratings shape steel tonnage.</p>
-                  </div>
-                  <div class="card"
-                    style="background:rgba(255,255,255,0.03);border-color:var(--border-on-dark);padding:1.5rem;"><span
-                      class="tech-code" style="color:var(--brand-amber);">FACTOR 03</span>
-                    <h3 class="heading-sm" style="margin-block:0.6rem;color:#F6F4EF;">MEP &amp; Sustainability</h3>
-                    <p style="color:#AEB5B9;font-size:0.9rem;">LEED Platinum envelopes, geothermal loops, and Tier-IV
-                      power backup specifications.</p>
-                  </div>
-                  <div class="card"
-                    style="background:rgba(255,255,255,0.03);border-color:var(--border-on-dark);padding:1.5rem;"><span
-                      class="tech-code" style="color:var(--brand-amber);">FACTOR 04</span>
-                    <h3 class="heading-sm" style="margin-block:0.6rem;color:#F6F4EF;">Phasing &amp; Site Access</h3>
-                    <p style="color:#AEB5B9;font-size:0.9rem;">Dense urban night-deliveries vs. open greenfield staging
-                      and crane mobilization windows.</p>
-                  </div>
-                </div>
-
-                <!-- Interactive Concrete Mixture, Rebar Steel & Brick Estimator -->
-                <div id="material-calculator" class="mix-calc reveal" style="margin-top:3rem;color:var(--text-primary);">
-                  <div style="display:flex;flex-direction:column;gap:1.25rem;">
-                    <div>
-                      <span class="eyebrow" style="margin-bottom:0.35rem;">INTERACTIVE QUANTITY ESTIMATOR</span>
-                      <h3 class="heading-lg">Concrete Mixture, Steel Rebar &amp; Brick Calculator</h3>
-                      <p class="card__text" style="margin-top:0.4rem;">Slide built-up area and select structural specifications to estimate concrete volume, mixer trucks, Grade-60 steel tonnage, and brick requirements.</p>
-                    </div>
-
-                    <div class="form-group">
-                      <label class="form-label" for="calc-area">Built-Up Floor Area <strong id="calc-area-val" style="color:var(--brand-amber);">25,000 m²</strong></label>
-                      <input type="range" id="calc-area" class="range-slider" min="2000" max="150000" step="1000" value="25000">
-                    </div>
-
-                    <div class="form-grid">
-                      <div class="form-group">
-                        <label class="form-label" for="calc-grade">Concrete Mixture Specification</label>
-                        <select id="calc-grade" class="form-control">
-                          <option value="0.92">C35 Standard Foundation Mix</option>
-                          <option value="1.05" selected>C55 Structural Frame (30% Slag)</option>
-                          <option value="1.18">C85 Supertall Low-Carbon Silica</option>
-                        </select>
-                      </div>
-                      <div class="form-group">
-                        <label class="form-label" for="calc-class">Structure Classification</label>
-                        <select id="calc-class" class="form-control">
-                          <option value="0.065|68|0.36|Residential Complex">Masonry &amp; Mid-Rise Residential</option>
-                          <option value="0.095|36|0.44|Commercial High-Rise" selected>Commercial Steel-Core Tower</option>
-                          <option value="0.115|18|0.48|Industrial / Logistics">Heavy Industrial / Super-Flat Hub</option>
-                          <option value="0.145|8|0.62|Bridge & Marine">Bridge Viaduct / Civil Works</option>
-                        </select>
-                      </div>
-                    </div>
-
-                    <a id="calc-quote-link" href="request-quote.html" class="btn btn--primary">Pre-Fill Quote Dossier With These Specs &rarr;</a>
-                  </div>
-
-                  <div style="display:flex;flex-direction:column;justify-content:center;gap:1rem;">
-                    <div class="mix-outputs">
-                      <div class="mix-stat">
-                        <div class="mix-stat__num" id="out-concrete">11,550 m³</div>
-                        <div class="mix-stat__lbl">Ready-Mix Concrete Volume</div>
-                      </div>
-                      <div class="mix-stat">
-                        <div class="mix-stat__num" id="out-trucks">1,284 Mixer Loads</div>
-                        <div class="mix-stat__lbl">9 m³ Transit Mixer Dispatch</div>
-                      </div>
-                      <div class="mix-stat">
-                        <div class="mix-stat__num" id="out-steel">2,375 MT</div>
-                        <div class="mix-stat__lbl">Grade-60 Rebar &amp; Steel</div>
-                      </div>
-                      <div class="mix-stat">
-                        <div class="mix-stat__num" id="out-bricks">900,000 Units</div>
-                        <div class="mix-stat__lbl">Thermal Masonry Bricks</div>
-                      </div>
-                    </div>
-                    <div class="mix-stat" style="border-inline-start-color:#4BB588;background:#171B1F;">
-                      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
-                        <span style="font-size:0.86rem;color:#AEB5B9;">Slag-Blended Mix Carbon Reduction:</span>
-                        <strong id="out-carbon" style="color:#4BB588;font-family:var(--font-heading);font-size:1.15rem;">-1,040 tCO₂e Saved</strong>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-        </section>
-
-        <!-- 5. Pricing FAQs -->
-        <section class="section">
-          <div class="container container--narrow">
-            <div class="section-header section-header--center">
-              <div class="section-header__intro">
-                <span class="eyebrow">COST &amp; TENDER FAQS</span>
-                <h2 class="display-lg">Frequently Asked Questions</h2>
+              <div class="form-group">
+                <label class="form-label" for="calc-class">Structure Classification</label>
+                <select id="calc-class" class="form-control">
+                  <option value="0.065|68|0.36|Residential Complex">Masonry &amp; Mid-Rise Residential</option>
+                  <option value="0.095|36|0.44|Commercial High-Rise" selected>Commercial Steel-Core Tower</option>
+                  <option value="0.115|18|0.48|Industrial / Logistics">Heavy Industrial / Super-Flat Hub</option>
+                  <option value="0.145|8|0.62|Bridge & Marine">Bridge Viaduct / Civil Works</option>
+                </select>
               </div>
             </div>
-            <div class="faq-list">
-              <div class="faq-item is-open">
-                <button type="button" class="faq-trigger" aria-expanded="true">Why do final construction costs vary from
-                  square-foot ranges?<span class="faq-icon"></span></button>
-                <div class="faq-panel">
-                  <div class="faq-panel__inner">
-                    <div class="faq-panel__content">Subsurface soil bearing capacity, water-table dewatering, structural
-                      bay spans, seismic zone grading, curtain-wall U-values, and local labor/material tariffs
-                      significantly influence total CAPEX. BuildSphere issues exact open-book Bills of Quantities (BOQ)
-                      after reviewing your preliminary architectural plans.</div>
-                  </div>
-                </div>
+
+            <a id="calc-quote-link" href="request-quote.html" class="btn btn--primary">Pre-Fill Quote Dossier With These Specs &rarr;</a>
+          </div>
+
+          <div style="display:flex;flex-direction:column;justify-content:center;gap:1rem;">
+            <div class="mix-outputs">
+              <div class="mix-stat">
+                <div class="mix-stat__num" id="out-concrete">11,550 m³</div>
+                <div class="mix-stat__lbl">Ready-Mix Concrete Volume</div>
               </div>
-              <div class="faq-item">
-                <button type="button" class="faq-trigger" aria-expanded="false">How does a Guaranteed Maximum Price
-                  (GMP) contract protect our budget?<span class="faq-icon"></span></button>
-                <div class="faq-panel">
-                  <div class="faq-panel__inner">
-                    <div class="faq-panel__content">Once LOD-350/400 drawings are approved, BuildSphere caps total
-                      construction exposure at the agreed GMP ceiling. If value engineering or competitive trade buyouts
-                      save money below the GMP, savings are shared transparently back to the client.</div>
-                  </div>
-                </div>
+              <div class="mix-stat">
+                <div class="mix-stat__num" id="out-trucks">1,284 Mixer Loads</div>
+                <div class="mix-stat__lbl">9 m³ Transit Mixer Dispatch</div>
               </div>
-              <div class="faq-item">
-                <button type="button" class="faq-trigger" aria-expanded="false">Can we engage BuildSphere only for
-                  Pre-Construction &amp; Feasibility first?<span class="faq-icon"></span></button>
-                <div class="faq-panel">
-                  <div class="faq-panel__inner">
-                    <div class="faq-panel__content">Yes. Many institutional owners retain us during schematic design for
-                      geotechnical feasibility, steel vs. post-tensioned concrete cost studies, and crane logistics
-                      before transitioning into construction delivery.</div>
-                  </div>
-                </div>
+              <div class="mix-stat">
+                <div class="mix-stat__num" id="out-steel">2,375 MT</div>
+                <div class="mix-stat__lbl">Grade-60 Rebar &amp; Steel</div>
               </div>
-              <div class="faq-item">
-                <button type="button" class="faq-trigger" aria-expanded="false">How quickly can we receive a custom
-                  project quotation?<span class="faq-icon"></span></button>
-                <div class="faq-panel">
-                  <div class="faq-panel__inner">
-                    <div class="faq-panel__content">Submit project location, site area, and schematic attachments via
-                      our Request a Quote portal and an Estimating Director responds with a preliminary feasibility
-                      brief within 48 business hours.</div>
-                  </div>
-                </div>
+              <div class="mix-stat">
+                <div class="mix-stat__num" id="out-bricks">900,000 Units</div>
+                <div class="mix-stat__lbl">Thermal Masonry Bricks</div>
+              </div>
+            </div>
+            <div class="mix-stat" style="border-inline-start-color:#4BB588;background:#171B1F;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+                <span style="font-size:0.86rem;color:#AEB5B9;">Slag-Blended Mix Carbon Reduction:</span>
+                <strong id="out-carbon" style="color:#4BB588;font-family:var(--font-heading);font-size:1.15rem;">-1,040 tCO₂e Saved</strong>
               </div>
             </div>
           </div>
-        </section>
+        </div>
+      </div>
+    </section>
 
-        <!-- 6. Consultation & Custom Quote CTA -->
-        <section class="section section--alt">
-          <div class="container">
-            <div class="cta-band reveal">
-              <div class="cta-band__grid">
-                <div class="cta-band__text">
-                  <span class="eyebrow eyebrow--light">CUSTOM ESTIMATING</span>
-                  <h2 class="display-lg">Ready for a Site-Specific Bill of Quantities?</h2>
-                  <p>Final costs depend strictly on project specifications. Submit your project parameters for an
-                    engineered proposal.</p>
-                </div>
-                  <div class="btn-group">
-                    <a href="request-quote.html" class="btn btn--primary btn--lg">Request Custom Quote</a>
-                    <a href="contact.html" class="btn btn--outline-light btn--lg">Consult Estimating Desk</a>
-                  </div>
-                </div>
+    <!-- 5. Pricing FAQs (All Closed by Default) -->
+    <section class="section">
+      <div class="container container--narrow">
+        <div class="section-header section-header--center">
+          <div class="section-header__intro">
+            <span class="eyebrow">COST &amp; TENDER FAQS</span>
+            <h2 class="display-lg">Frequently Asked Questions</h2>
+            <p>Select any question below to expand details on open-book BOQ estimating, GMP cost-savings sharing, and pre-construction retainers.</p>
+          </div>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">Why do final construction costs vary from square-foot ranges?<span class="faq-icon"></span></button>
+            <div class="faq-panel">
+              <div class="faq-panel__inner">
+                <div class="faq-panel__content">Subsurface soil bearing capacity, water-table dewatering, structural bay spans, seismic zone grading, curtain-wall U-values, and local labor/material tariffs significantly influence total CAPEX. BuildSphere issues exact open-book Bills of Quantities (BOQ) after reviewing your preliminary architectural plans.</div>
               </div>
             </div>
-        </section>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">How does a Guaranteed Maximum Price (GMP) contract protect our budget?<span class="faq-icon"></span></button>
+            <div class="faq-panel">
+              <div class="faq-panel__inner">
+                <div class="faq-panel__content">Once LOD-350/400 drawings are approved, BuildSphere caps total construction exposure at the agreed GMP ceiling. If value engineering or competitive trade buyouts save money below the GMP, savings are shared transparently back to the client.</div>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">Can we engage BuildSphere only for Pre-Construction &amp; Feasibility first?<span class="faq-icon"></span></button>
+            <div class="faq-panel">
+              <div class="faq-panel__inner">
+                <div class="faq-panel__content">Yes. Many institutional owners retain us during schematic design for geotechnical feasibility, steel vs. post-tensioned concrete cost studies, and crane logistics before transitioning into construction delivery.</div>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">How quickly can we receive a custom project quotation?<span class="faq-icon"></span></button>
+            <div class="faq-panel">
+              <div class="faq-panel__inner">
+                <div class="faq-panel__content">Submit project location, site area, and schematic attachments via our Request a Quote portal and an Estimating Director responds with a preliminary feasibility brief within 48 business hours.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Consultation & Custom Quote CTA (Split Layout with Floating Estimating Desk Brief) -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="cta-band cta-band--split reveal steel-gusset">
+          <div class="cta-band__grid">
+            <div>
+              <div class="cta-band__text">
+                <span class="eyebrow eyebrow--light">CUSTOM ESTIMATING</span>
+                <h2 class="display-lg">Ready for a Site-Specific Bill of Quantities?</h2>
+                <p>Final costs depend strictly on project specifications. Submit your project parameters for an engineered proposal with transparent trade breakdowns.</p>
+              </div>
+              <div class="btn-group" style="margin-top:1.75rem;">
+                <a href="request-quote.html" class="btn btn--primary btn--lg">Request Custom Quote</a>
+                <a href="contact.html" class="btn btn--outline-light btn--lg">Consult Estimating Desk</a>
+              </div>
+            </div>
+
+            <aside class="cta-floating-card" aria-label="Estimating Desk Dossier">
+              <div class="cta-floating-card__head">
+                <span class="tech-code" style="color:var(--brand-amber);">ESTIMATING DESK // SLA</span>
+                <span class="hero-command__live"><span class="hero-command__dot" aria-hidden="true"></span> LIVE BOQ INTAKE</span>
+              </div>
+              <h3 class="heading-sm" style="color:#F8FAFC;">Site-Specific Cost Proposal Package</h3>
+              <ul class="cta-floating-card__list">
+                <li><span class="check">&#10003;</span><span>CSI MasterFormat itemized Bill of Quantities</span></li>
+                <li><span class="check">&#10003;</span><span>Geotech foundation &amp; structural tonnage options</span></li>
+                <li><span class="check">&#10003;</span><span>Value-engineered GMP cashflow schedule</span></li>
+              </ul>
+              <div class="cta-floating-card__stats">
+                <div class="cta-floating-card__stat">
+                  <strong>48 Hours</strong>
+                  <span>Feasibility Turnaround</span>
+                </div>
+                <div class="cta-floating-card__stat">
+                  <strong>100%</strong>
+                  <span>Open-Book BOQ Rates</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Global Architectural Footer -->

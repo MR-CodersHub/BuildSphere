@@ -2066,8 +2066,51 @@ textarea.form-control {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
   padding: 1.25rem 1.5rem;
   border-bottom: 1px solid var(--border-subtle);
+}
+
+#modal-close,
+#mobile-menu-close {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  padding: 0;
+  font-size: 1.75rem;
+  line-height: 1;
+  font-weight: 400;
+  background-color: var(--bg-elevated);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+  flex-shrink: 0;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+#modal-close svg,
+#mobile-menu-close svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2.25;
+}
+
+#modal-close:hover,
+#modal-close:focus-visible,
+#mobile-menu-close:hover,
+#mobile-menu-close:focus-visible {
+  border-color: var(--brand-amber);
+  background-color: rgba(230, 154, 50, 0.14);
+  color: var(--brand-amber);
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #modal-close:hover,
+  #modal-close:focus-visible,
+  #mobile-menu-close:hover,
+  #mobile-menu-close:focus-visible {
+    transform: none;
+  }
 }
 
 .modal-body {
