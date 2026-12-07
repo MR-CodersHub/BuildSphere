@@ -2075,6 +2075,148 @@
     applySector('civil');
   }
 
+  function initIndustriesConvergence() {
+    const shell = document.getElementById('ind-synergy-matrix');
+    if (!shell) return;
+
+    const nodes = Array.from(shell.querySelectorAll('[data-orbit-node]'));
+    const beams = Array.from(shell.querySelectorAll('[data-orbit-beam]'));
+    const pins = Array.from(shell.querySelectorAll('[data-orbit-pin]'));
+    const hubVal = shell.querySelector('#orbit-hub-val');
+    const hubSub = shell.querySelector('#orbit-hub-sub');
+    const liveCode = shell.querySelector('#orbit-live-code');
+    const liveTitle = shell.querySelector('#orbit-live-title');
+    const liveDesc = shell.querySelector('#orbit-live-desc');
+    const m1v = shell.querySelector('#orbit-live-m1v');
+    const m1l = shell.querySelector('#orbit-live-m1l');
+    const m2v = shell.querySelector('#orbit-live-m2v');
+    const m2l = shell.querySelector('#orbit-live-m2l');
+
+    const orbitData = {
+      residential: {
+        hubVal: '4.2d',
+        hubSub: 'Slip-Form Floor Cycle',
+        code: 'CONVERGENCE NODE 01 // RESIDENTIAL TOWERS',
+        title: 'Mixed-Use High-Rise Over Active Transit Concourses',
+        desc: 'Jump-formed shear cores and acoustic neoprene transfer pads engineered directly above pressurized suburban rail tunnels without vibration coupling.',
+        m1: ['STC 64', 'Acoustic Slab Isolation'],
+        m2: ['LEED Plat', 'District Thermal Loop']
+      },
+      commercial: {
+        hubVal: '85 MPa',
+        hubSub: 'Core Column Compression',
+        code: 'CONVERGENCE NODE 02 // COMMERCIAL ATRIA',
+        title: 'Long-Span Diagrid Stiffness With Automated Facades',
+        desc: 'High-strength composite columns, tensioned glass roofs, and BIM-linked smart chilled beams synchronized before curtain wall crane lifts.',
+        m1: ['92 m', 'Column-Free Span'],
+        m2: ['-41%', 'Operational Envelope Gain']
+      },
+      hyperscale: {
+        hubVal: 'FF 85',
+        hubSub: 'Robotic Screed Tolerance',
+        code: 'CONVERGENCE NODE 03 // HYPERSCALE & CLEAN TECH',
+        title: 'Zero-Harmonic Cleanroom Slabs & Dual-Feed Microgrids',
+        desc: 'Laser-levelled steel-fiber concrete decks, Tier-IV liquid cooling trenches, and 14 MW rooftop PV arrays commissioned to continuous N+2 redundancy.',
+        m1: ['14.2 MW', 'Clean Microgrid Bus'],
+        m2: ['Tier IV', 'Uptime Fault Isolation']
+      },
+      mobility: {
+        hubVal: '±2 mm',
+        hubSub: '3D Millimeter Paving',
+        code: 'CONVERGENCE NODE 04 // BRIDGES & CORRIDORS',
+        title: 'Nocturnal Segmental Bridge Launches Over Live Highways',
+        desc: 'Match-cast post-tensioned box girders glided on motorized launching gantries overnight while keeping 100% arterial daytime throughput intact.',
+        m1: ['120 Yrs', 'AASHTO Seismic Life'],
+        m2: ['Zero', 'Daytime Lane Closures']
+      },
+      civic: {
+        hubVal: '100%',
+        hubSub: 'Sovereign Audit Clearance',
+        code: 'CONVERGENCE NODE 05 // DEFENSE & CIVIC ASSETS',
+        title: 'Blast-Hardened Civic Complexes & Secure Data Vaults',
+        desc: 'EMP-shielded reinforced perimeter shells, seismic base isolators, and air-gapped facility telemetry built to federal and hospital continuity codes.',
+        m1: ['FM App', 'Hardened Fire Suppression'],
+        m2: ['ISO 19650', 'Federated As-Built Twin']
+      },
+      hydro: {
+        hubVal: '34 m',
+        hubSub: 'Diaphragm Wall Depth',
+        code: 'CONVERGENCE NODE 06 // METRO & HYDRO UTILITIES',
+        title: 'Deep TBM Portal Shafts & Spillway Concrete Hydration Control',
+        desc: 'Post-cooled low-clinker mass pours, secant pile cofferdams, and automated piezometer arrays holding sub-millimeter embankment drift.',
+        m1: ['1.8B L/d', 'Peak Treatment Capacity'],
+        m2: ['Envision', 'Platinum Flood Resiliency']
+      }
+    };
+
+    const keys = Object.keys(orbitData);
+    let activeOrbitIdx = 0;
+
+    const selectOrbitNode = (key) => {
+      const item = orbitData[key];
+      if (!item) return;
+      activeOrbitIdx = Math.max(0, keys.indexOf(key));
+
+      nodes.forEach((n) => {
+        const isHit = n.dataset.orbitNode === key;
+        n.classList.toggle('is-active', isHit);
+        n.setAttribute('aria-pressed', String(isHit));
+      });
+
+      beams.forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.orbitBeam === key);
+      });
+      pins.forEach((p) => {
+        p.classList.toggle('is-active', p.dataset.orbitPin === key);
+      });
+
+      if (hubVal) hubVal.textContent = item.hubVal;
+      if (hubSub) hubSub.textContent = item.hubSub;
+      if (liveCode) liveCode.textContent = item.code;
+      if (liveTitle) liveTitle.textContent = item.title;
+      if (liveDesc) liveDesc.textContent = item.desc;
+      if (m1v) m1v.textContent = item.m1[0];
+      if (m1l) m1l.textContent = item.m1[1];
+      if (m2v) m2v.textContent = item.m2[0];
+      if (m2l) m2l.textContent = item.m2[1];
+    };
+
+    nodes.forEach((btn) => {
+      btn.addEventListener('click', () => selectOrbitNode(btn.dataset.orbitNode));
+    });
+
+    // Horizontal 4-panel flex-expand panorama strips
+    const fins = Array.from(shell.querySelectorAll('[data-ind-fin]'));
+    const activateFin = (targetFin) => {
+      fins.forEach((fin) => {
+        const hit = fin === targetFin;
+        fin.classList.toggle('is-active', hit);
+        fin.setAttribute('aria-expanded', String(hit));
+      });
+    };
+
+    fins.forEach((fin) => {
+      fin.addEventListener('click', () => activateFin(fin));
+    });
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer = prefersReduced ? null : setInterval(() => {
+      selectOrbitNode(keys[(activeOrbitIdx + 1) % keys.length]);
+    }, 5800);
+
+    shell.addEventListener('mouseenter', () => {
+      if (timer) { clearInterval(timer); timer = null; }
+    });
+    shell.addEventListener('mouseleave', () => {
+      if (!prefersReduced && !timer) {
+        timer = setInterval(() => selectOrbitNode(keys[(activeOrbitIdx + 1) % keys.length]), 5800);
+      }
+    });
+
+    selectOrbitNode('residential');
+    if (fins.length) activateFin(fins[0]);
+  }
+
   /* ========================================================================
      15. Initialize Page Modules
      ======================================================================== */
@@ -2082,6 +2224,7 @@
     initHome2();
     initProjectsFilter();
     initProjectsAtlas();
+    initIndustriesConvergence();
     initServiceDetails();
     initProjectDetails();
     initLightboxAndModals();
