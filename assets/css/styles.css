@@ -376,6 +376,14 @@ h1, h2, h3, h4, h5, h6,
   text-align: center;
 }
 
+.section-header--vcenter {
+  align-items: center;
+}
+
+.section-header--wide .section-header__intro {
+  max-width: 960px;
+}
+
 .section-header--center .section-header__intro {
   margin-inline: auto;
 }
@@ -2270,6 +2278,7 @@ textarea.form-control {
 /* Structural Materials & Equipment Animation Cards */
 .material-card {
   background-color: var(--bg-surface);
+  color: var(--text-primary);
   border: 1px solid var(--border-subtle);
   border-top: 3px solid var(--brand-amber);
   padding: 1.5rem;
@@ -2287,10 +2296,15 @@ textarea.form-control {
   box-shadow: var(--shadow-md);
 }
 
+.material-card .tech-code {
+  color: var(--text-accent) !important;
+}
+
 .material-card__visual {
   height: 112px;
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-secondary);
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   justify-content: center;
