@@ -1000,34 +1000,113 @@
     const grid = document.getElementById('blog-grid');
     const btns = document.querySelectorAll('[data-blog-filter]');
     const search = document.getElementById('blog-search');
-    if (!grid || !btns.length) return;
+    const countEl = document.getElementById('blog-count');
 
-    const cards = Array.from(grid.querySelectorAll('[data-blog-cat]'));
-    let activeCat = 'all';
-    let q = '';
+    if (grid && btns.length) {
+      const cards = Array.from(grid.querySelectorAll('[data-blog-cat]'));
+      let activeCat = 'all';
+      let q = '';
 
-    function update() {
-      cards.forEach((c) => {
-        const catOk = activeCat === 'all' || c.dataset.blogCat === activeCat;
-        const textOk = !q || c.textContent.toLowerCase().includes(q);
-        c.style.display = catOk && textOk ? '' : 'none';
+      function update() {
+        let shown = 0;
+        cards.forEach((c) => {
+          const catOk = activeCat === 'all' || c.dataset.blogCat === activeCat;
+          const textOk = !q || c.textContent.toLowerCase().includes(q);
+          const visible = catOk && textOk;
+          c.style.display = visible ? '' : 'none';
+          if (visible) {
+            shown += 1;
+            c.classList.remove('is-filtered-in');
+            void c.offsetWidth;
+            c.classList.add('is-filtered-in');
+          }
+        });
+        if (countEl) {
+          countEl.textContent = `Showing ${shown} of ${cards.length} Dispatches`;
+        }
+      }
+
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.blogFilter;
+          btns.forEach((b) => {
+            const hit = b === btn;
+            b.classList.toggle('is-active', hit);
+            b.setAttribute('aria-pressed', String(hit));
+          });
+          update();
+        });
       });
+
+      if (search) {
+        search.addEventListener('input', (e) => {
+          q = e.target.value.trim().toLowerCase();
+          update();
+        });
+      }
     }
 
-    btns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeCat = btn.dataset.blogFilter;
-        btns.forEach((b) => b.classList.toggle('is-active', b === btn));
-        update();
+    // Whitepaper Vault interactive abstract selector
+    const wpVault = document.getElementById('whitepaper-vault');
+    if (!wpVault) return;
+
+    const wpCards = Array.from(wpVault.querySelectorAll('[data-wp-idx]'));
+    const wpCode = wpVault.querySelector('#wp-dossier-code');
+    const wpText = wpVault.querySelector('#wp-dossier-text');
+    const wpLink = wpVault.querySelector('#wp-dossier-link');
+
+    const monographs = [
+      {
+        slug: 'whitepaper-seismic-outrigger',
+        code: 'MONOGRAPH 01 // DOI-BS-2026-01 // SEISMIC DYNAMICS',
+        text: 'Wind-tunnel validated comparison proving tuned liquid sloshing dampers integrated cleanly into outrigger core storeys reduce peak acceleration drift by 28.4%.'
+      },
+      {
+        slug: 'whitepaper-marine-caisson',
+        code: 'MONOGRAPH 02 // DOI-BS-2026-02 // MARINE DURABILITY',
+        text: 'Full-scale 35% slag + crystalline silica capillary admixture models extending brackish estuary caisson steel depassivation thresholds beyond 120 years.'
+      },
+      {
+        slug: 'whitepaper-gnss-paving',
+        code: 'MONOGRAPH 03 // DOI-BS-2026-03 // AUTOMATED GEOMETRY',
+        text: 'Continuous infrared mat thermography and total-station 3D paving screed logs achieving 0.62 m/km International Roughness Index over 48 lane-kilometers.'
+      }
+    ];
+
+    let wpActive = 0;
+
+    const selectWp = (idx) => {
+      const i = Number(idx);
+      const item = monographs[i];
+      if (!item) return;
+      wpActive = i;
+      wpCards.forEach((c) => {
+        const hit = Number(c.dataset.wpIdx) === i;
+        c.classList.toggle('is-active', hit);
+        c.setAttribute('aria-pressed', String(hit));
       });
+      if (wpCode) wpCode.textContent = item.code;
+      if (wpText) wpText.textContent = item.text;
+      if (wpLink && item.slug) wpLink.href = `blog-details.html?slug=${item.slug}`;
+    };
+
+    wpCards.forEach((c) => c.addEventListener('click', () => selectWp(c.dataset.wpIdx)));
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer = prefersReduced ? null : setInterval(() => {
+      selectWp((wpActive + 1) % monographs.length);
+    }, 6000);
+
+    wpVault.addEventListener('mouseenter', () => {
+      if (timer) { clearInterval(timer); timer = null; }
+    });
+    wpVault.addEventListener('mouseleave', () => {
+      if (!prefersReduced && !timer) {
+        timer = setInterval(() => selectWp((wpActive + 1) % monographs.length), 6000);
+      }
     });
 
-    if (search) {
-      search.addEventListener('input', (e) => {
-        q = e.target.value.trim().toLowerCase();
-        update();
-      });
-    }
+    selectWp(0);
   }
 
   function initBlogDetails() {
@@ -1052,6 +1131,451 @@
         window.BuildSphereToast('Link Copied', 'Article URL copied to your clipboard.', 'success');
       });
     }
+
+    const proseEl = document.getElementById('bd-prose');
+    if (!proseEl) return;
+
+    const posts = {
+      'lod400-bim-strain-sensors': {
+        cat: 'ENGINEERING INNOVATIONS',
+        title: 'How LOD-400 BIM & Embedded Strain Sensors Cut Tower Overruns by 31%',
+        authorShort: 'Elena Novak, RIBA (Director of BIM)',
+        date: 'November 14, 2026',
+        readTime: '7 Minutes',
+        img: 'assets/images/blog-bim.webp',
+        imgAlt: '3D Structural BIM model coordinating steel reinforcement and utility shafts',
+        capLeft: 'FIG 1.1 // ISO 19650 COMMON DATA ENVIRONMENT',
+        capRight: 'VERIDIAN TOWER DIGITAL TWIN',
+        lead: 'Mega-projects rarely overrun schedules because concrete refuses to cure; they stall because field crews encounter unanticipated collisions between post-tensioning tendons, outrigger gussets, and mechanical risers forty stories in the air.',
+        h2a: '1. Moving Beyond Schematic 3D Models to Fabrication Truth',
+        p1: 'Traditional architectural CAD stops at Level of Development 300 (design intent). At BuildSphere, our engineering governance mandates LOD-400 modeling prior to structural steel mill orders. Every weld bevel, bolt tolerance, coupler sleeve, and curtain-wall anchor track is resolved in a federated ISO 19650 environment.',
+        quote: '“Resolving 1,420 clash intersections digitally saved over 9,000 field rework hours on the Veridian Sovereign Tower alone—compressing our core-to-facade cycle to 4.2 days per level.”',
+        h2b: '2. Real-Time Concrete Maturity & Optical Strain Telemetry',
+        p2: 'High-rise cores utilizing 85 MPa silica-fume mixes require precision thermal curing gradients. By embedding wireless thermocouple and fiber-optic Bragg grating nodes directly inside rebar cages, structural directors verify early-age compressive strength continuously rather than waiting for 28-day lab cylinder breaks.',
+        bullets: [
+          ['31% Reduction in Schedule Contingency Buffers:', 'Predictable floor cycle velocity across 45 stories.'],
+          ['0.4% Steel Scrap Waste:', 'Direct CNC nesting straight from BIM shop fabrication sheets.'],
+          ['Continuous Post-Handover Twin:', 'Facility engineers inherit live structural load history from day one.']
+        ],
+        h2c: '3. Implications for Civic Bridges & Transit Infrastructure',
+        p3: 'The exact same digital twin telemetry powers BuildSphere’s balanced-cantilever bridge launches. During the Apex Meridian Cable-Stayed Bridge installation, 420 optical strain sensors recorded live camber deflections during asymmetric cable passes within 4 millimeters.',
+        stats: [
+          ['31%', 'Fewer Schedule Delays', 'Veridian Tower benchmark'],
+          ['420', 'Optical Strain Sensors', 'Live bridge camber feed'],
+          ['0.4%', 'Steel Trim Waste', 'Direct BIM-to-CNC flow']
+        ],
+        authorImg: 'assets/images/team-chief.webp',
+        authorName: 'Elena Novak, RIBA, LEED AP',
+        authorRole: 'Director of Design & Digital Twins at BuildSphere Global EPC',
+        ctaEyebrow: 'IMPLEMENT DIGITAL TWINS',
+        ctaTitle: 'Bring LOD-400 BIM Precision to Your Next Asset',
+        ctaDesc: 'Connect with our engineering directors for feasibility reviews and tender proposals.',
+        related: ['slag-blended-concrete', 'balanced-cantilever-launching']
+      },
+      'slag-blended-concrete': {
+        cat: 'LOW-CARBON MATERIALS',
+        title: 'Slag-Blended 85 MPa Concrete in Marine Caisson Foundations',
+        authorShort: 'Dr. Nadia Alverez, PhD (Materials Lab)',
+        date: 'October 18, 2026',
+        readTime: '6 Minutes',
+        img: 'assets/images/blog-rebar.webp',
+        imgAlt: 'Structural rebar mat placement in fresh low-carbon concrete',
+        capLeft: 'FIG 2.1 // ESTUARY CAISSON MAT POUR',
+        capRight: 'ASTM C989 35% SLAG BLEND',
+        lead: 'Coastal bridge foundations endure simultaneous high axial thrust, sulfate seawater attack, and thermal mass cracking during deep pile-cap curing—challenges demanding an engineered cementitious matrix rather than standard Portland mixes.',
+        h2a: '1. Replacing Portland Clinker With GGBS Pozzolans',
+        p1: 'Across BuildSphere’s Bayfront and Estuary pier packages, our batch plants substitute up to 35% ordinary Portland cement with Ground Granulated Blast-Furnace Slag (GGBS) paired with densified silica fume. This lowers peak hydration exotherm by 22°C while refining capillary pore connectivity.',
+        quote: '“Field rapid-chloride permeability tests measured below 450 Coulombs at 90 days—extending reinforcing steel depassivation beyond our 120-year marine mandate.”',
+        h2b: '2. High-Early Formwork Stripping Without Thermal Cracking',
+        p2: 'Using embedded maturity thermocouples linked to central concrete pump manifolds, teams monitor internal-to-surface temperature differentials live so post-tensioned tremie pours achieve 85 MPa characteristic strength smoothly.',
+        bullets: [
+          ['34% Embodied CO₂ Reduction:', 'Verified Type-III EPD carbon savings per cubic meter poured.'],
+          ['450 Coulombs Permeability:', 'Dense pore matrix halting brackish tidal chloride ingress.'],
+          ['85 MPa 28-Day Rating:', 'Consistent cylinder test margin across 18 marine piers.']
+        ],
+        h2c: '3. Cold-Joint Prevention in Deep Tremie Placement',
+        p3: 'Twin-circuit 180 m³/hr boom pumps feed self-consolidating slag concrete continuously down submerged tremie pipes, preventing segregation and laitance zones at bedrock contact elevations.',
+        stats: [
+          ['-34%', 'Embodied CO₂ Cut', 'ASTM C989 Slag Formula'],
+          ['85 MPa', 'Compressive Rating', 'Field core validated'],
+          ['120 Yrs', 'Marine Durability', 'Estuary pier specification']
+        ],
+        authorImg: 'assets/images/team-coo.webp',
+        authorName: 'Dr. Nadia Alverez, PhD, PE',
+        authorRole: 'Director of Geotechnics & Materials Research at BuildSphere Global EPC',
+        ctaEyebrow: 'SUSTAINABLE STRUCTURAL MIXES',
+        ctaTitle: 'Specify Low-Carbon 85 MPa Concrete for Your Foundations',
+        ctaDesc: 'Consult our mix-design laboratory for regional aggregate trials and carbon EPDs.',
+        related: ['balanced-cantilever-launching', 'whitepaper-marine-caisson']
+      },
+      'balanced-cantilever-launching': {
+        cat: 'BRIDGE ENGINEERING',
+        title: 'Balanced-Cantilever Launching Without Disrupting Shipping Lanes',
+        authorShort: 'Marcus Vance, PE, SE (Chief Executive)',
+        date: 'September 29, 2026',
+        readTime: '8 Minutes',
+        img: 'assets/images/blog-modular.webp',
+        imgAlt: 'Prefabricated bridge steel box girder erection over active river shipping channel',
+        capLeft: 'FIG 2.2 // BALANCED CANTILEVER SPAN',
+        capRight: '55M MARITIME AIR DRAFT',
+        lead: 'Constructing major metropolitan bridges above active container corridors leaves zero tolerance for falsework shoring towers inside navigation channels or multi-day port closures.',
+        h2a: '1. Match-Cast Segment Geometry Under Controlled Yard Curing',
+        p1: 'Every 420-ton composite box segment is match-cast indoors in BuildSphere’s automated prefabrication yard directly against its adjacent twin. Epoxy shear keys and multi-strand post-tensioning ducts align within 0.5 millimeters prior to barge transfer.',
+        quote: '“Zero shipping lane interruptions across 14 months of cantilever erection proved how precision precasting outperforms cast-in-place marine falsework.”',
+        h2b: '2. Asymmetric Load Balancing & Stay-Cable Stressing Telemetry',
+        p2: 'Twin overhead launching gantries step forward symmetrically from main river pylons while load cells verify real-time pylon bending moments after each segmental weld and tendon lock-off pass.',
+        bullets: [
+          ['420-Ton Segment Launches:', 'Full nocturnal installation cycles completed in 4-hour shifts.'],
+          ['Zero Maritime Shutdowns:', 'Maintained uninterrupted 55-meter vertical shipping clearance.'],
+          ['±4 mm Key Stitch Accuracy:', 'Optical survey closure across a 680-meter channel span.']
+        ],
+        h2c: '3. Seismic Uplift Bearings & Expansion Joint Tuning',
+        p3: 'Once closure pours lock the main span together, hydraulic spherical bearings transfer lateral earthquake inertia cleanly down into drilled 3-meter rock-socketed caissons.',
+        stats: [
+          ['420 MT', 'Box Segment Capacity', 'Match-cast prefabrication'],
+          ['±4 mm', 'Mid-Span Alignment', 'Optical laser suture'],
+          ['Zero', 'Shipping Delays', '55m clear navigational draft']
+        ],
+        authorImg: 'assets/images/team-ceo.webp',
+        authorName: 'Marcus Vance, PE, SE',
+        authorRole: 'Chief Executive & Principal Bridge Engineer at BuildSphere Global EPC',
+        ctaEyebrow: 'LONG-SPAN INFRASTRUCTURE',
+        ctaTitle: 'Plan Accelerated Viaduct & River Crossing Construction',
+        ctaDesc: 'Discuss match-cast launching gantries and marine tender methodologies with our bridge directors.',
+        related: ['lod400-bim-strain-sensors', 'polymer-sma-paving']
+      },
+      'solaris-metro-topping-out': {
+        cat: 'PROJECT UPDATES',
+        title: 'Solaris Metro Terminal Vaulted Canopy Achieves Topping-Out',
+        authorShort: 'Elena Novak, RIBA (Director of BIM)',
+        date: 'September 12, 2026',
+        readTime: '5 Minutes',
+        img: 'assets/images/proj-metro.webp',
+        imgAlt: 'Solaris Intermodal Metro Terminal vaulted steel canopy',
+        capLeft: 'FIG 2.3 // SOLARIS TRANSIT CONCOURSE',
+        capRight: '84M DIAGRID CLEAR SPAN',
+        lead: 'Completing an 84-meter column-free arched steel canopy directly atop three operating underground metro lines requires surgical crane choreography and night-window structural bolting.',
+        h2a: '1. Column-Free Steel Diagrid Over Active Concourses',
+        p1: 'To preserve open passenger sightlines and acoustic attenuation across commuter platforms, BuildSphere engineered a curved tapered steel box-diagrid spanning 84 meters between perimeter transfer piers anchored alongside existing diaphragm walls.',
+        quote: '“By pre-assembling diagrid nodes into 42-ton super-modules offsite, night crane crews closed the crown keystone three weeks ahead of transit authority milestones.”',
+        h2b: '2. Vibration Isolation From Deep TBM Tunnels Below',
+        p2: 'Elastomeric base bearings decouple steel arch thrust from subterranean train rumble, keeping upper station retail galleries below NC-35 acoustic curves.',
+        bullets: [
+          ['84-Meter Clear Vault:', 'Eliminated intermediate commuter platform columns.'],
+          ['100% Uptime Transit Operation:', 'Zero daytime service interruptions on 3 active rail bores.'],
+          ['Acoustic ETFE Skylights:', 'Cut artificial daytime concourse lighting loads by 64%.']
+        ],
+        h2c: '3. Countdown to Full Systems Commissioning',
+        p3: 'Attention now shifts to platform screen doors, dual-feed substation switchovers, and emergency tunnel ventilation testing ahead of Q1 commuter inauguration.',
+        stats: [
+          ['84 m', 'Column-Free Vault', 'Curved diagrid steel'],
+          ['100%', 'Live Transit Uptime', 'Zero bore shutdowns'],
+          ['-64%', 'Daylight Lighting Load', 'Acoustic ETFE envelope']
+        ],
+        authorImg: 'assets/images/team-chief.webp',
+        authorName: 'Elena Novak, RIBA, LEED AP',
+        authorRole: 'Director of Design & Digital Twins at BuildSphere Global EPC',
+        ctaEyebrow: 'INTERMODAL & RAIL INFRASTRUCTURE',
+        ctaTitle: 'Deliver Complex Over-Track Hubs Without Stopping Trains',
+        ctaDesc: 'Review BuildSphere’s top-down transit box and modular terminal staging capabilities.',
+        related: ['radar-crane-telemetry', 'lod400-bim-strain-sensors']
+      },
+      'radar-crane-telemetry': {
+        cat: 'SAFETY & POLICY',
+        title: 'Reaching 14 Million Safe Work-Hours With Radar Crane Telemetry',
+        authorShort: 'Marcus Vance, PE, SE (Chief Executive)',
+        date: 'August 24, 2026',
+        readTime: '4 Minutes',
+        img: 'assets/images/equip-crane.webp',
+        imgAlt: 'High-rise tower crane boom monitoring with radar collision interlocks',
+        capLeft: 'FIG 2.4 // TIER-4 HOIST TELEMETRY',
+        capRight: '14M LTI-FREE WORK HOURS',
+        lead: 'Dense metropolitan builds frequently pack up to six overlapping luffing-jib cranes over constrained footprints surrounded by public plazas and live utility lines.',
+        h2a: '1. Hardware-Enforced Slew Interlocks & Geofence Boundaries',
+        p1: 'Every self-climbing BuildSphere luffing crane carries tri-redundant lidar and millimeter-wave radar arrays tracking neighboring jibs, hoist cable angles, and dynamic street exclusionary corridors at 50 Hz.',
+        quote: '“When two booms approach within configured envelope tolerances, electronic drive limits smoothly feather slew torque before human reaction lag even begins.”',
+        h2b: '2. Real-Time Wind-Gust Mapping Across Tall Cores',
+        p2: 'Anemometers mounted at both mast-crown level and 40th-floor vortex corners stream automated gust velocity profiles directly to the site superintendent console.',
+        bullets: [
+          ['14.0 Million Safe Man-Hours:', 'Sustained Zero Lost-Time Injury record across multi-tower cores.'],
+          ['0.2-Second Brake Response:', 'Automated anti-collision slew and trolley feathering.'],
+          ['100% Pre-Shift Digital Audit:', 'Wire-rope load pin telemetry archived to ISO 45001 logs.']
+        ],
+        h2c: '3. Cultivating Zero-Incident Site Autonomy',
+        p3: 'Technology amplifies but never replaces crew rigor: daily toolbox safety briefings review overnight radar heatmap warnings to eliminate blind-pick bottlenecks before dawn concrete lifts.',
+        stats: [
+          ['14.0M', 'Safe Work-Hours', 'ISO 45001 logged record'],
+          ['0.2s', 'Interlock Latency', 'Active crane anti-collision'],
+          ['Zero', 'LTI Incidents', 'Across active high-rises']
+        ],
+        authorImg: 'assets/images/team-ceo.webp',
+        authorName: 'Marcus Vance, PE, SE',
+        authorRole: 'Chief Executive & Field Operations Director at BuildSphere Global EPC',
+        ctaEyebrow: 'FLEET SAFETY GOVERNANCE',
+        ctaTitle: 'Mobilize Telemetry-Monitored Tower Cranes on Your Site',
+        ctaDesc: 'Inspect BuildSphere’s owned luffing crane specifications and ISO 45001 safety charters.',
+        related: ['solaris-metro-topping-out', 'rooftop-microgrids']
+      },
+      'polymer-sma-paving': {
+        cat: 'ENGINEERING INNOVATIONS',
+        title: 'Polymer-Modified SMA Paving for High-Axle Freight Corridors',
+        authorShort: 'Dr. Nadia Alverez, PhD (Materials Lab)',
+        date: 'August 05, 2026',
+        readTime: '6 Minutes',
+        img: 'assets/images/proj-highway.webp',
+        imgAlt: 'Automated highway paving corridor and multi-level expressway interchange',
+        capLeft: 'FIG 2.5 // 3D GNSS PAVER TELEMETRY',
+        capRight: '±2 MM CORRIDOR FLATNESS',
+        lead: 'Heavy port-connector expressways endure unrelenting tandem freight axle loads that rut conventional dense-graded asphalt wearing courses within five summers.',
+        h2a: '1. Stone-Matrix Aggregate Skeleton & SBS Elastomer Binder',
+        p1: 'Our road engineering group specifies gap-graded cubical basalt aggregate locked stone-on-stone within an SBS polymer-modified bitumen matrix stabilized with cellulose fibers—maximizing rutting shear resistance under 44-ton container trucks.',
+        quote: '“Paired with continuous infrared thermal screed bars, SBS stone-matrix asphalt delivered a 0.62 m/km International Roughness Index over 48 lane-kilometers.”',
+        h2b: '2. Total-Station Stringless Paving At 1,100 Tons/Hr',
+        p2: 'Eliminating physical stringlines beside live traffic lanes cuts setup delays in half while dual robotic total stations lock screed crossfall within ±2 millimeters continuously.',
+        bullets: [
+          ['25-Year Structural Horizon:', '3x longer fatigue interval over un-modified binders.'],
+          ['-4.5 dB Tire Noise Reduction:', 'Open-textured macro-void drainage improves wet-weather grip.'],
+          ['±2 mm Stringless Accuracy:', '3D terrain mesh synchronized directly to paver hydraulics.']
+        ],
+        h2c: '3. Closed-Loop Reclaimed Asphalt (RAP) Sustainability',
+        p3: 'Milled base layers from deteriorated arterial lanes are reprocessed through hot-mix rejuvenators into underlying binder courses, reducing virgin quarry haulage by 38%.',
+        stats: [
+          ['25 Yrs', 'Fatigue Horizon', 'SBS Polymer SMA Mix'],
+          ['±2 mm', '3D Screed Tolerance', 'Stringless RTK guidance'],
+          ['0.62', 'IRI Smoothness (m/km)', '48 lane-km verified']
+        ],
+        authorImg: 'assets/images/team-coo.webp',
+        authorName: 'Dr. Nadia Alverez, PhD, PE',
+        authorRole: 'Materials & Pavement Technology Lead at BuildSphere Global EPC',
+        ctaEyebrow: 'ARTERIAL ROAD INFRASTRUCTURE',
+        ctaTitle: 'Build High-Axle Freight Corridors With ±2mm Tolerance',
+        ctaDesc: 'Explore BuildSphere’s owned asphalt paving train and civil quarry capabilities.',
+        related: ['whitepaper-gnss-paving', 'balanced-cantilever-launching']
+      },
+      'rooftop-microgrids': {
+        cat: 'PROJECT UPDATES',
+        title: 'Commissioning 14MW Rooftop Microgrids Across Logistics Hubs',
+        authorShort: 'Elena Novak, RIBA (Clean Infrastructure)',
+        date: 'July 19, 2026',
+        readTime: '5 Minutes',
+        img: 'assets/images/proj-industrial.webp',
+        imgAlt: 'Clean-tech automated logistics campus with rooftop solar array',
+        capLeft: 'FIG 2.6 // TITAN INDUSTRIAL CAMPUS',
+        capRight: '14.2 MWP + BESS INTEGRATION',
+        lead: 'Hyperscale warehouses and cleanroom logistics centers can no longer treat power generation as a post-handover tenant add-on; primary steel roof geometry must accommodate multi-megawatt PV & battery buses natively.',
+        h2a: '1. Pre-Engineered Long-Span Purlin Solar Geometry',
+        p1: 'By incorporating solar racking ballast loads, DC conduit trays, and wind-uplift clips straight into BuildSphere’s primary Tekla structural steel models, rooftop 14.2 MWp arrays bolt onto finished deck seams with zero roof membrane penetrations.',
+        quote: '“Synchronizing clean-tech battery rooms with Tier-IV substations enabled uninterrupted fleet fast-charging and zero utility grid curtailment.”',
+        h2b: '2. Seamless Islanding & Heavy-Fleet DC Charging',
+        p2: 'Microgrid controllers transfer industrial automation lines onto utility-scale Lithium-Iron-Phosphate banks in under 8 milliseconds during regional transmission brownouts.',
+        bullets: [
+          ['14.2 MWp Bifacial PV Capacity:', 'Powers daytime robotic sorting & cold-chain compressors.'],
+          ['< 8 ms Microgrid Islanding:', 'Uninterrupted Tier-IV substation redundancy.'],
+          ['-18,400 tCO₂e Annual Offset:', 'Verified Net-Zero scope-2 operational certification.']
+        ],
+        h2c: '3. Scalable Blueprint for Next-Generation Industrial Parks',
+        p3: 'Every new industrial cleanroom facility broke ground by BuildSphere now ships pre-wired for bi-directional megawatt truck docks.',
+        stats: [
+          ['14.2 MWp', 'Solar Capacity', 'Standing-seam zero leak'],
+          ['Tier IV', 'Substation Uptime', 'Dual-feed BESS islanding'],
+          ['-18,400t', 'Annual Carbon Saved', 'Operational Net-Zero']
+        ],
+        authorImg: 'assets/images/team-chief.webp',
+        authorName: 'Elena Novak, RIBA, LEED AP',
+        authorRole: 'Clean Infrastructure Integration Lead at BuildSphere Global EPC',
+        ctaEyebrow: 'CLEAN INDUSTRIAL INFRASTRUCTURE',
+        ctaTitle: 'Integrate Turnkey Microgrids Into Your Next Campus',
+        ctaDesc: 'Request combined steel-shell + Tier-IV solar microgrid EPC estimating benchmarks.',
+        related: ['slag-blended-concrete', 'lod400-bim-strain-sensors']
+      },
+      'whitepaper-seismic-outrigger': {
+        cat: 'WHITEPAPER // MONOGRAPH 01',
+        title: 'Seismic Outrigger Damping & Tuned Liquid Sloshing Benchmarks',
+        authorShort: 'Marcus Vance, PE, SE (Structural Research)',
+        date: 'October 2026',
+        readTime: '11 Minutes',
+        img: 'assets/images/proj-commercial.webp',
+        imgAlt: 'Supertall commercial skyscraper structural facade under seismic modeling',
+        capLeft: 'DOI-BS-2026-01 // STRUCTURAL DYNAMICS',
+        capRight: '62-STORY SUPERTALL BENCHMARK',
+        lead: 'This peer-reviewed computational monograph evaluates dual structural lateral systems across 62-story towers in high-seismic Zones 4 boundaries.',
+        h2a: '1. Steel Belt Outrigger Trusses vs. Roof Sloshing Tanks',
+        p1: 'Wind-tunnel aeroelastic testing demonstrates how pairing mega-column outrigger trusses at mechanical levels 24 and 46 with roof tuned liquid sloshing dampers cuts peak occupant acceleration perceivability by 28.4%.',
+        quote: '“Coupling viscoelastic outrigger dampers directly between central 85 MPa slip cores and perimeter composite columns shaved 1,850 tons from total foundation overturning demand.”',
+        h2b: '2. Fiber-Optic Modal Verification Post-Topping Out',
+        p2: 'Ambient vibration tests verify first- and second-mode natural sway periods align within 2.5% of nonlinear finite-element predictions.',
+        bullets: [
+          ['-28.4% Peak Lateral Acceleration:', 'Exceeds strict ISO 10137 occupant comfort bands.'],
+          ['1,850 Tons Piling Load Reduced:', 'Direct savings in rock-socket caisson depth.'],
+          ['62-Story Instrumented Reference:', 'Full wind-tunnel & modal datasets included.']
+        ],
+        h2c: '3. Design Guidance for Mixed-Use Podium Towers',
+        p3: 'Recommendations detail damper fluid baffling layouts doubling cleanly as secondary roof fire-suppression reserves.',
+        stats: [
+          ['-28.4%', 'Peak Drift Reduction', 'Wind-tunnel validated'],
+          ['62 Floors', 'Structural Benchmark', 'High seismic Zone 4'],
+          ['1,850 MT', 'Foundation Relief', 'Outrigger coupling']
+        ],
+        authorImg: 'assets/images/team-ceo.webp',
+        authorName: 'Marcus Vance, PE, SE',
+        authorRole: 'Chief Executive & Principal Structural Engineer at BuildSphere',
+        ctaEyebrow: 'MONOGRAPH 01 // FULL DATASET',
+        ctaTitle: 'Apply Damped Outrigger Engineering to Tall Projects',
+        ctaDesc: 'Schedule a wind-tunnel and lateral framing consultation with BuildSphere structural leads.',
+        related: ['lod400-bim-strain-sensors', 'whitepaper-marine-caisson']
+      },
+      'whitepaper-marine-caisson': {
+        cat: 'WHITEPAPER // MONOGRAPH 02',
+        title: 'Marine Caisson Durability & 120-Year Chloride Barrier Modeling',
+        authorShort: 'Dr. Nadia Alverez, PhD (Materials Research)',
+        date: 'September 2026',
+        readTime: '9 Minutes',
+        img: 'assets/images/blog-rebar.webp',
+        imgAlt: 'Marine reinforced concrete foundation slab curing test',
+        capLeft: 'DOI-BS-2026-02 // MATERIALS SCIENCE',
+        capRight: '120-YEAR SERVICE MANDATE',
+        lead: 'Public estuarine crossings and offshore energy intake conduits face severe splash-zone chloride penetration requiring Fick’s second-law service life calibration.',
+        h2a: '1. Tertiary Blend Tortuosity & Silica Pore Refinement',
+        p1: 'Combining Portland cement with 35% slag and 7% amorphous silica fume drops apparent chloride diffusion coefficients an order of magnitude below standard OPC bridge mixes.',
+        quote: '“Accelerated immersion profiles over 365 days confirm reinforcing steel remains well below initiation chloride concentrations through year 120.”',
+        h2b: '2. Epoxy-Coated vs. Stainless Duplex Splash Bars',
+        p2: 'Life-cycle cost modeling shows targeted duplex stainless stirrups strictly within tidal splash elevations achieve century resilience at a fraction of full-pier stainless tonnage.',
+        bullets: [
+          ['120-Year Design Threshold:', 'Meets AASHTO & Eurocode XS3 marine exposure tiers.'],
+          ['85 MPa Silica Matrix:', 'Dense pore blocking against tidal sulfate salts.'],
+          ['-34% Embodied Carbon Mix:', 'Outperforms pure OPC both environmentally and chemically.']
+        ],
+        h2c: '3. Field Quality Control & Rapid Migration Testing',
+        p3: 'Batching telemetry enforces strict water-cementitious ratio caps (<= 0.34) at the mobile barge concrete mixer prior to boom transfer.',
+        stats: [
+          ['120 Yrs', 'Calculated Service Life', 'Fickian diffusion model'],
+          ['85 MPa', 'Matrix Strength', 'XS3 Marine exposure'],
+          ['< 450 C', 'Charge Passed', 'ASTM C1202 rating']
+        ],
+        authorImg: 'assets/images/team-coo.webp',
+        authorName: 'Dr. Nadia Alverez, PhD, PE',
+        authorRole: 'Director of Geotechnics & Materials Research at BuildSphere Global EPC',
+        ctaEyebrow: 'MONOGRAPH 02 // MARINE LAB',
+        ctaTitle: 'Engineer Century-Scale Maritime & Hydro Assets',
+        ctaDesc: 'Collaborate with our coastal materials directors for tidal durability guarantees.',
+        related: ['slag-blended-concrete', 'whitepaper-gnss-paving']
+      },
+      'whitepaper-gnss-paving': {
+        cat: 'WHITEPAPER // MONOGRAPH 03',
+        title: '3D GNSS Paving Uniformity Across 48 Lane-Kilometers of SMA',
+        authorShort: 'Dr. Nadia Alverez, PhD (Pavement Systems)',
+        date: 'August 2026',
+        readTime: '10 Minutes',
+        img: 'assets/images/equip-paver.webp',
+        imgAlt: 'Automated wide-screed highway paver laying smooth expressway asphalt',
+        capLeft: 'DOI-BS-2026-03 // ROAD AUTOMATION',
+        capRight: '0.62 M/KM IRI TELEMETRY',
+        lead: 'Quantifying real-world ride smoothness, thermal segregation variance, and nuclear gauge compaction uniformity when paving expressway interchanges using robotic total stations.',
+        h2a: '1. Thermal Infrared Mat Bars Eliminating Cold Streaks',
+        p1: 'Every wide-screed asphalt paver integrates a transom infrared camera scanning 4,000 points across each freshly laid lane width to catch haul-truck temperature drops before steel drum rollers finish compaction.',
+        quote: '“Real-time 3D hydraulic leveling locked longitudinal smoothness at 0.62 m/km IRI across 48 continuous lane-kilometers—earning maximum DOT riding quality incentives.”',
+        h2b: '2. Millimeter Robotic Total Station vs. Standalone GPS',
+        p2: 'Fusing dual optical robotic total stations every 200 meters with mast-mounted slope sensors removes vertical satellite altitude drift during highway bridge approaches.',
+        bullets: [
+          ['0.62 m/km Mean IRI Score:', 'Surpasses tier-one expressway riding specifications.'],
+          ['±2 mm Elevation Repeatability:', 'Zero manual wire stringlines needed along live corridors.'],
+          ['99.1% Target Density Uniformity:', 'Roller telemetry maps every compaction pass automatically.']
+        ],
+        h2c: '3. Full Digital As-Built Pavement Twin',
+        p3: 'Highway agencies inherit geo-tagged asphalt thickness, density, and binder temperatures meter-by-meter for long-term maintenance planning.',
+        stats: [
+          ['0.62', 'IRI Smoothness (m/km)', '48 lane-km audit'],
+          ['±2 mm', '3D Vertical Lock', 'Robotic total station'],
+          ['99.1%', 'Compaction Uniformity', 'Infrared + roller sync']
+        ],
+        authorImg: 'assets/images/team-coo.webp',
+        authorName: 'Dr. Nadia Alverez, PhD, PE',
+        authorRole: 'Materials & Pavement Technology Lead at BuildSphere Global EPC',
+        ctaEyebrow: 'MONOGRAPH 03 // MOBILITY LAB',
+        ctaTitle: 'Commission Automated Expressways & Airport Runways',
+        ctaDesc: 'Review BuildSphere’s stringless paving fleet telemetry and aggregate quality standards.',
+        related: ['polymer-sma-paving', 'balanced-cantilever-launching']
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get('slug');
+    const post = (slug && posts[slug]) ? posts[slug] : posts['lod400-bim-strain-sensors'];
+
+    document.title = `${post.title} — BuildSphere Technical Journal`;
+
+    const bannerImg = document.getElementById('bd-banner-img');
+    const catEl = document.getElementById('bd-cat');
+    const titleEl = document.getElementById('bd-title');
+    const metaEl = document.getElementById('bd-meta');
+    const plateImg = document.getElementById('bd-plate-img');
+    const capLeft = document.getElementById('bd-cap-left');
+    const capRight = document.getElementById('bd-cap-right');
+    const statsEl = document.getElementById('bd-stats');
+    const authorImg = document.getElementById('bd-author-img');
+    const authorName = document.getElementById('bd-author-name');
+    const authorRole = document.getElementById('bd-author-role');
+    const relatedEl = document.getElementById('bd-related-grid');
+    const ctaEyebrow = document.getElementById('bd-cta-eyebrow');
+    const ctaTitle = document.getElementById('bd-cta-title');
+    const ctaDesc = document.getElementById('bd-cta-desc');
+
+    if (bannerImg) { bannerImg.src = post.img; bannerImg.alt = post.imgAlt; }
+    if (catEl) catEl.textContent = post.cat;
+    if (titleEl) titleEl.textContent = post.title;
+    if (metaEl) {
+      metaEl.innerHTML = `<span><strong>Author:</strong> ${post.authorShort}</span><span><strong>Published:</strong> ${post.date}</span><span><strong>Reading Time:</strong> ${post.readTime}</span>`;
+    }
+    if (plateImg) { plateImg.src = post.img; plateImg.alt = post.imgAlt; }
+    if (capLeft) capLeft.textContent = post.capLeft;
+    if (capRight) capRight.textContent = post.capRight;
+
+    const bulletHtml = post.bullets.map(([head, body]) => (
+      `<li><span class="spec-list__icon">&#10003;</span><span><strong>${head}</strong> ${body}</span></li>`
+    )).join('');
+
+    proseEl.innerHTML = `
+      <p class="lead-text" style="color:var(--text-primary);">${post.lead}</p>
+      <h2>${post.h2a}</h2>
+      <p>${post.p1}</p>
+      <blockquote>${post.quote}</blockquote>
+      <h2>${post.h2b}</h2>
+      <p>${post.p2}</p>
+      <h3>Key Measured Field Benchmarks</h3>
+      <ul class="spec-list" style="margin-block:1.25rem 2rem;">${bulletHtml}</ul>
+      <h2>${post.h2c}</h2>
+      <p>${post.p3}</p>
+    `;
+
+    if (statsEl) {
+      statsEl.innerHTML = post.stats.map(([num, lbl, sub]) => (
+        `<div class="stat-box"><div class="stat-box__num">${num}</div><div class="stat-box__label">${lbl}</div><div class="stat-box__sub">${sub}</div></div>`
+      )).join('');
+    }
+
+    if (authorImg) { authorImg.src = post.authorImg; authorImg.alt = `${post.authorName} portrait`; }
+    if (authorName) authorName.textContent = post.authorName;
+    if (authorRole) authorRole.textContent = post.authorRole;
+
+    if (relatedEl && Array.isArray(post.related)) {
+      relatedEl.innerHTML = post.related.map((relSlug) => {
+        const rel = posts[relSlug];
+        if (!rel) return '';
+        return `
+          <article class="card">
+            <div class="card__media"><img src="${rel.img}" alt="${rel.imgAlt}" loading="lazy"></div>
+            <div class="card__body">
+              <span class="tech-code">${rel.cat}</span>
+              <h3 class="heading-sm">${rel.title}</h3>
+              <a href="blog-details.html?slug=${relSlug}" class="text-link">Read Article &rarr;</a>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    if (ctaEyebrow) ctaEyebrow.textContent = post.ctaEyebrow;
+    if (ctaTitle) ctaTitle.textContent = post.ctaTitle;
+    if (ctaDesc) ctaDesc.textContent = post.ctaDesc;
   }
 
   /* ========================================================================

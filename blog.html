@@ -133,221 +133,310 @@
       </div>
     </section>
 
+    <!-- 2. Featured Research Lead Showcase -->
     <section class="section">
       <div class="container">
-        <!-- Featured Article Lead -->
-          <article class="card grid grid-asymmetric reveal" style="padding:0;overflow:hidden;">
-            <div style="aspect-ratio:16/10;overflow:hidden;height:100%;">
-              <img src="assets/images/blog-bim.webp" alt="LOD-400 BIM Structural Twin"
-                style="width:100%;height:100%;object-fit:cover;">
+        <div class="section-header section-header--center">
+          <div class="section-header__intro">
+            <span class="eyebrow">FEATURED RESEARCH</span>
+            <h2 class="display-lg">Executive Technical Lead Report</h2>
+            <p>Field telemetry findings from our 45-story Veridian Sovereign Tower core instrumentation and Bayfront composite truss deployments.</p>
+          </div>
+        </div>
+
+        <article class="blog-featured reveal">
+          <div class="blog-featured__media">
+            <img src="assets/images/blog-bim.webp" alt="LOD-400 BIM Structural Twin" loading="eager">
+            <div class="blog-featured__hud">
+              <span>TELEMETRY VERIFIED // VERIDIAN CORE</span>
+              <strong>-31% COST VARIANCE</strong>
             </div>
-            <div style="padding:clamp(1.75rem,3vw,2.75rem);display:flex;flex-direction:column;gap:1rem;">
-              <span class="tag tag--amber">FEATURED RESEARCH // NOV 2026</span>
-              <h2 class="heading-lg">How LOD-400 BIM &amp; Embedded Strain Sensors Cut Tower Overruns by 31%</h2>
-              <p class="card__text">A technical field breakdown of BuildSphere's digital twin execution across the
-                45-story Veridian Sovereign Tower and Bayfront bridge trusses.</p>
-              <div class="card__meta"><span>By Elena Novak, RIBA</span><span>7 Min Read</span></div>
-              <div style="margin-top:0.5rem;">
-                <a href="blog-details.html" class="btn btn--primary">Read Full Technical Paper</a>
-              </div>
+          </div>
+          <div class="blog-featured__body">
+            <div class="blog-featured__top">
+              <span class="tag tag--amber">FEATURED PAPER // NOV 2026</span>
+              <span class="tech-code" style="color:var(--text-accent);">DOI-BS-2026-00</span>
             </div>
-          </article>
+            <div>
+              <h3 class="heading-lg" style="margin-bottom:0.65rem;">How LOD-400 BIM &amp; Embedded Strain Sensors Cut Tower Overruns by 31%</h3>
+              <p class="card__text">A technical field breakdown detailing how BuildSphere synchronized prefabricated structural rebar cages with live wireless curing gauges across high-wind high-rise pours.</p>
+            </div>
+            <div class="blog-featured__kpis">
+              <div class="blog-featured__kpi"><strong>-31%</strong><span>Rework Overrun Cut</span></div>
+              <div class="blog-featured__kpi"><strong>LOD 400</strong><span>Fabrication Model</span></div>
+              <div class="blog-featured__kpi"><strong>45 Floors</strong><span>Live Strain Sensors</span></div>
+            </div>
+            <div class="blog-featured__foot">
+              <div class="card__meta" style="margin:0;"><span>By Elena Novak, RIBA</span><span>7 Min Read</span></div>
+              <a href="blog-details.html?slug=lod400-bim-strain-sensors" class="btn btn--primary">Read Full Technical Paper</a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
     <!-- 3. Filterable Engineering Articles Grid -->
     <section class="section section--alt">
       <div class="container">
-        <div class="filter-bar">
-          <div class="filter-pills">
-            <button type="button" class="filter-btn is-active" data-blog-filter="all">All Articles</button>
-            <button type="button" class="filter-btn" data-blog-filter="engineering">Engineering Innovations</button>
-            <button type="button" class="filter-btn" data-blog-filter="materials">Low-Carbon Materials</button>
-            <button type="button" class="filter-btn" data-blog-filter="updates">Project Updates</button>
-            <button type="button" class="filter-btn" data-blog-filter="safety">Safety &amp; Policy</button>
+        <div class="section-header section-header--center">
+          <div class="section-header__intro">
+            <span class="eyebrow">FIELD REPORTS &amp; INSIGHTS</span>
+            <h2 class="display-lg">Engineering Publications &amp; Technical Dispatches</h2>
+            <p>Filter peer-reviewed construction logs spanning low-carbon concrete testing, automated gantry launches, and smart site telemetry.</p>
           </div>
-          <input type="search" id="blog-search" class="form-control" placeholder="Search insights..."
-            aria-label="Search blog articles" style="width:230px;padding:0.5rem 0.85rem;">
         </div>
 
-        <div class="grid grid-3" id="blog-grid">
-          <article class="card reveal" data-blog-cat="materials">
-            <div class="card__media">
-              <img src="assets/images/blog-rebar.webp" alt="Structural rebar mat placement in fresh low-carbon concrete"
-                loading="lazy">
-              <span class="card__badge">Materials</span>
+        <div class="filter-bar filter-bar--projects">
+          <div class="filter-pills" role="group" aria-label="Filter Technical Articles">
+            <button type="button" class="filter-btn is-active" data-blog-filter="all" aria-pressed="true">All Articles</button>
+            <button type="button" class="filter-btn" data-blog-filter="engineering" aria-pressed="false">Engineering Innovations</button>
+            <button type="button" class="filter-btn" data-blog-filter="materials" aria-pressed="false">Low-Carbon Materials</button>
+            <button type="button" class="filter-btn" data-blog-filter="updates" aria-pressed="false">Project Updates</button>
+            <button type="button" class="filter-btn" data-blog-filter="safety" aria-pressed="false">Safety &amp; Policy</button>
+          </div>
+          <div class="filter-bar__tools">
+            <input type="search" id="blog-search" class="form-control filter-bar__search" placeholder="Search insights..."
+              aria-label="Search blog articles">
+            <span class="filter-bar__count" id="blog-count">Showing 6 of 6 Dispatches</span>
+          </div>
+        </div>
+
+        <div class="blog-grid-pro" id="blog-grid">
+          <article class="blog-card-pro reveal" data-blog-cat="materials">
+            <div class="blog-card-pro__media">
+              <img src="assets/images/blog-rebar.webp" alt="Structural rebar mat placement in fresh low-carbon concrete" loading="lazy">
+              <span class="blog-card-pro__cat">Materials</span>
+              <span class="blog-card-pro__ref">TR-01</span>
             </div>
-            <div class="card__body">
-              <div class="card__meta"><span>Oct 18, 2026</span><span>6 Min Read</span></div>
-              <h2 class="card__title">Slag-Blended 85 MPa Concrete in Marine Caisson Foundations</h2>
-              <p class="card__text">Field test data proving 34% embodied carbon reductions alongside superior
-                chloride-ion resistance in estuary bridge piers.</p>
-              <div class="card__footer"><a href="blog-details.html" class="text-link">Read Article &rarr;</a></div>
+            <div class="blog-card-pro__body">
+              <div class="blog-card-pro__meta"><span>Oct 18, 2026</span><span>6 Min Read</span></div>
+              <h3 class="blog-card-pro__title"><a href="blog-details.html?slug=slag-blended-concrete">Slag-Blended 85 MPa Concrete in Marine Caisson Foundations</a></h3>
+              <p class="blog-card-pro__desc">Field test data proving 34% embodied carbon reductions alongside superior chloride-ion resistance in estuary bridge piers.</p>
+              <div class="blog-card-pro__foot">
+                <a href="blog-details.html?slug=slag-blended-concrete" class="blog-card-pro__link">Read Full Dispatch &rarr;</a>
+                <span class="tech-code" style="font-size:0.65rem;color:var(--text-muted);">CO₂ -34%</span>
+              </div>
             </div>
           </article>
 
-          <article class="card reveal reveal--delay-1" data-blog-cat="engineering">
-            <div class="card__media">
-              <img src="assets/images/blog-modular.webp" alt="Prefabricated bridge steel box girder erection over river"
-                loading="lazy">
-              <span class="card__badge">Engineering</span>
+          <article class="blog-card-pro reveal reveal--delay-1" data-blog-cat="engineering">
+            <div class="blog-card-pro__media">
+              <img src="assets/images/blog-modular.webp" alt="Prefabricated bridge steel box girder erection over river" loading="lazy">
+              <span class="blog-card-pro__cat">Engineering</span>
+              <span class="blog-card-pro__ref">TR-02</span>
             </div>
-            <div class="card__body">
-              <div class="card__meta"><span>Sep 29, 2026</span><span>8 Min Read</span></div>
-              <h2 class="card__title">Balanced-Cantilever Launching Without Disrupting Shipping Lanes</h2>
-              <p class="card__text">Engineering tolerances behind launching 420-ton match-cast composite segments 55
-                meters above active river traffic.</p>
-              <div class="card__footer"><a href="blog-details.html" class="text-link">Read Article &rarr;</a></div>
-            </div>
-          </article>
-
-          <article class="card reveal reveal--delay-2" data-blog-cat="updates">
-            <div class="card__media">
-              <img src="assets/images/proj-metro.webp" alt="Solaris Intermodal Metro Terminal vaulted steel roof"
-                loading="lazy">
-              <span class="card__badge">Project Update</span>
-            </div>
-            <div class="card__body">
-              <div class="card__meta"><span>Sep 12, 2026</span><span>5 Min Read</span></div>
-              <h2 class="card__title">Solaris Metro Terminal Vaulted Canopy Achieves Structural Topping-Out</h2>
-              <p class="card__text">Our transit division completes the 84-meter clear-span steel diagrid shell on
-                schedule above three active metro bores.</p>
-              <div class="card__footer"><a href="blog-details.html" class="text-link">Read Article &rarr;</a></div>
+            <div class="blog-card-pro__body">
+              <div class="blog-card-pro__meta"><span>Sep 29, 2026</span><span>8 Min Read</span></div>
+              <h3 class="blog-card-pro__title"><a href="blog-details.html?slug=balanced-cantilever-launching">Balanced-Cantilever Launching Without Disrupting Shipping Lanes</a></h3>
+              <p class="blog-card-pro__desc">Engineering tolerances behind launching 420-ton match-cast composite segments 55 meters above active river traffic.</p>
+              <div class="blog-card-pro__foot">
+                <a href="blog-details.html?slug=balanced-cantilever-launching" class="blog-card-pro__link">Read Full Dispatch &rarr;</a>
+                <span class="tech-code" style="font-size:0.65rem;color:var(--text-muted);">420T SPAN</span>
+              </div>
             </div>
           </article>
 
-          <article class="card reveal" data-blog-cat="safety">
-            <div class="card__media">
-              <img src="assets/images/equip-crane.webp" alt="Tower crane anti-collision telemetry monitoring"
-                loading="lazy">
-              <span class="card__badge">Safety</span>
+          <article class="blog-card-pro reveal reveal--delay-2" data-blog-cat="updates">
+            <div class="blog-card-pro__media">
+              <img src="assets/images/proj-metro.webp" alt="Solaris Intermodal Metro Terminal vaulted steel roof" loading="lazy">
+              <span class="blog-card-pro__cat">Project Update</span>
+              <span class="blog-card-pro__ref">TR-03</span>
             </div>
-            <div class="card__body">
-              <div class="card__meta"><span>Aug 24, 2026</span><span>4 Min Read</span></div>
-              <h2 class="card__title">Reaching 14 Million Safe Work-Hours With Radar Crane Telemetry</h2>
-              <p class="card__text">How automated wind-envelope alerts and anti-collision crane interlocks transformed
-                safety on dense downtown high-rises.</p>
-              <div class="card__footer"><a href="blog-details.html" class="text-link">Read Article &rarr;</a></div>
-            </div>
-          </article>
-
-          <article class="card reveal reveal--delay-1" data-blog-cat="engineering">
-            <div class="card__media">
-              <img src="assets/images/proj-highway.webp" alt="3D GPS highway grading and expressway interchange"
-                loading="lazy">
-              <span class="card__badge">Mobility</span>
-            </div>
-            <div class="card__body">
-              <div class="card__meta"><span>Aug 05, 2026</span><span>6 Min Read</span></div>
-              <h2 class="card__title">Polymer-Modified SMA Paving for High-Axle Freight Corridors</h2>
-              <p class="card__text">Extending expressway wearing-course fatigue intervals to 25 years using thermal
-                infrared screed verification.</p>
-              <div class="card__footer"><a href="blog-details.html" class="text-link">Read Article &rarr;</a></div>
+            <div class="blog-card-pro__body">
+              <div class="blog-card-pro__meta"><span>Sep 12, 2026</span><span>5 Min Read</span></div>
+              <h3 class="blog-card-pro__title"><a href="blog-details.html?slug=solaris-metro-topping-out">Solaris Metro Terminal Vaulted Canopy Achieves Topping-Out</a></h3>
+              <p class="blog-card-pro__desc">Our transit division completes the 84-meter clear-span steel diagrid shell on schedule above three active metro bores.</p>
+              <div class="blog-card-pro__foot">
+                <a href="blog-details.html?slug=solaris-metro-topping-out" class="blog-card-pro__link">Read Full Dispatch &rarr;</a>
+                <span class="tech-code" style="font-size:0.65rem;color:var(--text-muted);">84M VAULT</span>
+              </div>
             </div>
           </article>
 
-          <article class="card reveal reveal--delay-2" data-blog-cat="updates">
-            <div class="card__media">
-              <img src="assets/images/proj-industrial.webp" alt="Titan Clean-Tech Industrial Hub solar microgrid"
-                loading="lazy">
-              <span class="card__badge">Clean-Tech</span>
+          <article class="blog-card-pro reveal" data-blog-cat="safety">
+            <div class="blog-card-pro__media">
+              <img src="assets/images/equip-crane.webp" alt="Tower crane anti-collision telemetry monitoring" loading="lazy">
+              <span class="blog-card-pro__cat">Safety</span>
+              <span class="blog-card-pro__ref">TR-04</span>
             </div>
-            <div class="card__body">
-              <div class="card__meta"><span>Jul 19, 2026</span><span>5 Min Read</span></div>
-              <h2 class="card__title">Commissioning 14MW Rooftop Microgrids Across Logistics Campuses</h2>
-              <p class="card__text">Integrating battery storage and megawatt heavy-fleet charging directly into
-                industrial long-span roof trusses.</p>
-              <div class="card__footer"><a href="blog-details.html" class="text-link">Read Article &rarr;</a></div>
+            <div class="blog-card-pro__body">
+              <div class="blog-card-pro__meta"><span>Aug 24, 2026</span><span>4 Min Read</span></div>
+              <h3 class="blog-card-pro__title"><a href="blog-details.html?slug=radar-crane-telemetry">Reaching 14 Million Safe Work-Hours With Radar Crane Telemetry</a></h3>
+              <p class="blog-card-pro__desc">How automated wind-envelope alerts and anti-collision crane interlocks transformed safety on dense downtown high-rises.</p>
+              <div class="blog-card-pro__foot">
+                <a href="blog-details.html?slug=radar-crane-telemetry" class="blog-card-pro__link">Read Full Dispatch &rarr;</a>
+                <span class="tech-code" style="font-size:0.65rem;color:var(--text-muted);">ZERO LTI</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="blog-card-pro reveal reveal--delay-1" data-blog-cat="engineering">
+            <div class="blog-card-pro__media">
+              <img src="assets/images/proj-highway.webp" alt="3D GPS highway grading and expressway interchange" loading="lazy">
+              <span class="blog-card-pro__cat">Mobility</span>
+              <span class="blog-card-pro__ref">TR-05</span>
+            </div>
+            <div class="blog-card-pro__body">
+              <div class="blog-card-pro__meta"><span>Aug 05, 2026</span><span>6 Min Read</span></div>
+              <h3 class="blog-card-pro__title"><a href="blog-details.html?slug=polymer-sma-paving">Polymer-Modified SMA Paving for High-Axle Freight Corridors</a></h3>
+              <p class="blog-card-pro__desc">Extending expressway wearing-course fatigue intervals to 25 years using thermal infrared screed verification.</p>
+              <div class="blog-card-pro__foot">
+                <a href="blog-details.html?slug=polymer-sma-paving" class="blog-card-pro__link">Read Full Dispatch &rarr;</a>
+                <span class="tech-code" style="font-size:0.65rem;color:var(--text-muted);">&plusmn;2MM 3D</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="blog-card-pro reveal reveal--delay-2" data-blog-cat="updates">
+            <div class="blog-card-pro__media">
+              <img src="assets/images/proj-industrial.webp" alt="Titan Clean-Tech Industrial Hub solar microgrid" loading="lazy">
+              <span class="blog-card-pro__cat">Clean-Tech</span>
+              <span class="blog-card-pro__ref">TR-06</span>
+            </div>
+            <div class="blog-card-pro__body">
+              <div class="blog-card-pro__meta"><span>Jul 19, 2026</span><span>5 Min Read</span></div>
+              <h3 class="blog-card-pro__title"><a href="blog-details.html?slug=rooftop-microgrids">Commissioning 14MW Rooftop Microgrids Across Logistics Hubs</a></h3>
+              <p class="blog-card-pro__desc">Integrating battery storage and megawatt heavy-fleet charging directly into industrial long-span roof trusses.</p>
+              <div class="blog-card-pro__foot">
+                <a href="blog-details.html?slug=rooftop-microgrids" class="blog-card-pro__link">Read Full Dispatch &rarr;</a>
+                <span class="tech-code" style="font-size:0.65rem;color:var(--text-muted);">14.2 MWP</span>
+              </div>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 4. Technical Whitepaper Series -->
+    <!-- 4. Technical Whitepaper Series (Interactive Animated Vault) -->
     <section class="section section--dark">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header section-header--center">
           <div class="section-header__intro">
             <span class="eyebrow eyebrow--light">RESEARCH PUBLICATIONS</span>
             <h2 class="display-lg">BuildSphere Engineering Whitepaper Series</h2>
+            <p>Inspect peer-reviewed structural monographs covering tall-building outrigger damping, estuarine concrete durability, and automated pavement geometry.</p>
           </div>
         </div>
-        <div class="grid grid-3">
-          <div class="card"
-            style="background:rgba(255,255,255,0.03);border-color:var(--border-on-dark);padding:1.65rem;">
-            <span class="tag tag--amber">MONOGRAPH 01</span>
-            <h3 class="heading-sm" style="margin-block:0.75rem;color:#F6F4EF;">Seismic Outrigger Damping</h3>
-            <p style="color:#AEB5B9;font-size:0.9rem;">Comparative dynamic modeling of belt trusses vs. tuned liquid
-              sloshing dampers.</p>
-          </div>
-          <div class="card"
-            style="background:rgba(255,255,255,0.03);border-color:var(--border-on-dark);padding:1.65rem;">
-            <span class="tag tag--amber">MONOGRAPH 02</span>
-            <h3 class="heading-sm" style="margin-block:0.75rem;color:#F6F4EF;">Marine Caisson Durability</h3>
-            <p style="color:#AEB5B9;font-size:0.9rem;">120-year corrosion barrier modeling in brackish estuary
-              environments.</p>
-          </div>
-          <div class="card"
-            style="background:rgba(255,255,255,0.03);border-color:var(--border-on-dark);padding:1.65rem;">
-            <span class="tag tag--amber">MONOGRAPH 03</span>
-            <h3 class="heading-sm" style="margin-block:0.75rem;color:#F6F4EF;">3D GNSS Paving Uniformity</h3>
-            <p style="color:#AEB5B9;font-size:0.9rem;">International Roughness Index telemetry across 48 lane-kilometers
-              of SMA highways.</p>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- 5. Editorial Contributors -->
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-header__intro">
-            <span class="eyebrow">EDITORIAL BOARD</span>
-            <h2 class="display-lg">Chartered Directors Authoring Our Research</h2>
+        <div id="whitepaper-vault" class="whitepaper-shell reveal">
+          <div class="whitepaper-grid" role="group" aria-label="Select Whitepaper Monograph">
+            <button type="button" class="whitepaper-card is-active" data-wp-idx="0" aria-pressed="true">
+              <span class="whitepaper-card__plot" aria-hidden="true">
+                <svg viewBox="0 0 260 60" fill="none">
+                  <line x1="10" y1="30" x2="250" y2="30" stroke="rgba(174,181,185,0.2)" stroke-width="1"/>
+                  <path d="M10 30 Q40 4 70 30 T130 30 T190 30 T250 30" stroke="rgba(123,179,212,0.55)" stroke-width="1.5" fill="none"/>
+                  <path class="wp-wave" d="M10 30 Q40 16 70 30 T130 30 T190 30 T250 30" stroke="#E69A32" stroke-width="2" fill="none"/>
+                  <circle class="wp-pulse" cx="130" cy="30" r="4.5" fill="#E69A32"/>
+                </svg>
+              </span>
+              <span class="whitepaper-card__head">
+                <span class="whitepaper-card__code">MONOGRAPH 01 // SEISMIC</span>
+                <span class="tech-code" style="font-size:0.65rem;color:#AEB5B9;">WIND TUNNEL</span>
+              </span>
+              <span class="whitepaper-card__title">Seismic Outrigger Damping</span>
+              <span class="whitepaper-card__desc">Comparative dynamic modeling of belt trusses vs. tuned liquid sloshing dampers in supertall cores.</span>
+              <span class="whitepaper-card__kpis">
+                <span class="whitepaper-card__kpi"><strong>-28.4%</strong><span>Peak Drift Cut</span></span>
+                <span class="whitepaper-card__kpi"><strong>62 Stories</strong><span>Test Benchmark</span></span>
+              </span>
+            </button>
+
+            <button type="button" class="whitepaper-card" data-wp-idx="1" aria-pressed="false">
+              <span class="whitepaper-card__plot" aria-hidden="true">
+                <svg viewBox="0 0 260 60" fill="none">
+                  <path d="M14 48 C65 14, 150 14, 246 42" stroke="#7BB3D4" stroke-width="1.8" class="wp-wave" fill="none"/>
+                  <path d="M14 52 L246 52" stroke="rgba(174,181,185,0.22)" stroke-width="1.2"/>
+                  <rect x="38" y="34" width="12" height="18" fill="rgba(230,154,50,0.45)"/>
+                  <rect x="86" y="25" width="12" height="27" fill="rgba(230,154,50,0.68)"/>
+                  <rect x="134" y="18" width="12" height="34" fill="#E69A32"/>
+                  <rect x="182" y="27" width="12" height="25" fill="rgba(75,181,136,0.75)"/>
+                  <circle class="wp-pulse" cx="140" cy="18" r="4" fill="#4BB588"/>
+                </svg>
+              </span>
+              <span class="whitepaper-card__head">
+                <span class="whitepaper-card__code">MONOGRAPH 02 // MARINE</span>
+                <span class="tech-code" style="font-size:0.65rem;color:#AEB5B9;">SILICA MIX</span>
+              </span>
+              <span class="whitepaper-card__title">Marine Caisson Durability</span>
+              <span class="whitepaper-card__desc">120-year chloride corrosion barrier modeling for brackish estuary piers and deep quay foundations.</span>
+              <span class="whitepaper-card__kpis">
+                <span class="whitepaper-card__kpi"><strong>120 Yrs</strong><span>Design Service Life</span></span>
+                <span class="whitepaper-card__kpi"><strong>85 MPa</strong><span>Crystalline Silica</span></span>
+              </span>
+            </button>
+
+            <button type="button" class="whitepaper-card" data-wp-idx="2" aria-pressed="false">
+              <span class="whitepaper-card__plot" aria-hidden="true">
+                <svg viewBox="0 0 260 60" fill="none">
+                  <line x1="12" y1="30" x2="248" y2="30" stroke="rgba(75,181,136,0.45)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <polyline class="wp-wave" points="12,33 52,27 92,31 132,29 172,30 212,28 248,30" stroke="#E69A32" stroke-width="2" fill="none"/>
+                  <circle class="wp-pulse" cx="212" cy="28" r="4" fill="#E69A32"/>
+                  <circle cx="92" cy="31" r="3" fill="#7BB3D4"/>
+                </svg>
+              </span>
+              <span class="whitepaper-card__head">
+                <span class="whitepaper-card__code">MONOGRAPH 03 // MOBILITY</span>
+                <span class="tech-code" style="font-size:0.65rem;color:#AEB5B9;">3D SCREED</span>
+              </span>
+              <span class="whitepaper-card__title">3D GNSS Paving Uniformity</span>
+              <span class="whitepaper-card__desc">International Roughness Index telemetry across 48 lane-kilometers of polymer-modified SMA highways.</span>
+              <span class="whitepaper-card__kpis">
+                <span class="whitepaper-card__kpi"><strong>0.62 m/km</strong><span>IRI Smoothness</span></span>
+                <span class="whitepaper-card__kpi"><strong>&plusmn;2 mm</strong><span>Automated Screed</span></span>
+              </span>
+            </button>
           </div>
-          <a href="about.html" class="text-link">Meet Full Leadership &rarr;</a>
-        </div>
-        <div class="grid grid-3">
-          <div class="card" style="padding:1.5rem;">
-            <h3 class="heading-sm">Marcus Vance, PE, SE</h3>
-            <div class="tech-code" style="color:var(--text-accent);margin-block:0.35rem;">LONG-SPAN BRIDGES</div>
-            <p class="card__text">Published author of 14 peer-reviewed bridge erection papers and Chief Executive of
-              BuildSphere.</p>
-          </div>
-          <div class="card" style="padding:1.5rem;">
-            <h3 class="heading-sm">Dr. Nadia Alverez, PhD</h3>
-            <div class="tech-code" style="color:var(--text-accent);margin-block:0.35rem;">GEOTECHNICS &amp; MATERIALS
+
+          <div class="whitepaper-dossier" aria-live="polite">
+            <div class="whitepaper-dossier__copy">
+              <span class="whitepaper-dossier__code" id="wp-dossier-code">MONOGRAPH 01 // DOI-BS-2026-01 // SEISMIC DYNAMICS</span>
+              <p class="whitepaper-dossier__text" id="wp-dossier-text">Wind-tunnel validated comparison proving tuned liquid sloshing dampers integrated cleanly into outrigger core storeys reduce peak acceleration drift by 28.4%.</p>
             </div>
-            <p class="card__text">Specializes in deep foundation seismic stability and slag-blended high-strength
-              concretes.</p>
-          </div>
-          <div class="card" style="padding:1.5rem;">
-            <h3 class="heading-sm">Elena Novak, RIBA</h3>
-            <div class="tech-code" style="color:var(--text-accent);margin-block:0.35rem;">DIGITAL TWINS &amp; BIM</div>
-            <p class="card__text">Leads ISO 19650 common data research and automated CNC structural steel fabrication.
-            </p>
+            <a id="wp-dossier-link" href="blog-details.html?slug=whitepaper-seismic-outrigger" class="btn btn--primary btn--sm">Read Whitepaper Brief &rarr;</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. Journal Briefing CTA -->
+    <!-- 5. Journal Briefing CTA (Split Layout with Technical Review Dossier) -->
     <section class="section section--alt">
       <div class="container">
-        <div class="cta-band">
+        <div class="cta-band cta-band--split reveal steel-gusset">
           <div class="cta-band__grid">
-            <div class="cta-band__text">
-              <span class="eyebrow eyebrow--light">REQUEST TECHNICAL BRIEFING</span>
-              <h2 class="display-lg">Discuss Engineering Innovation on Your Next Build</h2>
-              <p>Invite BuildSphere's technical specialists to review structural systems, green concrete options, or
-                crane logistics.</p>
+            <div>
+              <div class="cta-band__text">
+                <span class="eyebrow eyebrow--light">REQUEST TECHNICAL BRIEFING</span>
+                <h2 class="display-lg">Discuss Engineering Innovation on Your Next Build</h2>
+                <p>Invite BuildSphere's technical specialists to review structural framing systems, green low-clinker concrete mixes, or multi-crane logistics.</p>
+              </div>
+              <div class="btn-group" style="margin-top:1.75rem;">
+                <a href="request-quote.html" class="btn btn--primary btn--lg">Request Project Quote</a>
+                <a href="contact.html" class="btn btn--outline-light btn--lg">Speak With Directors</a>
+              </div>
             </div>
-            <div class="btn-group">
-              <a href="request-quote.html" class="btn btn--primary btn--lg">Request Project Quote</a>
-              <a href="contact.html" class="btn btn--outline-light btn--lg">Speak With Directors</a>
-            </div>
+
+            <aside class="cta-floating-card" aria-label="Technical Briefing Dossier">
+              <div class="cta-floating-card__head">
+                <span class="tech-code" style="color:var(--brand-amber);">ENGINEERING BRIEFING // SLA</span>
+                <span class="hero-command__live"><span class="hero-command__dot" aria-hidden="true"></span> DIRECT PE ACCESS</span>
+              </div>
+              <h3 class="heading-sm" style="color:#F8FAFC;">Private Structural &amp; Material Review</h3>
+              <ul class="cta-floating-card__list">
+                <li><span class="check">&#10003;</span><span>Low-clinker mix &amp; embodied CO₂ savings audit</span></li>
+                <li><span class="check">&#10003;</span><span>Seismic outrigger &amp; jump-form speed study</span></li>
+                <li><span class="check">&#10003;</span><span>Full whitepaper datasets &amp; DOI benchmarks</span></li>
+              </ul>
+              <div class="cta-floating-card__stats">
+                <div class="cta-floating-card__stat">
+                  <strong>14 Papers</strong>
+                  <span>Peer-Reviewed Research</span>
+                </div>
+                <div class="cta-floating-card__stat">
+                  <strong>48 Hours</strong>
+                  <span>Specialist Dispatch</span>
+                </div>
+              </div>
+            </aside>
           </div>
         </div>
       </div>

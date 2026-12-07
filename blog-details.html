@@ -122,13 +122,13 @@
   <main id="main-content">
     <section class="page-banner">
       <div class="page-banner__bg">
-        <img src="assets/images/blog-bim.webp" alt="LOD-400 BIM Structural Twin Interface">
+        <img id="bd-banner-img" src="assets/images/blog-bim.webp" alt="LOD-400 BIM Structural Twin Interface">
       </div>
       <div class="container">
         <div class="page-banner__content">
-          <span class="tag tag--amber" style="margin-bottom:0.85rem;">ENGINEERING INNOVATIONS</span>
-          <h1 class="display-lg">How LOD-400 BIM &amp; Embedded Strain Sensors Cut Tower Overruns by 31%</h1>
-          <div
+          <span class="tag tag--amber" id="bd-cat" style="margin-bottom:0.85rem;">ENGINEERING INNOVATIONS</span>
+          <h1 class="display-lg" id="bd-title">How LOD-400 BIM &amp; Embedded Strain Sensors Cut Tower Overruns by 31%</h1>
+          <div id="bd-meta"
             style="display:flex;flex-wrap:wrap;gap:1.5rem;margin-top:1.25rem;color:var(--brand-concrete);font-size:0.92rem;">
             <span><strong>Author:</strong> Elena Novak, RIBA (Director of BIM)</span>
             <span><strong>Published:</strong> November 14, 2026</span>
@@ -140,17 +140,20 @@
 
     <section class="section">
       <div class="container container--narrow" id="article-content">
+        <div style="margin-bottom:1.35rem;">
+          <a href="blog.html" class="text-link">&larr; Back to All Dispatches &amp; Whitepapers</a>
+        </div>
         <!-- Featured Article Plate -->
         <div class="arch-frame" style="margin-bottom:2.5rem;">
           <div class="arch-frame__img" style="aspect-ratio:16/9;">
-            <img src="assets/images/blog-bim.webp"
+            <img id="bd-plate-img" src="assets/images/blog-bim.webp"
               alt="3D Structural BIM model coordinating steel reinforcement and utility shafts">
           </div>
-          <div class="arch-frame__caption"><span>FIG 1.1 // ISO 19650 COMMON DATA ENVIRONMENT</span><span>VERIDIAN TOWER
+          <div class="arch-frame__caption"><span id="bd-cap-left">FIG 1.1 // ISO 19650 COMMON DATA ENVIRONMENT</span><span id="bd-cap-right">VERIDIAN TOWER
               DIGITAL TWIN</span></div>
         </div>
 
-        <article class="article-prose">
+        <article class="article-prose" id="bd-prose">
           <p class="lead-text" style="color:var(--text-primary);">
             Mega-projects rarely overrun schedules because concrete refuses to cure; they stall because field crews
             encounter unanticipated collisions between post-tensioning tendons, outrigger gussets, and mechanical risers
@@ -204,7 +207,7 @@
         <div class="container container--narrow">
           <span class="eyebrow">FIELD TELEMETRY METRICS</span>
           <h2 class="heading-lg" style="margin-bottom:1.5rem;">Measured Outcomes Across Active Flagships</h2>
-          <div class="stats-grid reveal" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+          <div class="stats-grid reveal" id="bd-stats" style="grid-template-columns:repeat(3,minmax(0,1fr));">
             <div class="stat-box">
               <div class="stat-box__num">31%</div>
               <div class="stat-box__label">Fewer Schedule Delays</div>
@@ -230,17 +233,17 @@
           <div class="card"
             style="padding:1.75rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.5rem;">
             <div style="display:flex;align-items:center;gap:1.15rem;">
-              <img src="assets/images/team-chief.webp" alt="Elena Novak portrait"
+              <img id="bd-author-img" src="assets/images/team-chief.webp" alt="Elena Novak portrait"
                 style="width:68px;height:68px;object-fit:cover;border-radius:2px;border:1px solid var(--brand-amber);">
               <div>
-                <h3 class="heading-sm">Elena Novak, RIBA, LEED AP</h3>
-                <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0.2rem;">Director of Design &amp; Digital
+                <h3 class="heading-sm" id="bd-author-name">Elena Novak, RIBA, LEED AP</h3>
+                <p id="bd-author-role" style="font-size:0.88rem;color:var(--text-muted);margin-top:0.2rem;">Director of Design &amp; Digital
                   Twins at BuildSphere Global EPC</p>
               </div>
             </div>
             <div class="btn-group">
               <button type="button" id="copy-article-link" class="btn btn--outline btn--sm">Copy Article Link</button>
-              <a href="request-quote.html" class="btn btn--primary btn--sm">Consult With BIM Team</a>
+              <a href="request-quote.html" class="btn btn--primary btn--sm">Consult Engineering Team</a>
             </div>
           </div>
         </div>
@@ -251,14 +254,14 @@
             <div class="container container--narrow">
               <span class="eyebrow">CONTINUE READING</span>
               <h2 class="heading-lg" style="margin-bottom:1.5rem;">Related Technical Briefings</h2>
-              <div class="grid grid-2">
+              <div class="grid grid-2" id="bd-related-grid">
                 <article class="card">
                   <div class="card__media"><img src="assets/images/blog-rebar.webp"
                       alt="Reinforced concrete rebar placement" loading="lazy"></div>
                   <div class="card__body">
                     <span class="tech-code">LOW-CARBON MATERIALS</span>
                     <h3 class="heading-sm">Slag-Blended 85 MPa Concrete in Marine Caissons</h3>
-                    <a href="blog.html" class="text-link">Explore Journal &rarr;</a>
+                    <a href="blog-details.html?slug=slag-blended-concrete" class="text-link">Read Article &rarr;</a>
                   </div>
                 </article>
                 <article class="card">
@@ -267,7 +270,7 @@
                   <div class="card__body">
                     <span class="tech-code">BRIDGE ENGINEERING</span>
                     <h3 class="heading-sm">Balanced-Cantilever Launching Above Live Shipping Lanes</h3>
-                    <a href="blog.html" class="text-link">Explore Journal &rarr;</a>
+                    <a href="blog-details.html?slug=balanced-cantilever-launching" class="text-link">Read Article &rarr;</a>
                   </div>
                 </article>
               </div>
@@ -280,9 +283,9 @@
               <div class="cta-band">
                 <div class="cta-band__grid">
                   <div class="cta-band__text">
-                    <span class="eyebrow eyebrow--light">IMPLEMENT DIGITAL TWINS</span>
-                    <h2 class="heading-lg">Bring LOD-400 BIM Precision to Your Next Asset</h2>
-                    <p>Connect with our engineering directors for feasibility reviews and tender proposals.</p>
+                    <span class="eyebrow eyebrow--light" id="bd-cta-eyebrow">IMPLEMENT DIGITAL TWINS</span>
+                    <h2 class="heading-lg" id="bd-cta-title">Bring LOD-400 BIM Precision to Your Next Asset</h2>
+                    <p id="bd-cta-desc">Connect with our engineering directors for feasibility reviews and tender proposals.</p>
                   </div>
                   <div class="btn-group">
                     <a href="request-quote.html" class="btn btn--primary">Request a Quote</a>
