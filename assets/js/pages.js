@@ -532,6 +532,157 @@
         });
       });
     }
+
+    // Home 2 Sticky Flagship Story Index
+    const chapterNavBtns = Array.from(document.querySelectorAll('[data-h2-chapter-nav]'));
+    const chapterCards = Array.from(document.querySelectorAll('[data-h2-chapter]'));
+    if (chapterNavBtns.length && chapterCards.length) {
+      const chIdxEl = document.getElementById('h2-story-active-code');
+      const setActiveChapter = (key) => {
+        chapterNavBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.h2ChapterNav === key));
+        if (chIdxEl) chIdxEl.textContent = `ACTIVE CHAPTER // 0${chapterCards.findIndex((c) => c.dataset.h2Chapter === key) + 1} OF 0${chapterCards.length}`;
+      };
+
+      chapterNavBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = chapterCards.find((c) => c.dataset.h2Chapter === btn.dataset.h2ChapterNav);
+          setActiveChapter(btn.dataset.h2ChapterNav);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+
+      if ('IntersectionObserver' in window) {
+        const chObs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) setActiveChapter(entry.target.dataset.h2Chapter);
+            });
+          },
+          { rootMargin: '-30% 0px -45% 0px' }
+        );
+        chapterCards.forEach((c) => chObs.observe(c));
+      }
+    }
+
+    // Home 2 Interactive Heavy Fleet & Kinematics Dock
+    const fleetDock = document.getElementById('h2-fleet-dock');
+    if (fleetDock) {
+      const fleetData = {
+        crane: {
+          img: 'assets/images/equip-crane.webp',
+          code: 'UNIT CLASS 01 // VERTICAL CORE HOISTING',
+          title: 'Luffing-Jib Self-Climbing Tower Cranes',
+          desc: 'Regenerative electric hoist cranes engineered for supertall slip-form cores, delivering 4.2-day floor cycles with anti-collision radar.',
+          href: 'service-details.html?service=structural-engineering',
+          s1: ['64 Tons', 'Max Peak Hoist'],
+          s2: ['85m', 'Jib Reach Envelope'],
+          s3: ['46 Units', 'Active Tier-4 Fleet']
+        },
+        excavator: {
+          img: 'assets/images/equip-excavator.webp',
+          code: 'UNIT CLASS 02 // GEOTECHNICAL EARTHWORKS',
+          title: 'GPS 3D-Guided Deep Foundation Excavators',
+          desc: 'Telemetry-linked hydraulic excavators performing secant diaphragm walls, deep cofferdam benching, and automated bedrock grading.',
+          href: 'service-details.html?service=civil-construction',
+          s1: ['85 Tons', 'Operating Weight'],
+          s2: ['±15 mm', '3D Leica Grade'],
+          s3: ['112 Units', 'Deployed Globally']
+        },
+        paver: {
+          img: 'assets/images/equip-paver.webp',
+          code: 'UNIT CLASS 03 // ARTERIAL MOBILITY',
+          title: 'Laser-Screeded Polymer Asphalt Pavers',
+          desc: 'Continuous high-density screed pavers laying SMA multi-lane highway corridors and airport taxiways under live phased traffic control.',
+          href: 'service-details.html?service=road-development',
+          s1: ['±2 mm', '3D Paving Tolerance'],
+          s2: ['1,200 t/h', 'Screed Laydown'],
+          s3: ['64 Units', 'Highway Divisions']
+        },
+        concrete: {
+          img: 'assets/images/equip-concrete.webp',
+          code: 'UNIT CLASS 04 // CONTINUOUS MASS POURS',
+          title: '63m Articulated Boom Pumps & Batching Fleet',
+          desc: 'High-pressure rotary batchers and long-reach booms delivering low-carbon 85 MPa slag concrete into supertall cores and spillways.',
+          href: 'service-details.html?service=commercial-construction',
+          s1: ['180 m³/hr', 'Continuous Output'],
+          s2: ['85 MPa', 'Silica-Fume Rating'],
+          s3: ['94 Units', 'Pump & Mixer Fleet']
+        },
+        dozer: {
+          img: 'assets/images/equip-dozer.webp',
+          code: 'UNIT CLASS 05 // BULK CORRIDOR SHAPING',
+          title: 'Tier-4 Heavy Bulk Earthmoving Dozers',
+          desc: 'Autonomous-ready blade grading tractors built for rail embankment compaction, solar park terracing, and flood levee stabilization.',
+          href: 'service-details.html?service=infrastructure-development',
+          s1: ['450 kW', 'Low-Emission Torque'],
+          s2: ['LiDAR', 'Cut-Fill Telemetry'],
+          s3: ['104 Units', 'Ready Mobilization']
+        }
+      };
+
+      const btns = Array.from(fleetDock.querySelectorAll('[data-h2-fleet-btn]'));
+      const thumbs = Array.from(fleetDock.querySelectorAll('[data-h2-fleet-thumb]'));
+      const imgEl = fleetDock.querySelector('#h2-fleet-img');
+      const codeEl = fleetDock.querySelector('#h2-fleet-code');
+      const titleEl = fleetDock.querySelector('#h2-fleet-title');
+      const descEl = fleetDock.querySelector('#h2-fleet-desc');
+      const linkEl = fleetDock.querySelector('#h2-fleet-link');
+      const sEls = [
+        [fleetDock.querySelector('#h2-f1-v'), fleetDock.querySelector('#h2-f1-l')],
+        [fleetDock.querySelector('#h2-f2-v'), fleetDock.querySelector('#h2-f2-l')],
+        [fleetDock.querySelector('#h2-f3-v'), fleetDock.querySelector('#h2-f3-l')]
+      ];
+      const fleetKeys = Object.keys(fleetData);
+      let currentFleetIdx = 0;
+
+      const selectFleet = (key, fade = true) => {
+        const d = fleetData[key];
+        if (!d) return;
+        currentFleetIdx = Math.max(0, fleetKeys.indexOf(key));
+        btns.forEach((b) => {
+          const hit = b.dataset.h2FleetBtn === key;
+          b.classList.toggle('is-active', hit);
+          b.setAttribute('aria-pressed', String(hit));
+        });
+        thumbs.forEach((t) => t.classList.toggle('is-active', t.dataset.h2FleetThumb === key));
+
+        const swap = () => {
+          if (imgEl) { imgEl.src = d.img; imgEl.alt = d.title; imgEl.style.opacity = '1'; }
+          if (codeEl) codeEl.textContent = d.code;
+          if (titleEl) titleEl.textContent = d.title;
+          if (descEl) descEl.textContent = d.desc;
+          if (linkEl) linkEl.href = d.href;
+          [d.s1, d.s2, d.s3].forEach((pair, idx) => {
+            if (sEls[idx]?.[0]) sEls[idx][0].textContent = pair[0];
+            if (sEls[idx]?.[1]) sEls[idx][1].textContent = pair[1];
+          });
+        };
+
+        if (fade && imgEl) {
+          imgEl.style.opacity = '0.35';
+          setTimeout(swap, 140);
+        } else {
+          swap();
+        }
+      };
+
+      btns.forEach((b) => b.addEventListener('click', () => selectFleet(b.dataset.h2FleetBtn, true)));
+      thumbs.forEach((t) => t.addEventListener('click', () => selectFleet(t.dataset.h2FleetThumb, true)));
+
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let fleetTimer = prefersReduced ? null : setInterval(() => {
+        selectFleet(fleetKeys[(currentFleetIdx + 1) % fleetKeys.length], true);
+      }, 6800);
+
+      fleetDock.addEventListener('mouseenter', () => { if (fleetTimer) { clearInterval(fleetTimer); fleetTimer = null; } });
+      fleetDock.addEventListener('mouseleave', () => {
+        if (!prefersReduced && !fleetTimer) {
+          fleetTimer = setInterval(() => { selectFleet(fleetKeys[(currentFleetIdx + 1) % fleetKeys.length], true); }, 6800);
+        }
+      });
+
+      selectFleet('crane', false);
+    }
   }
 
   /* ========================================================================
@@ -1411,6 +1562,8 @@
           ? `inset(0 0 0 ${100 - pct}%)`
           : `inset(0 ${100 - pct}% 0 0)`;
         wrap.setAttribute('aria-valuenow', String(Math.round(pct)));
+        const pctBadge = document.getElementById('h2-compare-pct');
+        if (pctBadge) pctBadge.textContent = `BLUEPRINT ${Math.round(pct)}% // AS-BUILT ${100 - Math.round(pct)}%`;
       }
 
       function updateFromClientX(clientX) {
