@@ -47,7 +47,7 @@
     closeBtn.type = 'button';
     closeBtn.setAttribute('aria-label', 'Dismiss notification');
     closeBtn.innerHTML = '&times;';
-    closeBtn.style.cssText = 'font-size:1.3rem;line-height:1;color:#AEB5B9;padding:0 4px;';
+    closeBtn.style.cssText = 'font-size:1.3rem;line-height:1;color:#A8B0B5;padding:0 4px;';
     closeBtn.addEventListener('click', () => toast.remove());
 
     toast.appendChild(content);

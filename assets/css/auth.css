@@ -5,8 +5,8 @@
   min-height: 100vh;
   background-color: var(--bg-primary);
   background-image:
-    radial-gradient(circle at 18% 16%, rgba(230, 154, 50, 0.11), transparent 42%),
-    radial-gradient(circle at 84% 80%, rgba(49, 86, 111, 0.13), transparent 46%);
+    radial-gradient(circle at 18% 16%, rgba(242, 106, 27, 0.11), transparent 42%),
+    radial-gradient(circle at 84% 80%, rgba(20, 58, 92, 0.13), transparent 46%);
   color: var(--text-primary);
 }
 
@@ -103,8 +103,8 @@
 }
 
 .auth-pass-toggle:hover {
-  color: var(--brand-amber);
-  background-color: rgba(230, 154, 50, 0.08);
+  color: var(--text-accent);
+  background-color: rgba(242, 106, 27, 0.08);
 }
 
 .auth-pass-toggle:focus-visible {
@@ -152,7 +152,7 @@
 }
 
 .auth-link:hover {
-  color: var(--brand-amber);
+  color: var(--text-accent);
   text-decoration: underline;
 }
 

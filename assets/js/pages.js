@@ -940,7 +940,7 @@
         const caption = lbItem.dataset.lightboxCaption || 'Architectural Site View';
         openModal('Project Photographic Plate', `
           <figure style="display:flex;flex-direction:column;gap:1rem;">
-            <img src="${src}" alt="${caption}" style="width:100%;max-height:68vh;object-fit:contain;background:#171B1F;">
+            <img src="${src}" alt="${caption}" style="width:100%;max-height:68vh;object-fit:contain;background:#12171B;">
             <figcaption style="color:var(--text-muted);font-size:0.95rem;">${caption}</figcaption>
           </figure>
         `);
@@ -2053,7 +2053,7 @@
           if (/[0-9]/.test(v)) score++;
           if (/[^A-Za-z0-9]/.test(v)) score++;
 
-          const colors = ['var(--status-error)', 'var(--brand-amber)', '#447291', 'var(--status-success)'];
+          const colors = ['var(--status-error)', 'var(--brand-amber)', '#255B85', 'var(--status-success)'];
           const labels = ['Weak', 'Fair', 'Strong', 'Enterprise Strong'];
           bars.forEach((b, i) => {
             b.style.backgroundColor = i < score ? colors[Math.max(0, score - 1)] : 'var(--border-subtle)';
